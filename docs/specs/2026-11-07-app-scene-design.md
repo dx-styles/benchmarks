@@ -33,7 +33,12 @@ Two uses, one scene:
 - Not carried over from fibrous: arithmetic on evaluated JS token objects (Linaria's token
   model, already measured by `diag-linaria-static-vars`) and class composition through a
   selector (`&.${base}`, which StyleX, Panda and Compiled do not support). Composition is the
-  merge of a design-system class and a feature class on one element, which every library does.
+  merge of a design-system class and a feature class on one element, which every library does:
+  class-based libraries merge through `ui.node`, which in app lanes appends a `className` it is
+  given; component libraries (Compiled, Emotion, styled-components, next-yak) extend the
+  design-system component with their own `styled(Component)`. The merged rule sets only
+  margins, which no design-system recipe sets, so the result does not depend on how a library
+  orders merged classes.
 - Local only: built and measured on this Mac; nothing is pushed until the numbers are reviewed.
 
 ## Non-goals
@@ -62,19 +67,24 @@ Generated deterministically from parameters (a seeded PRNG; same parameters, sam
 Four layers in each lane's `src/`:
 
 1. **Design system.** The current scene as the library's current generator writes it
-   (`src/styles/*`, `src/ui.ts`, `src/catalog.gen.ts`, `src/check.ts`), unchanged.
+   (`src/styles/*`, `src/ui.ts`, `src/catalog.gen.ts`, `src/check.ts`), unchanged except one
+   line of `src/ui.ts` in the class-based lanes (`ui.node` appends a `className` it is given).
 2. **Token barrels** (`src/tokens/`). For each of G groups a chain of D modules, each
    re-exporting the previous one, the first re-exporting the design-system token module
    (`t`, `theme`, vars). A feature imports its tokens from the last module of its group
    (group = feature index mod G). Libraries whose tokens are not JS values (Panda: token paths
-   in style objects; CSS Modules: `var()` in CSS) have no barrels; the README says so.
+   in style objects; next-yak: `var()` in its static templates; CSS Modules: `var()` in CSS)
+   have no barrels; the README says so.
 3. **Features** (`src/features/f-<i>.tsx`). A React component that maps C runtime fields of
-   its props (like the `render` of fibrous), renders a small subtree (a root element, a title,
-   a body and one design-system element through `ui.node`), and merges its own classes with
-   design-system classes on the elements. Its styles: R rules (RD for every K-th feature),
-   drawn from the scene's tokens and literals, with the existing pseudo-class states. The
-   rules use the existing `Rule` model, so the rule emitters of `generators/common.ts` apply.
-   Each feature imports one leaf of the logic tree.
+   its props (like the `render` of fibrous) and renders a small subtree: a root element, a
+   title, a body, one design-system element and, in a dense feature, one item per extra rule.
+   Its styles: R rules (RD for every K-th feature), drawn from the scene's tokens and literals,
+   with the existing pseudo-class states: rule 0 on the root, rule 1 (margins only) merged onto
+   the design-system element (a recipe whose tag is not a form, list or table element), the
+   rest on the items. The rules use the existing `Rule` model, so the rule emitters of
+   `generators/common.ts` apply. Feature i imports the logic leaves whose leaf number k has
+   k mod F = i (two or three at M = 5.5 · F; leaf i mod L when there are fewer leaves L than
+   features), so every logic module is reachable from the page.
 4. **Logic** (`src/logic/m-<i>.ts`). M ordinary modules in a binary import tree (module i
    imports module ⌊(i − 1)/2⌋), each exporting a value and a function with C fields.
 
@@ -93,7 +103,7 @@ Where the styles of a feature live follows the library:
 | Compiled | `css` in the feature's `.tsx` | barrel chain to the `t` object |
 | Emotion | `@emotion/styled` in the feature's `.tsx` | barrel chain to the `t` object |
 | styled-components | template literals in the feature's `.tsx` | barrel chain to the `t` object |
-| next-yak | template literals in the feature's `.tsx` | barrel chain to the `t` object |
+| next-yak | template literals in the feature's `.tsx` | `var()` in the templates (they must be static), no barrels |
 | CSS Modules | sibling `f-<i>.module.css` | `var()` in CSS, no barrels |
 
 ## Code layout
@@ -102,11 +112,12 @@ Where the styles of a feature live follows the library:
   token usage, group and logic leaf; logic tree shape). Pure data.
 - `app/emit.ts`: what is the same for every library (logic modules, the page, the feature's
   runtime code).
-- `app/generators/<lib>.ts`: per library, `generate(scale, options)`: calls the library's
+- `app/generators/<lib>.ts`: per library, `generate(scene, options)`: calls the library's
   current `generators/<lib>.ts` for the design system, then writes the barrels and features
   in the library's idiom.
-- `app/scene.test.ts`: `node --test` checks: determinism, counts equal parameters, every token
-  reference exists, every feature's group and leaf exist.
+- `app/*.test.ts`: `node --test` checks: determinism, counts equal parameters, every token
+  reference exists, every feature's group and leaves exist, every logic module is reachable;
+  the emitters; each generator's files and style counts; the app lanes and their lockfiles.
 
 ## Harness changes
 
@@ -119,12 +130,17 @@ Where the styles of a feature live follows the library:
 - `cli.ts`: command `app` (`npm run bench:app`), the scale flags above, the scale recorded in
   the results JSON; results in `results/<time>-app.{json,md}`; `RESULTS.md` and `summary` are
   not touched. The method (settle, warm-up, interleaved rounds, load gate, cold/warm, size,
-  first paint, parity) is the current one.
+  first paint, parity) is the current one. `--build-timeout` (seconds, 900 by default for
+  `app`, off elsewhere): a lane whose build exceeds it is reported as timed out and leaves
+  the run. Unknown options are rejected, so a mistyped scale flag cannot fall back to the
+  default size.
+- `cli.ts hashes --against=<results files>`: rebuild every lane listed in those results and
+  compare its output hash with the recorded one.
 
 ## Verification
 
-1. The current scene is unchanged: after the harness change, rebuild every current lane and
-   compare each output hash with the run of 2026-11-06; lockfiles unchanged.
+1. The current scene is unchanged: after the harness change, `hashes` rebuilds every current
+   lane and matches each output hash with the runs of 2026-11-06; lockfiles unchanged.
 2. `node --test app/` passes.
 3. Every app lane builds at each probe size, and every lane renders all elements with the
    same computed styles as dx-styles (the existing parity check); the only expected exception
