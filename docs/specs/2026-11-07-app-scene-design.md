@@ -67,8 +67,12 @@ Generated deterministically from parameters (a seeded PRNG; same parameters, sam
 Four layers in each lane's `src/`:
 
 1. **Design system.** The current scene as the library's current generator writes it
-   (`src/styles/*`, `src/ui.ts`, `src/catalog.gen.ts`, `src/check.ts`), unchanged except one
-   line of `src/ui.ts` in the class-based lanes (`ui.node` appends a `className` it is given).
+   (`src/styles/*`, `src/ui.ts`, `src/catalog.gen.ts`, `src/check.ts`), unchanged except that
+   the element a feature extends accepts the feature's class: one line of `src/ui.ts` in the
+   class-based lanes (`ui.node` appends a `className` it is given), and in Compiled each
+   component takes `className` and passes it next to its `css` prop (amended 2026-11-08:
+   Compiled compiles `<tag css={…} {...props} />` so that the `css` classes replace a passed
+   `className`, and `styled(Component)` could not add its class).
 2. **Token barrels** (`src/tokens/`). For each of G groups a chain of D modules, each
    re-exporting the previous one, the first re-exporting the design-system token module
    (`t`, `theme`, vars). A feature imports its tokens from the last module of its group
@@ -99,7 +103,7 @@ Where the styles of a feature live follows the library:
 | Linaria | `css` in the feature's `.tsx` | barrel chain to the evaluated `t` object |
 | vanilla-extract | sibling `f-<i>.css.ts` (`.tsx` is not allowed) | barrel chain to the theme contract |
 | Panda | `css()` in the feature's `.tsx` | token paths, no barrels |
-| StyleX | `stylex.create` in the feature's `.tsx` | barrel chain if StyleX accepts re-exported vars, else direct import (README note) |
+| StyleX | `stylex.create` in the feature's `.tsx` | direct import of the `defineVars` module, no barrels: StyleX names a variable after the file it is imported through, so through a barrel it referred to undefined variables (found 2026-11-08) |
 | Compiled | `css` in the feature's `.tsx` | barrel chain to the `t` object |
 | Emotion | `@emotion/styled` in the feature's `.tsx` | barrel chain to the `t` object |
 | styled-components | template literals in the feature's `.tsx` | barrel chain to the `t` object |
@@ -144,7 +148,8 @@ Where the styles of a feature live follows the library:
 2. `node --test app/` passes.
 3. Every app lane builds at each probe size, and every lane renders all elements with the
    same computed styles as dx-styles (the existing parity check); the only expected exception
-   is Compiled with its default class hash (the known collision).
+   is Compiled with its default class hash (the known collision: danger600 and info800 share
+   a value hash, so `color` and `background-color` classes collide).
 4. `npm run check-release-age` still passes (no new lockfiles).
 
 ## Probe (before any full run)

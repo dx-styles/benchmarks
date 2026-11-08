@@ -1,0 +1,720 @@
+{
+  "group": "app",
+  "environment": {
+    "date": "2026-11-08 10:53 UTC",
+    "machine": "Apple M3 Max",
+    "cores": 16,
+    "memoryGb": 64,
+    "os": "macOS 26.6.2",
+    "node": "24.4.1",
+    "npm": "11.4.2",
+    "chromium": "156.0.8078.4",
+    "benchCommit": "67e7aba",
+    "cards": 120,
+    "rounds": 1,
+    "maxLoad": 8,
+    "buildTimeout": 900
+  },
+  "lanes": [
+    {
+      "id": "app-dx-styles",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.5.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "market-dx-styles"
+    },
+    {
+      "id": "app-linaria",
+      "group": "app",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "market-linaria"
+    },
+    {
+      "id": "app-vanilla-extract",
+      "group": "app",
+      "lib": "vanilla-extract",
+      "layout": "app",
+      "label": "vanilla-extract 1.21.3",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@vanilla-extract/css": "1.21.3",
+        "@vanilla-extract/recipes": "0.5.7",
+        "@vanilla-extract/vite-plugin": "5.2.6"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@vanilla-extract/css": "1.21.3",
+        "@vanilla-extract/recipes": "0.5.7",
+        "@vanilla-extract/vite-plugin": "5.2.6"
+      },
+      "scene": "app",
+      "lock": "market-vanilla-extract"
+    },
+    {
+      "id": "app-panda",
+      "group": "app",
+      "lib": "panda",
+      "layout": "app",
+      "label": "Panda 2.4.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@pandacss/dev": "2.4.0",
+        "postcss": "8.5.32"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@pandacss/dev": "2.4.0",
+        "postcss": "8.5.32"
+      },
+      "scene": "app",
+      "lock": "market-panda"
+    },
+    {
+      "id": "app-stylex",
+      "group": "app",
+      "lib": "stylex",
+      "layout": "app",
+      "label": "StyleX 0.19.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@stylexjs/stylex": "0.19.1",
+        "@stylexjs/unplugin": "0.19.1"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@stylexjs/stylex": "0.19.1",
+        "@stylexjs/unplugin": "0.19.1"
+      },
+      "scene": "app",
+      "lock": "market-stylex"
+    },
+    {
+      "id": "app-compiled",
+      "group": "app",
+      "lib": "compiled",
+      "layout": "app",
+      "label": "Compiled 2.0.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "scene": "app",
+      "lock": "market-compiled"
+    },
+    {
+      "id": "app-emotion",
+      "group": "app",
+      "lib": "emotion",
+      "layout": "app",
+      "label": "Emotion 11.14",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1"
+      },
+      "scene": "app",
+      "lock": "market-emotion"
+    },
+    {
+      "id": "app-styled-components",
+      "group": "app",
+      "lib": "styled-components",
+      "layout": "app",
+      "label": "styled-components 6.6.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "styled-components": "6.6.0"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "styled-components": "6.6.0"
+      },
+      "scene": "app",
+      "lock": "market-styled-components"
+    },
+    {
+      "id": "app-next-yak",
+      "group": "app",
+      "lib": "next-yak",
+      "layout": "app",
+      "label": "next-yak 9.10.3",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "next-yak": "9.10.3"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "next-yak": "9.10.3"
+      },
+      "scene": "app",
+      "lock": "market-next-yak"
+    },
+    {
+      "id": "app-css-modules",
+      "group": "app",
+      "lib": "css-modules",
+      "layout": "app",
+      "label": "CSS Modules (no library)",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2"
+      },
+      "scene": "app",
+      "lock": "market-css-modules"
+    },
+    {
+      "id": "app-wyw-dx1.4.1-wyw2.4.4",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.4.1 · wyw 2.4.4",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.4.1",
+        "@wyw-in-js/vite": "2.4.4"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.4.4",
+        "@wyw-in-js/processor-utils": "2.4.1",
+        "@wyw-in-js/shared": "2.4.0",
+        "@wyw-in-js/vite": "2.4.4"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.4.1",
+        "@wyw-in-js/vite": "2.4.4",
+        "@wyw-in-js/transform": "2.4.4",
+        "@wyw-in-js/processor-utils": "2.4.1",
+        "@wyw-in-js/shared": "2.4.0"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.4.1-wyw2.4.4"
+    },
+    {
+      "id": "app-wyw-dx1.5.0-wyw2.7.1",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.5.0 · wyw 2.7.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.5.0-wyw2.7.1"
+    }
+  ],
+  "builds": [
+    {
+      "lane": "app-dx-styles",
+      "round": 0,
+      "cold": 2128.3226670000004,
+      "warm": 1911.477082999998,
+      "load": 7.4,
+      "hash": "351a127b971b"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 0,
+      "cold": 3484.4836250000008,
+      "warm": 3305.8848339999968,
+      "load": 8.7,
+      "hash": "5f6a36bc15ca"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 0,
+      "cold": 1208.9953339999993,
+      "warm": 1125.6122499999983,
+      "load": 8.3,
+      "hash": "e0e2748fedf8"
+    },
+    {
+      "lane": "app-panda",
+      "round": 0,
+      "cold": 793.9758750000037,
+      "warm": 578.8745409999974,
+      "load": 8.3,
+      "hash": "d75bfb282621"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 0,
+      "cold": 3427.2211249999964,
+      "warm": 3304.2950000000055,
+      "load": 7.7,
+      "hash": "e69fd5f58773"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 0,
+      "cold": 10772.072542000009,
+      "warm": 9806.760584000003,
+      "load": 7.9,
+      "hash": "476b222752cb"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 0,
+      "cold": 314.23724999999104,
+      "warm": 241.2398339999927,
+      "load": 6.7,
+      "hash": "23f226fd0dea"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 0,
+      "cold": 329.2211249999964,
+      "warm": 244.4482080000016,
+      "load": 6.7,
+      "hash": "5b5decf18b31"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 0,
+      "cold": 710.8527080000058,
+      "warm": 461.8391670000128,
+      "load": 6.7,
+      "hash": "dbd888bc00f8"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 0,
+      "cold": 995.663625000001,
+      "warm": 906.087875000012,
+      "load": 6.8,
+      "hash": "e36e549e95e6"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 0,
+      "cold": 5604.143333,
+      "warm": 5507.552792000002,
+      "load": 6.8,
+      "hash": "351a127b971b"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 0,
+      "cold": 2086.7252089999965,
+      "warm": 1858.3921669999982,
+      "load": 6.7,
+      "hash": "351a127b971b"
+    }
+  ],
+  "sizes": {
+    "app-dx-styles": {
+      "jsRaw": 1244853,
+      "jsGzip": 185310,
+      "cssRaw": 504973,
+      "cssGzip": 32478,
+      "hash": "351a127b971b"
+    },
+    "app-linaria": {
+      "jsRaw": 1230657,
+      "jsGzip": 187765,
+      "cssRaw": 487689,
+      "cssGzip": 35891,
+      "hash": "5f6a36bc15ca"
+    },
+    "app-vanilla-extract": {
+      "jsRaw": 1237039,
+      "jsGzip": 181910,
+      "cssRaw": 424683,
+      "cssGzip": 27117,
+      "hash": "e0e2748fedf8"
+    },
+    "app-panda": {
+      "jsRaw": 1621578,
+      "jsGzip": 199828,
+      "cssRaw": 25598,
+      "cssGzip": 4017,
+      "hash": "d75bfb282621"
+    },
+    "app-stylex": {
+      "jsRaw": 1415801,
+      "jsGzip": 191683,
+      "cssRaw": 41070,
+      "cssGzip": 6860,
+      "hash": "e69fd5f58773"
+    },
+    "app-compiled": {
+      "jsRaw": 1380678,
+      "jsGzip": 192431,
+      "cssRaw": 29758,
+      "cssGzip": 6302,
+      "hash": "476b222752cb"
+    },
+    "app-emotion": {
+      "jsRaw": 1603929,
+      "jsGzip": 205773,
+      "cssRaw": 0,
+      "cssGzip": 0,
+      "hash": "23f226fd0dea"
+    },
+    "app-styled-components": {
+      "jsRaw": 1744888,
+      "jsGzip": 210441,
+      "cssRaw": 0,
+      "cssGzip": 0,
+      "hash": "5b5decf18b31"
+    },
+    "app-next-yak": {
+      "jsRaw": 1257035,
+      "jsGzip": 176451,
+      "cssRaw": 490020,
+      "cssGzip": 28565,
+      "hash": "dbd888bc00f8"
+    },
+    "app-css-modules": {
+      "jsRaw": 1260196,
+      "jsGzip": 183964,
+      "cssRaw": 540627,
+      "cssGzip": 35958,
+      "hash": "e36e549e95e6"
+    },
+    "app-wyw-dx1.4.1-wyw2.4.4": {
+      "jsRaw": 1244853,
+      "jsGzip": 185310,
+      "cssRaw": 504973,
+      "cssGzip": 32478,
+      "hash": "351a127b971b"
+    },
+    "app-wyw-dx1.5.0-wyw2.7.1": {
+      "jsRaw": 1244853,
+      "jsGzip": 185310,
+      "cssRaw": 504973,
+      "cssGzip": 32478,
+      "hash": "351a127b971b"
+    }
+  },
+  "browser": {
+    "app-dx-styles": {
+      "samples": [
+        {
+          "fcp": 136,
+          "lcp": 136,
+          "load": 5.9
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-linaria": {
+      "samples": [
+        {
+          "fcp": 128,
+          "lcp": 128,
+          "load": 5.9
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-vanilla-extract": {
+      "samples": [
+        {
+          "fcp": 124,
+          "lcp": 124,
+          "load": 5.9
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-panda": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-stylex": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-compiled": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 13,
+      "examples": [
+        "#57: BUTTON|inline-flex|static|rgb(255, 255, 255)|rgb(17, 104, 141)|rgb(209, 37, 31)|1px|2px|1px|4px|1px|12px|6px|8px|14px|600|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|16.8px|none|1|none|62.0781px|36px  ≠  BUTTON|inline-flex|static|rgb(255, 255, 255)|rgb(209, 37, 31)|rgb(209, 37, 31)|1px|2px|1px|4px|1px|12px|6px|8px|14px|600|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|16.8px|none|1|none|62.0781px|36px",
+        "#158: SECTION|grid|static|rgb(17, 104, 141)|rgb(243, 252, 248)|rgb(17, 104, 141)|0px|0px|0px|6px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|138.312px  ≠  SECTION|grid|static|rgb(209, 37, 31)|rgb(243, 252, 248)|rgb(209, 37, 31)|0px|0px|0px|6px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|138.312px",
+        "#159: H3|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|16.38px|normal|16.38px|700|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24.57px|none|1|none|345px|25.8906px  ≠  H3|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|16.38px|normal|16.38px|700|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24.57px|none|1|none|345px|25.8906px",
+        "#160: P|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|14px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|22.3281px  ≠  P|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|14px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|22.3281px",
+        "#242: SECTION|block|static|rgb(42, 157, 103)|rgb(17, 104, 141)|rgb(42, 157, 103)|0px|0px|0px|0px|0px|0px|0px|16px|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|137.188px  ≠  SECTION|block|static|rgb(42, 157, 103)|rgb(209, 37, 31)|rgb(42, 157, 103)|0px|0px|0px|0px|0px|0px|0px|16px|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|137.188px"
+      ]
+    },
+    "app-emotion": {
+      "samples": [
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-styled-components": {
+      "samples": [
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-next-yak": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-css-modules": {
+      "samples": [
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.4.1-wyw2.4.4": {
+      "samples": [
+        {
+          "fcp": 140,
+          "lcp": 140,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.5.0-wyw2.7.1": {
+      "samples": [
+        {
+          "fcp": 132,
+          "lcp": 132,
+          "load": 6.3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    }
+  },
+  "phases": {
+    "buildsMs": 93623.354542,
+    "browserMs": 8316.043042000005
+  },
+  "scale": {
+    "features": 250,
+    "rules": 2,
+    "denseEvery": 100,
+    "denseRules": 150,
+    "groups": 30,
+    "depth": 5,
+    "logic": 1375,
+    "fields": 40
+  }
+}
