@@ -202,6 +202,24 @@ export const measureBrowser = async (lanes: PreparedLane[], samples: number): Pr
   return results;
 };
 
+export type ComparedRender = BrowserResult & { differing: number; examples: string[]; noReference?: true };
+
+/**
+ * Each lane's render against the reference lane's, fingerprints dropped. Without a reference
+ * render (the lane was not run or timed out) a lane is marked `noReference`, not counted
+ * as differing in every element.
+ */
+export const compareRenders = (browser: Map<string, BrowserResult>, reference: string): Record<string, ComparedRender> => {
+  const fingerprint = browser.get(reference)?.fingerprint;
+  const out: Record<string, ComparedRender> = {};
+  for (const [id, result] of browser) {
+    out[id] = fingerprint
+      ? { ...result, ...fingerprintDiff(fingerprint, result.fingerprint), fingerprint: [] }
+      : { ...result, differing: 0, examples: [], noReference: true, fingerprint: [] };
+  }
+  return out;
+};
+
 /** Elements whose computed styles differ from the reference lane's. */
 export const fingerprintDiff = (reference: string[], other: string[]): { differing: number; examples: string[] } => {
   if (reference.length !== other.length) {

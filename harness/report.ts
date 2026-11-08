@@ -1,6 +1,6 @@
 /** Render a run's JSON into Markdown tables. */
 import type { Scale } from "../app/scene.ts";
-import type { BrowserResult } from "./browser.ts";
+import type { ComparedRender } from "./browser.ts";
 import type { SizeMetrics } from "./build.ts";
 import type { Lane } from "./lanes.ts";
 import type { BuildSample } from "./measure.ts";
@@ -29,7 +29,7 @@ export interface RunResult {
   lanes: Lane[];
   builds: BuildSample[];
   sizes: Record<string, SizeMetrics>;
-  browser?: Record<string, BrowserResult & { differing: number; examples: string[] }>;
+  browser?: Record<string, ComparedRender>;
   /** The app scene's scale (app runs). */
   scale?: Scale;
   /** Lanes whose build ran longer than the time limit; they have no samples. */
@@ -83,7 +83,7 @@ export const renderMarket = (run: RunResult): string => {
         `${kb(size.jsRaw + size.cssRaw)} / ${kb(size.jsGzip + size.cssGzip)}`,
         fcp.length ? `${median(fcp).toFixed(0)} (${min(fcp).toFixed(0)})` : "—",
         lcp.length ? median(lcp).toFixed(0) : "—",
-        browser ? (browser.differing === 0 ? "yes" : `no: ${browser.differing} elements differ`) : "—",
+        browser ? (browser.noReference ? "— (no reference render)" : browser.differing === 0 ? "yes" : `no: ${browser.differing} elements differ`) : "—",
       ].join(" | ").replace(/^/, "| ").concat(" |"),
     );
   }

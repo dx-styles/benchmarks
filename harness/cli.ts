@@ -24,34 +24,19 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { cpus, totalmem } from "node:os";
 import { join } from "node:path";
 
-import { parseScale, SCALE_FLAGS, type Scale } from "../app/scene.ts";
-import { fingerprintDiff, measureBrowser } from "./browser.ts";
+import { parseScale, type Scale } from "../app/scene.ts";
+import { compareRenders, measureBrowser } from "./browser.ts";
 import { build, CARDS, measureSize, parallelFallbacks, type SizeMetrics } from "./build.ts";
 import { DIAG_COMPARE, type Lane, LANES } from "./lanes.ts";
 import { measureBuilds } from "./measure.ts";
+import { checkOptions } from "./options.ts";
 import { installLane, type PreparedLane, writeLane } from "./prepare.ts";
 import { type Environment, renderMarket, renderWyw, type RunResult } from "./report.ts";
 import { log, ROOT, sleep } from "./util.ts";
 
 const [command = "all", ...rest] = process.argv.slice(2);
 
-const OPTIONS = new Set([
-  "rounds",
-  "fcp",
-  "max-load",
-  "max-wait",
-  "settle",
-  "lanes",
-  "no-install",
-  "from",
-  "against",
-  "build-timeout",
-  ...Object.values(SCALE_FLAGS),
-]);
-for (const arg of rest) {
-  const name = arg.replace(/^--/, "").split("=")[0]!;
-  if (!arg.startsWith("--") || !OPTIONS.has(name)) throw new Error(`unknown option ${arg.startsWith("--") ? `--${name}` : arg}`);
-}
+checkOptions(command, rest, process.env);
 const opt = (name: string, fallback: string): string =>
   rest.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const flag = (name: string): boolean => rest.includes(`--${name}`);
@@ -158,9 +143,8 @@ const runMarket = async (prepared: PreparedLane[], group: RunResult["group"] = "
   const browserStart = performance.now();
   const browser = await measureBrowser(live, fcpSamples);
   const browserMs = performance.now() - browserStart;
-  const fingerprint = browser.get(reference)?.fingerprint ?? [];
-  const withDiff: NonNullable<RunResult["browser"]> = {};
-  for (const [id, result] of browser) withDiff[id] = { ...result, ...fingerprintDiff(fingerprint, result.fingerprint), fingerprint: [] };
+  if (!browser.has(reference)) log(`[browser] no render of ${reference}: parity is not compared`);
+  const withDiff = compareRenders(browser, reference);
   const chromium = [...browser.values()][0]?.chromium;
   return {
     group,
