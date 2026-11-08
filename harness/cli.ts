@@ -8,6 +8,8 @@
  *   prepare   write and install lanes without measuring
  *   report    re-render Markdown from a results JSON (--from=results/<file>.json)
  *   summary   rewrite RESULTS.md from the newest results of each group
+ *   hashes    rebuild every lane listed in results files (--against=<file,file>) and
+ *             check its output hash against the recorded one
  *
  * Options: --rounds=7 --fcp=10 --max-load=8 --max-wait=900 --settle=90
  *          --lanes=<id,id> --no-install (reuse installed lanes)
@@ -18,7 +20,7 @@ import { cpus, totalmem } from "node:os";
 import { join } from "node:path";
 
 import { fingerprintDiff, measureBrowser } from "./browser.ts";
-import { CARDS, measureSize, parallelFallbacks, type SizeMetrics } from "./build.ts";
+import { build, CARDS, measureSize, parallelFallbacks, type SizeMetrics } from "./build.ts";
 import { DIAG_COMPARE, type Lane, LANES } from "./lanes.ts";
 import { measureBuilds } from "./measure.ts";
 import { installLane, type PreparedLane, writeLane } from "./prepare.ts";
@@ -159,7 +161,50 @@ const summary = async (): Promise<void> => {
   await writeFile(join(ROOT, "RESULTS.md"), parts.join("\n"));
 };
 
+/**
+ * Rebuild (cold) every lane the results files list and compare its output hash with the
+ * recorded one; reuses the installed node_modules. Returns the number of lanes that differ.
+ */
+const hashes = async (files: string[]): Promise<number> => {
+  if (files.length === 0) throw new Error("hashes needs --against=<results file,…>");
+  const expected = new Map<string, string>();
+  const differ = new Set<string>();
+  for (const file of files) {
+    const recorded = JSON.parse(await readFile(file, "utf8")) as RunResult;
+    for (const [id, size] of Object.entries(recorded.sizes)) {
+      const known = expected.get(id);
+      if (known !== undefined && known !== size.hash) {
+        log(`${id}: ${file} records ${size.hash}, an earlier file ${known}`);
+        differ.add(id);
+      }
+      expected.set(id, size.hash);
+    }
+  }
+  for (const [id, hash] of expected) {
+    const lane = LANES.find((l) => l.id === id);
+    if (!lane) {
+      log(`${id}: lane gone`);
+      differ.add(id);
+      continue;
+    }
+    const p = await writeLane(lane);
+    await build(p, true);
+    const got = (await measureSize(p)).hash;
+    if (got === hash) {
+      log(`${id}: ok`);
+    } else {
+      log(`${id}: ${got} ≠ ${hash}`);
+      differ.add(id);
+    }
+  }
+  log(`hashes: ${expected.size} lanes, ${differ.size} differ`);
+  return differ.size;
+};
+
 switch (command) {
+  case "hashes":
+    if ((await hashes(opt("against", "").split(",").filter(Boolean))) > 0) process.exitCode = 1;
+    break;
   case "prepare":
     await prepare(select(), true);
     break;
