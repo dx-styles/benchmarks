@@ -3,7 +3,8 @@
  * after the install), then rounds. Every round builds every lane cold and then warm,
  * in forward order on even rounds and backward on odd ones, so no lane is always first
  * or last. Before each round the harness waits for the 1-minute load average to drop
- * under the limit, and records the load next to every sample.
+ * under the limit, and records the load next to every sample. A lane whose build runs
+ * longer than the time limit (if one is set) loses its samples and leaves the run.
  */
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
@@ -11,7 +12,7 @@ import { join } from "node:path";
 
 import { build } from "./build.ts";
 import type { PreparedLane } from "./prepare.ts";
-import { load1, log, sleep } from "./util.ts";
+import { load1, log, sleep, TimeoutError } from "./util.ts";
 
 export interface BuildSample {
   lane: string;
@@ -40,21 +41,36 @@ export const waitForQuiet = async (maxLoad: number, maxWaitS: number): Promise<n
 
 export const measureBuilds = async (
   lanes: PreparedLane[],
-  opts: { rounds: number; maxLoad: number; maxWait: number },
-): Promise<BuildSample[]> => {
-  for (const p of lanes) await build(p, true);
-  log(`[builds] warm-up done (${lanes.length} lanes)`);
+  opts: { rounds: number; maxLoad: number; maxWait: number; timeoutMs: number },
+): Promise<{ samples: BuildSample[]; timedOut: string[] }> => {
+  const timedOut: string[] = [];
+  /** One build, or null when it ran out of time (the lane then leaves the run). */
+  const timed = async (p: PreparedLane, cold: boolean): Promise<number | null> => {
+    try {
+      return await build(p, cold, opts.timeoutMs);
+    } catch (error) {
+      if (!(error instanceof TimeoutError)) throw error;
+      timedOut.push(p.lane.id);
+      log(`[builds] ${p.lane.id}: a ${cold ? "cold" : "warm"} build ran longer than ${opts.timeoutMs / 1000} s; the lane leaves the run`);
+      return null;
+    }
+  };
+  const live = (): PreparedLane[] => lanes.filter((p) => !timedOut.includes(p.lane.id));
+  for (const p of lanes) await timed(p, true);
+  log(`[builds] warm-up done (${live().length} lanes)`);
   const samples: BuildSample[] = [];
   for (let round = 0; round < opts.rounds; round += 1) {
     const waited = await waitForQuiet(opts.maxLoad, opts.maxWait);
-    const order = round % 2 === 0 ? lanes : [...lanes].reverse();
+    const order = round % 2 === 0 ? live() : live().reverse();
     for (const p of order) {
       const load = load1();
-      const cold = await build(p, true);
-      const warm = await build(p, false);
+      const cold = await timed(p, true);
+      if (cold === null) continue;
+      const warm = await timed(p, false);
+      if (warm === null) continue;
       samples.push({ lane: p.lane.id, round, cold, warm, load, hash: await hashDist(p) });
     }
     log(`[builds] round ${round + 1}/${opts.rounds} (waited ${waited}s for load ≤ ${opts.maxLoad}, now ${load1()})`);
   }
-  return samples;
+  return { samples: samples.filter((x) => !timedOut.includes(x.lane)), timedOut };
 };

@@ -5,6 +5,7 @@
  *   market    the library comparison (build, size, first paint, render parity)
  *   wyw       the dx-styles × wyw-in-js version series
  *   diag      the diagnostic lanes next to the report lanes they explain
+ *   app       the app scene (app/) in every app lane: build, size, first paint, parity
  *   prepare   write and install lanes without measuring
  *   report    re-render Markdown from a results JSON (--from=results/<file>.json)
  *   summary   rewrite RESULTS.md from the newest results of each group
@@ -13,13 +14,17 @@
  *
  * Options: --rounds=7 --fcp=10 --max-load=8 --max-wait=900 --settle=90
  *          --lanes=<id,id> --no-install (reuse installed lanes)
+ * app:     --build-timeout=900 (seconds; a lane whose build runs longer leaves the run)
+ *          and the scale: --features=2000 --rules=2 --dense-every=100 --dense-rules=150
+ *          --groups=30 --depth=5 --logic=<5.5 × features> --fields=40
+ * Unknown options are rejected.
  */
 import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { cpus, totalmem } from "node:os";
 import { join } from "node:path";
 
-import { parseScale, type Scale } from "../app/scene.ts";
+import { parseScale, SCALE_FLAGS, type Scale } from "../app/scene.ts";
 import { fingerprintDiff, measureBrowser } from "./browser.ts";
 import { build, CARDS, measureSize, parallelFallbacks, type SizeMetrics } from "./build.ts";
 import { DIAG_COMPARE, type Lane, LANES } from "./lanes.ts";
@@ -29,6 +34,24 @@ import { type Environment, renderMarket, renderWyw, type RunResult } from "./rep
 import { log, ROOT, sleep } from "./util.ts";
 
 const [command = "all", ...rest] = process.argv.slice(2);
+
+const OPTIONS = new Set([
+  "rounds",
+  "fcp",
+  "max-load",
+  "max-wait",
+  "settle",
+  "lanes",
+  "no-install",
+  "from",
+  "against",
+  "build-timeout",
+  ...Object.values(SCALE_FLAGS),
+]);
+for (const arg of rest) {
+  const name = arg.replace(/^--/, "").split("=")[0]!;
+  if (!arg.startsWith("--") || !OPTIONS.has(name)) throw new Error(`unknown option ${arg.startsWith("--") ? `--${name}` : arg}`);
+}
 const opt = (name: string, fallback: string): string =>
   rest.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const flag = (name: string): boolean => rest.includes(`--${name}`);
@@ -41,6 +64,8 @@ const settle = Number(opt("settle", "90"));
 const only = opt("lanes", "").split(",").filter(Boolean);
 /** The app scene's scale (app lanes only). */
 const scale = parseScale(rest);
+/** Build time limit in seconds, off (0) except for `app`. */
+const buildTimeout = Number(opt("build-timeout", command === "app" ? "900" : "0"));
 
 const sh = (cmd: string, args: string[]): string => execFileSync(cmd, args, { encoding: "utf8" }).trim();
 
@@ -68,6 +93,7 @@ const environment = (chromium?: string): Environment => ({
   cards: CARDS,
   rounds,
   maxLoad,
+  ...(buildTimeout > 0 ? { buildTimeout } : {}),
 });
 
 const select = (group?: Lane["group"]): Lane[] =>
@@ -114,25 +140,43 @@ const sizes = async (prepared: PreparedLane[]): Promise<Record<string, SizeMetri
   return out;
 };
 
-const runMarket = async (prepared: PreparedLane[], group: RunResult["group"] = "market"): Promise<RunResult> => {
+/**
+ * Builds, sizes, first paint and parity against `reference`. Only `app` runs have a build
+ * time limit; lanes that run out of it get no sizes and no browser samples.
+ */
+const runMarket = async (prepared: PreparedLane[], group: RunResult["group"] = "market", reference = "market-dx-styles"): Promise<RunResult> => {
   for (const p of prepared.filter((x) => x.lane.options?.parallel !== undefined)) {
     const fallbacks = await parallelFallbacks(p);
     if (fallbacks.length > 0) throw new Error(`${p.lane.id}: wyw-in-js did not use its workers:\n${fallbacks.join("\n")}`);
     log(`[parallel] ${p.lane.id}: no fallback reported, transforms ran in workers`);
   }
-  const builds = await measureBuilds(prepared, { rounds, maxLoad, maxWait });
-  const size = await sizes(prepared);
-  const browser = await measureBrowser(prepared, fcpSamples);
-  const reference = browser.get("market-dx-styles")?.fingerprint ?? [];
+  const buildsStart = performance.now();
+  const { samples, timedOut } = await measureBuilds(prepared, { rounds, maxLoad, maxWait, timeoutMs: group === "app" ? buildTimeout * 1000 : 0 });
+  const buildsMs = performance.now() - buildsStart;
+  const live = prepared.filter((p) => !timedOut.includes(p.lane.id));
+  const size = await sizes(live);
+  const browserStart = performance.now();
+  const browser = await measureBrowser(live, fcpSamples);
+  const browserMs = performance.now() - browserStart;
+  const fingerprint = browser.get(reference)?.fingerprint ?? [];
   const withDiff: NonNullable<RunResult["browser"]> = {};
-  for (const [id, result] of browser) withDiff[id] = { ...result, ...fingerprintDiff(reference, result.fingerprint), fingerprint: [] };
+  for (const [id, result] of browser) withDiff[id] = { ...result, ...fingerprintDiff(fingerprint, result.fingerprint), fingerprint: [] };
   const chromium = [...browser.values()][0]?.chromium;
-  return { group, environment: environment(chromium), lanes: prepared.map((p) => p.lane), builds, sizes: size, browser: withDiff };
+  return {
+    group,
+    environment: environment(chromium),
+    lanes: prepared.map((p) => p.lane),
+    builds: samples,
+    sizes: size,
+    browser: withDiff,
+    ...(timedOut.length > 0 ? { timedOut } : {}),
+    phases: { buildsMs, browserMs },
+  };
 };
 
 const runWyw = async (prepared: PreparedLane[]): Promise<RunResult> => {
-  const builds = await measureBuilds(prepared, { rounds, maxLoad, maxWait });
-  return { group: "wyw", environment: environment(), lanes: prepared.map((p) => p.lane), builds, sizes: await sizes(prepared) };
+  const { samples } = await measureBuilds(prepared, { rounds, maxLoad, maxWait, timeoutMs: 0 });
+  return { group: "wyw", environment: environment(), lanes: prepared.map((p) => p.lane), builds: samples, sizes: await sizes(prepared) };
 };
 
 /** RESULTS.md from the newest results file of each group. */
@@ -227,6 +271,10 @@ switch (command) {
   case "diag":
     await save(await runMarket(await prepare(select("diag"), !flag("no-install"), scale), "diag"));
     await summary();
+    break;
+  case "app":
+    // The results go to results/<time>-app.*; RESULTS.md is left alone.
+    await save({ ...(await runMarket(await prepare(select("app"), !flag("no-install"), scale), "app", "app-dx-styles")), scale });
     break;
   case "summary":
     await summary();

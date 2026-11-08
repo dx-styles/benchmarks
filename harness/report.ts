@@ -1,4 +1,5 @@
 /** Render a run's JSON into Markdown tables. */
+import type { Scale } from "../app/scene.ts";
 import type { BrowserResult } from "./browser.ts";
 import type { SizeMetrics } from "./build.ts";
 import type { Lane } from "./lanes.ts";
@@ -18,35 +19,49 @@ export interface Environment {
   cards: number;
   rounds: number;
   maxLoad: number;
+  /** The build time limit in seconds (app runs). */
+  buildTimeout?: number;
 }
 
 export interface RunResult {
-  group: "market" | "wyw" | "diag";
+  group: "market" | "wyw" | "diag" | "app";
   environment: Environment;
   lanes: Lane[];
   builds: BuildSample[];
   sizes: Record<string, SizeMetrics>;
   browser?: Record<string, BrowserResult & { differing: number; examples: string[] }>;
+  /** The app scene's scale (app runs). */
+  scale?: Scale;
+  /** Lanes whose build ran longer than the time limit; they have no samples. */
+  timedOut?: string[];
+  /** Wall-clock time of the build rounds (warm-up included) and of the browser phase. */
+  phases?: { buildsMs: number; browserMs: number };
 }
 
 const kb = (bytes: number): string => (bytes / 1024).toFixed(1);
 const s = (ms: number): string => (ms / 1000).toFixed(2);
 const stat = (values: number[]): string => `${s(median(values))} (${s(min(values))})`;
 
-const header = (env: Environment): string[] => [
+const sceneLine = (scale: Scale): string =>
+  `App scene: ${scale.features} features (every ${scale.denseEvery}th with ${scale.denseRules} rules, the others ${scale.rules}), ${scale.groups} token groups × ${scale.depth} re-exports, ${scale.logic} logic modules, ${scale.fields} fields`;
+
+const header = (env: Environment, scale?: Scale): string[] => [
   `_${env.date} · ${env.machine}, ${env.cores} cores, ${env.memoryGb} GB · ${env.os} · Node ${env.node} · npm ${env.npm}${env.chromium ? ` · Chromium ${env.chromium}` : ""} · bench ${env.benchCommit}_`,
   "",
-  `_${env.cards} cards · ${env.rounds} interleaved rounds of one cold and one warm build per lane · median (minimum) · builds started at 1-minute load ≤ ${env.maxLoad}_`,
+  `_${scale ? sceneLine(scale) : `${env.cards} cards`} · ${env.rounds} interleaved rounds of one cold and one warm build per lane · median (minimum) · builds started at 1-minute load ≤ ${env.maxLoad}${env.buildTimeout ? ` · build time limit ${env.buildTimeout} s` : ""}_`,
   "",
 ];
 
 const loads = (samples: BuildSample[]): string => {
+  if (samples.length === 0) return "—";
   const values = samples.map((x) => x.load);
   return `${min(values)}–${Math.max(...values)}`;
 };
 
 export const renderMarket = (run: RunResult): string => {
+  const timedOut = run.timedOut ?? [];
   const rows = run.lanes
+    .filter((lane) => !timedOut.includes(lane.id))
     .map((lane) => ({ lane, builds: run.builds.filter((b) => b.lane === lane.id) }))
     .sort((a, b) => median(a.builds.map((x) => x.warm)) - median(b.builds.map((x) => x.warm)));
   const lines = [
@@ -72,7 +87,10 @@ export const renderMarket = (run: RunResult): string => {
       ].join(" | ").replace(/^/, "| ").concat(" |"),
     );
   }
-  return [...header(run.environment), ...lines, "", `Load during the builds: ${loads(run.builds)}.`, ""].join("\n");
+  for (const lane of run.lanes.filter((l) => timedOut.includes(l.id))) {
+    lines.push(`| ${lane.label} | > ${run.environment.buildTimeout ?? "?"} s | — | — | — | — | — | — | — |`);
+  }
+  return [...header(run.environment, run.scale), ...lines, "", `Load during the builds: ${loads(run.builds)}.`, ""].join("\n");
 };
 
 export const renderWyw = (run: RunResult): string => {

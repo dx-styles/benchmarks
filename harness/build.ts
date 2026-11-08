@@ -10,13 +10,14 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 import type { PreparedLane } from "./prepare.ts";
-import { run } from "./util.ts";
+import { run, TimeoutError } from "./util.ts";
 
 export const CARDS = Number(process.env.BENCH_CARDS ?? 120);
 
 const ALWAYS_CLEAN = ["dist", ".vite-cache", "node_modules/.vite", ".swc"];
 
-export const build = async (prepared: PreparedLane, cold: boolean): Promise<number> => {
+/** `timeoutMs` > 0 limits the whole build (codegen included); a longer one throws TimeoutError. */
+export const build = async (prepared: PreparedLane, cold: boolean, timeoutMs = 0): Promise<number> => {
   const { dir, source } = prepared;
   if (cold) {
     for (const sub of [...ALWAYS_CLEAN, ...(source.cleanDirs ?? [])]) {
@@ -25,9 +26,15 @@ export const build = async (prepared: PreparedLane, cold: boolean): Promise<numb
   }
   const env = { NODE_ENV: "production", BENCH_CARDS: String(CARDS) };
   const start = performance.now();
+  const left = (): number => {
+    if (timeoutMs <= 0) return 0;
+    const ms = timeoutMs - (performance.now() - start);
+    if (ms <= 0) throw new TimeoutError(`${prepared.lane.id}: the build ran longer than ${timeoutMs} ms`);
+    return ms;
+  };
   // A codegen step (Panda) runs once per checkout, so only a cold build pays for it.
-  if (cold && source.codegen) await run(source.codegen[0]!, source.codegen.slice(1), { cwd: dir, env });
-  await run(process.execPath, [join(dir, "node_modules", "vite", "bin", "vite.js"), "build", "--logLevel", "error"], { cwd: dir, env });
+  if (cold && source.codegen) await run(source.codegen[0]!, source.codegen.slice(1), { cwd: dir, env, timeoutMs: left() });
+  await run(process.execPath, [join(dir, "node_modules", "vite", "bin", "vite.js"), "build", "--logLevel", "error"], { cwd: dir, env, timeoutMs: left() });
   return performance.now() - start;
 };
 

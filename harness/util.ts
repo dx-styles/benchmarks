@@ -12,23 +12,40 @@ export interface RunResult {
   ms: number;
 }
 
-/** Run a command; reject on a non-zero exit unless `allowFail`. */
+/** A command killed because it ran longer than its `timeoutMs`. */
+export class TimeoutError extends Error {}
+
+/**
+ * Run a command; reject on a non-zero exit unless `allowFail`. With `timeoutMs` > 0 the
+ * command is killed (SIGKILL) once it runs longer, and the promise rejects with TimeoutError.
+ */
 export const run = (
   cmd: string,
   args: string[],
-  opts: { cwd: string; env?: Record<string, string>; allowFail?: boolean },
+  opts: { cwd: string; env?: Record<string, string>; allowFail?: boolean; timeoutMs?: number },
 ): Promise<RunResult> =>
   new Promise((resolve, reject) => {
     const start = performance.now();
     const child = spawn(cmd, args, { cwd: opts.cwd, env: { ...process.env, ...opts.env }, stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";
+    let timedOut = false;
+    const timer =
+      opts.timeoutMs && opts.timeoutMs > 0
+        ? setTimeout(() => {
+            timedOut = true;
+            child.kill("SIGKILL");
+          }, opts.timeoutMs)
+        : undefined;
     child.stdout.on("data", (d) => (stdout += d));
     child.stderr.on("data", (d) => (stderr += d));
     child.on("error", reject);
     child.on("close", (code) => {
+      clearTimeout(timer);
       const result = { code: code ?? -1, stdout, stderr, ms: performance.now() - start };
-      if (result.code !== 0 && !opts.allowFail) {
+      if (timedOut) {
+        reject(new TimeoutError(`${cmd} ${args.join(" ")} (in ${opts.cwd}) ran longer than ${opts.timeoutMs} ms`));
+      } else if (result.code !== 0 && !opts.allowFail) {
         reject(new Error(`${cmd} ${args.join(" ")} (in ${opts.cwd}) exited ${result.code}:\n${stderr || stdout}`));
       } else {
         resolve(result);
