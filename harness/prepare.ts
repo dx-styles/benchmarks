@@ -1,7 +1,8 @@
 /**
  * Write each lane as a standalone Vite project under work.noindex/<lane>/ and install
- * it from its committed lockfile (locks/<lane>.json) with `npm ci`; a lane without a
- * lockfile is installed with `npm install` and its lockfile is saved. Then assert
+ * it from its committed lockfile (locks/<lane>.json, or the lockfile of the lane it
+ * borrows packages from, `lane.lock`) with `npm ci`; a lane without a lockfile is
+ * installed with `npm install` and its lockfile is saved (never one that borrows). Then assert
  * with `npm ls` that every watched package has exactly one installed version, the
  * pinned one. (The .noindex suffix keeps Spotlight from indexing fresh installs.)
  */
@@ -9,8 +10,10 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+import { buildScene, type Scale, type Scene } from "../app/scene.ts";
 import type { LaneSource } from "../generators/common.ts";
 import { RECIPES, SLOTS } from "../scene/catalog.ts";
+import { CARDS } from "./build.ts";
 import { AGE_PINS, type Lane } from "./lanes.ts";
 import { ROOT, run } from "./util.ts";
 
@@ -90,6 +93,8 @@ export interface PreparedLane {
   lane: Lane;
   dir: string;
   source: LaneSource;
+  /** The page is rendered once `count` elements match `selector`. */
+  ready: { selector: string; count: number };
 }
 
 const generatorFor = async (lib: string) =>
@@ -97,18 +102,35 @@ const generatorFor = async (lib: string) =>
     generate: (layout: Lane["layout"], options: Record<string, boolean | number>) => LaneSource;
   };
 
-/** (Re)write the lane's sources; keeps node_modules. */
-export const writeLane = async (lane: Lane): Promise<PreparedLane> => {
+const appGeneratorFor = async (lib: string) =>
+  (await import(join(ROOT, "app", "generators", `${lib}.ts`))) as {
+    generate: (scene: Scene, options: Record<string, boolean | number>) => LaneSource;
+  };
+
+/** Write files in parallel batches: an app lane has some 15,000 of them. */
+const writeFiles = async (dir: string, files: Record<string, string>): Promise<void> => {
+  for (const sub of new Set(Object.keys(files).map((rel) => dirname(join(dir, rel))))) await mkdir(sub, { recursive: true });
+  const entries = Object.entries(files);
+  for (let i = 0; i < entries.length; i += 256) {
+    await Promise.all(entries.slice(i, i + 256).map(([rel, content]) => writeFile(join(dir, rel), content)));
+  }
+};
+
+/** (Re)write the lane's sources; keeps node_modules. An app lane needs the scale of its scene. */
+export const writeLane = async (lane: Lane, scale?: Scale): Promise<PreparedLane> => {
   const dir = laneDir(lane);
-  const { generate } = await generatorFor(lane.lib);
-  const source = generate(lane.layout, lane.options ?? {});
+  const app = lane.scene === "app";
+  if (app && !scale) throw new Error(`${lane.id}: an app lane needs a scale`);
+  const source = app
+    ? (await appGeneratorFor(lane.lib)).generate(buildScene(scale!), lane.options ?? {})
+    : (await generatorFor(lane.lib)).generate(lane.layout, lane.options ?? {});
   for (const sub of ["src", "dist", ".vite-cache", ...(source.cleanDirs ?? [])]) {
     await rm(join(dir, sub), { recursive: true, force: true });
   }
   const files: Record<string, string> = {
     "package.json": `${JSON.stringify(
       {
-        name: `lane-${lane.id}`.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
+        name: `lane-${lane.lock ?? lane.id}`.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
         private: true,
         type: "module",
         dependencies: lane.deps,
@@ -123,14 +145,13 @@ export const writeLane = async (lane: Lane): Promise<PreparedLane> => {
     "src/catalog.gen.ts": catalogGen(),
     ...source.files,
   };
-  for (const [rel, content] of Object.entries(files)) {
-    await mkdir(dirname(join(dir, rel)), { recursive: true });
-    await writeFile(join(dir, rel), content);
-  }
-  for (const file of ["App.tsx", "check.ts"]) {
+  await writeFiles(dir, files);
+  // The small scene's page is render/App.tsx; the app scene's page comes from its generator.
+  for (const file of app ? ["check.ts"] : ["App.tsx", "check.ts"]) {
     await cp(join(ROOT, "render", file), join(dir, "src", file));
   }
-  return { lane, dir, source };
+  const ready = app ? { selector: '[data-bench="feature"]', count: scale!.features } : { selector: '[data-bench="card"]', count: CARDS };
+  return { lane, dir, source, ready };
 };
 
 interface LsNode {
@@ -157,7 +178,8 @@ const installedVersions = (tree: LsNode, names: Set<string>): Map<string, Set<st
 
 export const installLane = async (prepared: PreparedLane, log: (line: string) => void): Promise<void> => {
   const { lane, dir } = prepared;
-  const lock = join(LOCKS, `${lane.id}.json`);
+  const lock = join(LOCKS, `${lane.lock ?? lane.id}.json`);
+  if (lane.lock && !existsSync(lock)) throw new Error(`no lockfile locks/${lane.lock}.json for ${lane.id}`);
   await rm(join(dir, "node_modules"), { recursive: true, force: true });
   if (existsSync(lock)) {
     await cp(lock, join(dir, "package-lock.json"));
@@ -181,4 +203,4 @@ export const installLane = async (prepared: PreparedLane, log: (line: string) =>
   log(`[prepare] ${lane.id}: installed, ${Object.keys(lane.watch).length} pinned packages deduped`);
 };
 
-export const readLock = async (lane: Lane): Promise<string> => readFile(join(LOCKS, `${lane.id}.json`), "utf8");
+export const readLock = async (lane: Lane): Promise<string> => readFile(join(LOCKS, `${lane.lock ?? lane.id}.json`), "utf8");

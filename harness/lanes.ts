@@ -69,8 +69,15 @@ export const AGE_PINS: Record<string, string> = {
 
 export interface Lane {
   id: string;
-  /** market and wyw make the report; diag lanes answer one question and run only on `diag`. */
-  group: "market" | "wyw" | "diag";
+  /**
+   * market and wyw make the report; diag lanes answer one question and run only on `diag`;
+   * app lanes build the app scene (app/) and run only on `app`.
+   */
+  group: "market" | "wyw" | "diag" | "app";
+  /** The scene the lane builds: the design system alone (`small`, when absent) or the app scene. */
+  scene?: "small" | "app";
+  /** The lane whose lockfile (locks/<lock>.json) and package name this lane installs with. */
+  lock?: string;
   /** Generator options of a diagnostic variant. */
   options?: Record<string, boolean | number>;
   /** Generator module name under generators/. */
@@ -133,7 +140,7 @@ export const SERIES: [string, string][] = [
 
 const linaria = wywStack("2.7.1");
 
-export const LANES: Lane[] = [
+const SMALL_LANES: Lane[] = [
   dxLane("market", "app", "1.5.0", "2.7.1"),
   lane("market-linaria", "market", "linaria", "app", "Linaria 8.3.0", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides),
   lane("market-vanilla-extract", "market", "vanilla-extract", "app", "vanilla-extract 1.21.3", {
@@ -184,6 +191,20 @@ export const LANES: Lane[] = [
     options: { staticVars: true, parallel: true },
   },
 ];
+
+/**
+ * The app scene on the packages and lockfiles of the market lanes (`app-<lib>`) and of the
+ * per-component series (`app-wyw-dx<dx>-wyw<wyw>`; one styles module has no meaning there).
+ */
+const APP_LANES: Lane[] = SMALL_LANES.filter((l) => l.group === "market" || (l.group === "wyw" && l.layout === "app")).map((l) => ({
+  ...l,
+  id: l.group === "market" ? `app-${l.lib}` : l.id.replace(/^wyw-app-/, "app-wyw-"),
+  group: "app",
+  scene: "app",
+  lock: l.id,
+}));
+
+export const LANES: Lane[] = [...SMALL_LANES, ...APP_LANES];
 
 /** The report lanes a diagnostic run measures next to the diag lanes. */
 export const DIAG_COMPARE = ["market-dx-styles", "market-linaria", "market-compiled", "wyw-single-dx1.5.0-wyw2.7.1"];

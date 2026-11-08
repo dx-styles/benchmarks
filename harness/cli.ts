@@ -19,6 +19,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { cpus, totalmem } from "node:os";
 import { join } from "node:path";
 
+import { parseScale, type Scale } from "../app/scene.ts";
 import { fingerprintDiff, measureBrowser } from "./browser.ts";
 import { build, CARDS, measureSize, parallelFallbacks, type SizeMetrics } from "./build.ts";
 import { DIAG_COMPARE, type Lane, LANES } from "./lanes.ts";
@@ -38,6 +39,8 @@ const maxLoad = Number(opt("max-load", "8"));
 const maxWait = Number(opt("max-wait", "900"));
 const settle = Number(opt("settle", "90"));
 const only = opt("lanes", "").split(",").filter(Boolean);
+/** The app scene's scale (app lanes only). */
+const scale = parseScale(rest);
 
 const sh = (cmd: string, args: string[]): string => execFileSync(cmd, args, { encoding: "utf8" }).trim();
 
@@ -75,13 +78,13 @@ const select = (group?: Lane["group"]): Lane[] =>
         ? l.group === "diag" || DIAG_COMPARE.includes(l.id)
         : group
           ? l.group === group
-          : l.group !== "diag",
+          : l.group === "market" || l.group === "wyw",
   );
 
-const prepare = async (lanes: Lane[], install: boolean): Promise<PreparedLane[]> => {
+const prepare = async (lanes: Lane[], install: boolean, appScale: Scale): Promise<PreparedLane[]> => {
   const prepared: PreparedLane[] = [];
   for (const lane of lanes) {
-    const p = await writeLane(lane);
+    const p = await writeLane(lane, appScale);
     if (install) await installLane(p, log);
     prepared.push(p);
   }
@@ -206,23 +209,23 @@ switch (command) {
     if ((await hashes(opt("against", "").split(",").filter(Boolean))) > 0) process.exitCode = 1;
     break;
   case "prepare":
-    await prepare(select(), true);
+    await prepare(select(), true, scale);
     break;
   case "market":
-    await save(await runMarket(await prepare(select("market"), !flag("no-install"))));
+    await save(await runMarket(await prepare(select("market"), !flag("no-install"), scale)));
     break;
   case "wyw":
-    await save(await runWyw(await prepare(select("wyw"), !flag("no-install"))));
+    await save(await runWyw(await prepare(select("wyw"), !flag("no-install"), scale)));
     break;
   case "all": {
-    const prepared = await prepare(select(), !flag("no-install"));
+    const prepared = await prepare(select(), !flag("no-install"), scale);
     await save(await runMarket(prepared.filter((p) => p.lane.group === "market")));
     await save(await runWyw(prepared.filter((p) => p.lane.group === "wyw")));
     await summary();
     break;
   }
   case "diag":
-    await save(await runMarket(await prepare(select("diag"), !flag("no-install")), "diag"));
+    await save(await runMarket(await prepare(select("diag"), !flag("no-install"), scale), "diag"));
     await summary();
     break;
   case "summary":

@@ -11,7 +11,6 @@ import { extname, join, normalize } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 
 import { STATE_SELECTOR } from "../scene/ir.ts";
-import { CARDS } from "./build.ts";
 import type { PreparedLane } from "./prepare.ts";
 import { load1, log } from "./util.ts";
 
@@ -153,14 +152,19 @@ export interface BrowserResult {
   chromium: string;
 }
 
-const visit = async (browser: Browser, url: string, withFingerprint: boolean): Promise<{ fcp: number; lcp: number | null; fingerprint?: string[] }> => {
+const visit = async (
+  browser: Browser,
+  url: string,
+  ready: PreparedLane["ready"],
+  withFingerprint: boolean,
+): Promise<{ fcp: number; lcp: number | null; fingerprint?: string[] }> => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   try {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(url, { waitUntil: "load" });
-    await page.waitForFunction((n) => document.querySelectorAll('[data-bench="card"]').length === n, CARDS, { timeout: 30_000 });
+    await page.waitForFunction(({ selector, count }) => document.querySelectorAll(selector).length === count, ready, { timeout: 120_000 });
     if (errors.length > 0) throw new Error(`page error: ${errors[0]}`);
     const paint = (await page.evaluate(PAINT)) as { fcp: number | null; lcp: number | null };
     if (paint.fcp === null) throw new Error("no first-contentful-paint entry");
@@ -184,7 +188,7 @@ export const measureBrowser = async (lanes: PreparedLane[], samples: number): Pr
     for (let round = 0; round <= samples; round += 1) {
       const order = round % 2 === 0 ? lanes : [...lanes].reverse();
       for (const p of order) {
-        const visitResult = await visit(browser, servers.get(p.lane.id)!.url, round === 0);
+        const visitResult = await visit(browser, servers.get(p.lane.id)!.url, p.ready, round === 0);
         const result = results.get(p.lane.id)!;
         if (round === 0) result.fingerprint = visitResult.fingerprint ?? [];
         else result.samples.push({ fcp: visitResult.fcp, lcp: visitResult.lcp, load: load1() });
