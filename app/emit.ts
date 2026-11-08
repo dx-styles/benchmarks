@@ -3,7 +3,7 @@
  * feature module, the page, and the one-line `ui` change that lets a feature merge its own
  * class onto a design-system element. The library generators fill in the styles.
  */
-import { componentName } from "../generators/common.ts";
+import { componentName, type LaneSource } from "../generators/common.ts";
 import { parentOf, type Feature, type Scene } from "./scene.ts";
 
 export const appHeader = (lib: string): string =>
@@ -139,3 +139,15 @@ export const mergeUiClassName = (ui: string): string => {
   if (!ui.includes(UI_LINE)) throw new Error("mergeUiClassName: no `return createElement(TAGS[s]!, …)` line in ui.ts");
   return ui.replace(UI_LINE, UI_MERGED);
 };
+
+/** An app lane's source: the design system, the logic modules, the page and the given files. */
+export const appSource = (scene: Scene, base: LaneSource, o: { mergeUi: boolean; files: Record<string, string> }): LaneSource => ({
+  ...base,
+  files: {
+    ...base.files,
+    ...(o.mergeUi ? { "src/ui.ts": mergeUiClassName(base.files["src/ui.ts"]!) } : {}),
+    ...logicFiles(scene),
+    "src/App.tsx": appPage(scene),
+    ...o.files,
+  },
+});

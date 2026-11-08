@@ -25,7 +25,7 @@ const ref = (path: string): string => {
 };
 
 const CONDITION: Record<string, string> = { ":hover": "_hover", ":active": "_active", ":focus-visible": "_focusVisible", ":disabled": "_disabled" };
-const obj = (rule: Rule, indent: string): string => jsRule(rule, ref, indent, (s) => CONDITION[s]!).replace(/"(_\w+)":/g, "$1:");
+export const obj = (rule: Rule, indent: string): string => jsRule(rule, ref, indent, (s) => CONDITION[s]!).replace(/"(_\w+)":/g, "$1:");
 
 const slotSource = (slot: Slot): string => {
   if (slot.kind === "flat") return `export const ${slot.name} = css(${obj(slot.rule, "  ")});`;

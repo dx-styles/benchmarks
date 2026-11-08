@@ -8,10 +8,10 @@ import { HEADER, jsValue, key, type LaneSource } from "./common.ts";
 
 const LIB = "stylex";
 const ref = (path: string): string => path; // `color.accent600`: the defineVars group is imported by name
-const GROUPS = Object.keys(TOKENS);
+export const GROUPS = Object.keys(TOKENS);
 
 /** A rule as a StyleX namespace: a property set in a state becomes `{ default, ":hover": … }`. */
-const namespace = (rule: Rule, indent: string): string => {
+export const namespace = (rule: Rule, indent: string): string => {
   const props = new Map<string, Map<string, Value | null>>();
   const set = (prop: string, condition: string, value: Value): void => {
     const entry = props.get(prop) ?? new Map<string, Value | null>([["default", null]]);

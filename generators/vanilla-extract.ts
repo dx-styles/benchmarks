@@ -9,7 +9,7 @@ import { HEADER, jsRule, key, type LaneSource } from "./common.ts";
 const LIB = "vanilla-extract";
 const ref = (path: string): string => `t.${path}`;
 // vanilla-extract takes simple pseudo selectors as top-level keys (":hover").
-const obj = (rule: Rule, indent: string): string => jsRule(rule, ref, indent, (s) => s);
+export const obj = (rule: Rule, indent: string): string => jsRule(rule, ref, indent, (s) => s);
 
 const slotSource = (slot: Slot): string => {
   if (slot.kind === "flat") return `export const ${slot.name} = style(${obj(slot.rule, "  ")});`;
