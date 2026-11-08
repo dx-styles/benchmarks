@@ -14,6 +14,11 @@ const LIBS: Record<string, { styles: (i: number, files: Record<string, string>) 
   panda: { styles: (i, x) => x[`src/features/f-${i}.tsx`]!, decl: /= css\(/g, barrels: false },
   stylex: { styles: (i, x) => x[`src/features/f-${i}.tsx`]!, decl: /^  r\d+: \{/gm, barrels: true },
   "css-modules": { styles: (i, x) => x[`src/features/f-${i}.module.css`]!, decl: /^\.r\d+ \{/gm, barrels: false },
+  // component libraries: rule 1 is the `Target = styled(Component)`, the others are own declarations
+  compiled: { styles: (i, x) => x[`src/features/f-${i}.tsx`]!, decl: /= css\(/g, barrels: true },
+  emotion: { styles: (i, x) => x[`src/features/f-${i}.tsx`]!, decl: /= styled\./g, barrels: true },
+  "styled-components": { styles: (i, x) => x[`src/features/f-${i}.tsx`]!, decl: /= styled\./g, barrels: true },
+  "next-yak": { styles: (i, x) => x[`src/features/f-${i}.tsx`]!, decl: /= styled\./g, barrels: false },
 };
 
 for (const [lib, expect] of Object.entries(LIBS)) {
@@ -32,9 +37,15 @@ for (const [lib, expect] of Object.entries(LIBS)) {
     for (const f of small.features) {
       const tsx = out.files[`src/features/f-${f.index}.tsx`]!;
       assert.ok(tsx, `feature ${f.index}`);
-      assert.equal(expect.styles(f.index, out.files).match(expect.decl)?.length, f.rules.length, `rules of feature ${f.index}`);
+      const own = CLASS_BASED.has(lib) ? f.rules.length : f.rules.length - 1;
+      assert.equal(expect.styles(f.index, out.files).match(expect.decl)?.length, own, `rules of feature ${f.index}`);
       assert.equal(tsx.includes(`"../tokens/g${f.group}-1`) || (out.files[`src/features/f-${f.index}.css.ts`] ?? "").includes(`"../tokens/g${f.group}-1"`), expect.barrels);
-      assert.match(tsx, new RegExp(`ui\\.node\\("${f.target.slot}", "${f.target.variant}"`));
+      if (CLASS_BASED.has(lib)) {
+        assert.match(tsx, new RegExp(`ui\\.node\\("${f.target.slot}", "${f.target.variant}"`));
+      } else {
+        assert.equal(tsx.match(/= styled\(/g)?.length, 1);
+        assert.ok(tsx.includes(`<Target $v="${f.target.variant}">`), `target of feature ${f.index}`);
+      }
     }
   });
 }
