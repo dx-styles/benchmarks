@@ -49,7 +49,7 @@ test("targets are margin-free recipes outside form, list and table tags", () => 
     const recipe = TARGETS.find((r) => r.name === f.target.slot)!;
     assert.ok(f.target.variant in recipe.variants);
     assert.equal(f.target.module, recipe.module);
-    assert.deepEqual(Object.keys(f.rules[1]!.decls).sort(), ["marginInlineStart", "marginTop"]);
+    assert.deepEqual(Object.keys(f.rules[1]!.decls).sort(), ["marginBlockStart", "marginInlineStart"]);
     assert.equal(f.rules[1]!.states, undefined);
   }
 });

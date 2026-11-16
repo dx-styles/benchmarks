@@ -178,7 +178,10 @@ export const buildScene = (scale: Scale): Scene => {
     const dense = index % scale.denseEvery === scale.denseEvery - 1;
     const rules: Rule[] = [];
     for (let k = 0; k < (dense ? scale.denseRules : scale.rules); k++) {
-      rules.push(k === 1 ? { decls: { marginTop: pick(SPACE), marginInlineStart: pick(SPACE) } } : ownRule());
+      // Rule 1 sets two flow-relative margins. A physical side next to a flow-relative one
+      // (marginTop with marginInlineStart) can be the same side in a vertical writing mode, and a
+      // compiler that emits one class per declaration then has no order for the two.
+      rules.push(k === 1 ? { decls: { marginBlockStart: pick(SPACE), marginInlineStart: pick(SPACE) } } : ownRule());
     }
     const leaves: number[] = [];
     for (let k = index; k < leafCount; k += scale.features) leaves.push(firstLeaf + k);
