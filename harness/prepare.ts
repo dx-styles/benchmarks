@@ -134,7 +134,7 @@ export const writeLane = async (lane: Lane, scale?: Scale): Promise<PreparedLane
         private: true,
         type: "module",
         dependencies: lane.deps,
-        overrides: { ...AGE_PINS, ...lane.overrides },
+        overrides: { ...AGE_PINS, ...lane.pins, ...lane.overrides },
       },
       null,
       2,

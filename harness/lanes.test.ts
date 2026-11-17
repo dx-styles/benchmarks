@@ -1,8 +1,54 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 
 import { generate } from "../generators/panda.ts";
 import { laneById } from "./lanes.ts";
+import { ROOT } from "./util.ts";
+
+// wyw-in-js 2.7.2 needs minimatch ^11.0.5, and no release of that range is as old as the
+// release-age rule asks; such packages are held at the oldest release the range accepts.
+test("wyw 2.7.2: the lanes hold the engine's young dependencies at the oldest release its ranges accept", () => {
+  const floors = { "minimatch@^11": "11.0.5", "@isaacs/nonrecursive-glob-match@^1": "1.1.0", "brace-expansion@^5": "5.0.12" };
+  for (const id of ["wyw-app-dx1.5.0-wyw2.7.2", "wyw-single-dx1.5.0-wyw2.7.2", "app-wyw-dx1.5.0-wyw2.7.2"]) {
+    const lane = laneById(id);
+    assert.deepEqual(lane.pins, floors, id);
+    assert.equal(lane.overrides["@wyw-in-js/transform"], "2.7.2", id);
+    assert.ok(!Object.keys(lane.watch).some((name) => name in floors), `${id}: a pin is not a watched package name`);
+  }
+  for (const id of ["wyw-app-dx1.5.0-wyw2.7.2", "wyw-single-dx1.5.0-wyw2.7.2"]) {
+    const lock = JSON.parse(readFileSync(join(ROOT, "locks", `${id}.json`), "utf8")) as { packages: Record<string, { version?: string }> };
+    const installed = (name: string): string[] =>
+      [...new Set(Object.entries(lock.packages).filter(([path]) => path.endsWith(`node_modules/${name}`)).map(([, entry]) => entry.version!))].sort();
+    assert.deepEqual(installed("@wyw-in-js/transform"), ["2.7.2"], id);
+    assert.ok(installed("minimatch").includes("11.0.5") && !installed("minimatch").some((v) => v.startsWith("11.") && v !== "11.0.5"), `${id}: minimatch ${installed("minimatch")}`);
+    assert.deepEqual(installed("@isaacs/nonrecursive-glob-match"), ["1.1.0"], id);
+    assert.ok(!installed("brace-expansion").some((v) => v.startsWith("5.") && v !== "5.0.12"), `${id}: brace-expansion ${installed("brace-expansion")}`);
+  }
+  assert.equal(laneById("app-wyw-dx1.5.0-wyw2.7.1").pins, undefined);
+});
+
+// A fresh install would take the newest third-party releases (rolldown, …), so 2.7.1 against
+// 2.7.2 would also compare bundlers. The 2.7.2 lockfiles are the 2.7.1 ones updated in place.
+test("wyw 2.7.2: the lockfiles differ from the 2.7.1 ones only in the engine and its floor", () => {
+  const engine = (name: string): boolean =>
+    name.startsWith("@wyw-in-js/") || ["minimatch", "brace-expansion", "@isaacs/nonrecursive-glob-match", "balanced-match"].includes(name);
+  const packages = (id: string): Set<string> => {
+    const lock = JSON.parse(readFileSync(join(ROOT, "locks", `${id}.json`), "utf8")) as { packages: Record<string, { version?: string }> };
+    return new Set(
+      Object.entries(lock.packages)
+        .filter(([path]) => path.includes("node_modules/"))
+        .map(([path, entry]) => `${path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length)}@${entry.version}`),
+    );
+  };
+  for (const layout of ["app", "single"]) {
+    const before = packages(`wyw-${layout}-dx1.5.0-wyw2.7.1`);
+    const after = packages(`wyw-${layout}-dx1.5.0-wyw2.7.2`);
+    const changed = [...before].filter((p) => !after.has(p)).concat([...after].filter((p) => !before.has(p)));
+    assert.deepEqual(changed.filter((p) => !engine(p.slice(0, p.lastIndexOf("@")))), [], layout);
+  }
+});
 
 // Without a preset Panda 2.4.0 defines no conditions: every `_hover`, `_active`, `_focusVisible`
 // and `_disabled` block of the lane's styles is dropped without a warning.

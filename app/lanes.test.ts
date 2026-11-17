@@ -8,9 +8,10 @@ import { ROOT } from "../harness/util.ts";
 import { generate as generatePanda } from "./generators/panda.ts";
 import { buildScene, DEFAULT_SCALE } from "./scene.ts";
 
-test("18 app lanes, each on an existing lockfile with its lock lane's packages", () => {
+test("19 app lanes, each on an existing lockfile with its lock lane's packages", () => {
   const app = LANES.filter((l) => l.group === "app");
-  assert.equal(app.length, 18);
+  assert.equal(app.length, 19);
+  assert.ok(app.some((l) => l.id === "app-wyw-dx1.5.0-wyw2.7.2"));
   for (const lane of app) {
     assert.equal(lane.scene, "app");
     const lock = laneById(lane.lock!);

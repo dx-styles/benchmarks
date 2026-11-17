@@ -8,18 +8,23 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { PINNED_ON } from "./lanes.ts";
+import { ENGINE_FLOORS, PINNED_ON } from "./lanes.ts";
 import { log, ROOT } from "./util.ts";
 
 const CUTOFF = Date.parse(`${PINNED_ON}T00:00:00Z`) - 7 * 24 * 3600 * 1000;
+// The engine's dependency floor: the exact versions ENGINE_FLOORS holds, and no others.
+const FLOORS = new Set(
+  Object.values(ENGINE_FLOORS).flatMap((pins) => Object.entries(pins).map(([key, version]) => `${key.slice(0, key.lastIndexOf("@"))}@${version}`)),
+);
 // The measured engine and its products, and the browser-data packages that browserslist
 // users are expected to keep current (they publish almost daily).
-const EXEMPT = (name: string): boolean =>
+const EXEMPT = (name: string, version: string): boolean =>
   name === "dx-styles" ||
   name.startsWith("@wyw-in-js/") ||
   name.startsWith("@linaria/") ||
   name === "caniuse-lite" ||
-  name === "electron-to-chromium";
+  name === "electron-to-chromium" ||
+  FLOORS.has(`${name}@${version}`);
 
 const lockfiles = [join(ROOT, "package-lock.json"), ...(await readdir(join(ROOT, "locks"))).map((f) => join(ROOT, "locks", f))];
 const wanted = new Map<string, Set<string>>();
@@ -47,7 +52,7 @@ for (let i = 0; i < names.length; i += 12) {
       const times = await fetchTimes(name);
       for (const version of wanted.get(name)!) {
         const published = Date.parse(times[version] ?? "");
-        if (!(published <= CUTOFF) && !EXEMPT(name)) offenders.push(`${name}@${version} (${times[version] ?? "unknown"})`);
+        if (!(published <= CUTOFF) && !EXEMPT(name, version)) offenders.push(`${name}@${version} (${times[version] ?? "unknown"})`);
       }
     }),
   );

@@ -29,6 +29,17 @@ export const WYW: Record<string, Record<string, string>> = {
   "2.5.1": { transform: "2.5.1", "processor-utils": "2.5.0", shared: "2.5.0", vite: "2.5.1" },
   "2.6.0": { transform: "2.6.0", "processor-utils": "2.6.0", shared: "2.6.0", vite: "2.6.0" },
   "2.7.1": { transform: "2.7.1", "processor-utils": "2.7.1", shared: "2.7.1", vite: "2.7.1" },
+  "2.7.2": { transform: "2.7.2", "processor-utils": "2.7.2", shared: "2.7.2", vite: "2.7.2" },
+};
+
+/**
+ * Third-party packages that a wyw-in-js release requires in a range with no release as old
+ * as the release-age rule asks (wyw 2.7.2 moved to minimatch ^11.0.5, published 2026-11-05),
+ * and their own dependencies: held at the oldest release each range accepts, as part of the
+ * measured engine's dependency floor (`release-age.ts` exempts exactly these versions).
+ */
+export const ENGINE_FLOORS: Record<string, Record<string, string>> = {
+  "2.7.2": { "minimatch@^11": "11.0.5", "@isaacs/nonrecursive-glob-match@^1": "1.1.0", "brace-expansion@^5": "5.0.12" },
 };
 
 const wywStack = (version: string): { deps: Record<string, string>; overrides: Record<string, string> } => {
@@ -87,6 +98,8 @@ export interface Lane {
   label: string;
   deps: Record<string, string>;
   overrides: Record<string, string>;
+  /** Range overrides (`name@range`) of the engine's dependency floor, not watched (ENGINE_FLOORS). */
+  pins?: Record<string, string>;
   /** Packages whose single installed version the dedupe check asserts. */
   watch: Record<string, string>;
 }
@@ -115,7 +128,7 @@ const lane = (
 
 const dxLane = (group: Lane["group"], layout: Layout, dx: string, wyw: string): Lane => {
   const stack = wywStack(wyw);
-  return lane(
+  const made = lane(
     group === "market" ? "market-dx-styles" : `wyw-${layout}-dx${dx}-wyw${wyw}`,
     group,
     "dx-styles",
@@ -124,6 +137,7 @@ const dxLane = (group: Lane["group"], layout: Layout, dx: string, wyw: string): 
     { "dx-styles": dx, ...stack.deps },
     stack.overrides,
   );
+  return ENGINE_FLOORS[wyw] ? { ...made, pins: ENGINE_FLOORS[wyw] } : made;
 };
 
 /** dx-styles × wyw-in-js combinations of the version series (dx-styles 1.3.0 accepts wyw ≥ 2.3.0). */
@@ -136,6 +150,7 @@ export const SERIES: [string, string][] = [
   ["1.4.1", "2.4.4"],
   ["1.4.1", "2.7.1"],
   ["1.5.0", "2.7.1"],
+  ["1.5.0", "2.7.2"],
 ];
 
 const linaria = wywStack("2.7.1");
