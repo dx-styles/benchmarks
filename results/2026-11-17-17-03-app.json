@@ -1,0 +1,2774 @@
+{
+  "group": "app",
+  "environment": {
+    "date": "2026-11-17 18:13 UTC",
+    "machine": "Apple M3 Max",
+    "cores": 16,
+    "memoryGb": 64,
+    "os": "macOS 26.6.2",
+    "node": "24.4.1",
+    "npm": "11.4.2",
+    "chromium": "156.0.8078.4",
+    "benchCommit": "408f045",
+    "cards": 120,
+    "rounds": 7,
+    "maxLoad": 8,
+    "buildTimeout": 900
+  },
+  "lanes": [
+    {
+      "id": "app-dx-styles",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.5.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "market-dx-styles"
+    },
+    {
+      "id": "app-linaria",
+      "group": "app",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "market-linaria"
+    },
+    {
+      "id": "app-vanilla-extract",
+      "group": "app",
+      "lib": "vanilla-extract",
+      "layout": "app",
+      "label": "vanilla-extract 1.21.3",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@vanilla-extract/css": "1.21.3",
+        "@vanilla-extract/recipes": "0.5.7",
+        "@vanilla-extract/vite-plugin": "5.2.6"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@vanilla-extract/css": "1.21.3",
+        "@vanilla-extract/recipes": "0.5.7",
+        "@vanilla-extract/vite-plugin": "5.2.6"
+      },
+      "scene": "app",
+      "lock": "market-vanilla-extract"
+    },
+    {
+      "id": "app-panda",
+      "group": "app",
+      "lib": "panda",
+      "layout": "app",
+      "label": "Panda 2.4.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@pandacss/dev": "2.4.0",
+        "@pandacss/preset-base": "2.4.0",
+        "postcss": "8.5.32"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@pandacss/dev": "2.4.0",
+        "@pandacss/preset-base": "2.4.0",
+        "postcss": "8.5.32"
+      },
+      "scene": "app",
+      "lock": "market-panda"
+    },
+    {
+      "id": "app-stylex",
+      "group": "app",
+      "lib": "stylex",
+      "layout": "app",
+      "label": "StyleX 0.19.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@stylexjs/stylex": "0.19.1",
+        "@stylexjs/unplugin": "0.19.1"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@stylexjs/stylex": "0.19.1",
+        "@stylexjs/unplugin": "0.19.1"
+      },
+      "scene": "app",
+      "lock": "market-stylex"
+    },
+    {
+      "id": "app-compiled",
+      "group": "app",
+      "lib": "compiled",
+      "layout": "app",
+      "label": "Compiled 2.0.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "scene": "app",
+      "lock": "market-compiled"
+    },
+    {
+      "id": "app-emotion",
+      "group": "app",
+      "lib": "emotion",
+      "layout": "app",
+      "label": "Emotion 11.14",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1"
+      },
+      "scene": "app",
+      "lock": "market-emotion"
+    },
+    {
+      "id": "app-styled-components",
+      "group": "app",
+      "lib": "styled-components",
+      "layout": "app",
+      "label": "styled-components 6.6.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "styled-components": "6.6.0"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "styled-components": "6.6.0"
+      },
+      "scene": "app",
+      "lock": "market-styled-components"
+    },
+    {
+      "id": "app-next-yak",
+      "group": "app",
+      "lib": "next-yak",
+      "layout": "app",
+      "label": "next-yak 9.10.3",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "next-yak": "9.10.3"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "next-yak": "9.10.3"
+      },
+      "scene": "app",
+      "lock": "market-next-yak"
+    },
+    {
+      "id": "app-css-modules",
+      "group": "app",
+      "lib": "css-modules",
+      "layout": "app",
+      "label": "CSS Modules (no library)",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2"
+      },
+      "scene": "app",
+      "lock": "market-css-modules"
+    },
+    {
+      "id": "app-wyw-dx1.3.0-wyw2.3.0",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.3.0 · wyw 2.3.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.3.0"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.3.0",
+        "@wyw-in-js/processor-utils": "2.3.0",
+        "@wyw-in-js/shared": "2.3.0",
+        "@wyw-in-js/vite": "2.3.0"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.3.0",
+        "@wyw-in-js/transform": "2.3.0",
+        "@wyw-in-js/processor-utils": "2.3.0",
+        "@wyw-in-js/shared": "2.3.0"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.3.0-wyw2.3.0"
+    },
+    {
+      "id": "app-wyw-dx1.3.0-wyw2.4.4",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.3.0 · wyw 2.4.4",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.4.4"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.4.4",
+        "@wyw-in-js/processor-utils": "2.4.1",
+        "@wyw-in-js/shared": "2.4.0",
+        "@wyw-in-js/vite": "2.4.4"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.4.4",
+        "@wyw-in-js/transform": "2.4.4",
+        "@wyw-in-js/processor-utils": "2.4.1",
+        "@wyw-in-js/shared": "2.4.0"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.3.0-wyw2.4.4"
+    },
+    {
+      "id": "app-wyw-dx1.3.0-wyw2.5.1",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.3.0 · wyw 2.5.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.5.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.5.1",
+        "@wyw-in-js/processor-utils": "2.5.0",
+        "@wyw-in-js/shared": "2.5.0",
+        "@wyw-in-js/vite": "2.5.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.5.1",
+        "@wyw-in-js/transform": "2.5.1",
+        "@wyw-in-js/processor-utils": "2.5.0",
+        "@wyw-in-js/shared": "2.5.0"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.3.0-wyw2.5.1"
+    },
+    {
+      "id": "app-wyw-dx1.3.0-wyw2.6.0",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.3.0 · wyw 2.6.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.6.0"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.6.0",
+        "@wyw-in-js/processor-utils": "2.6.0",
+        "@wyw-in-js/shared": "2.6.0",
+        "@wyw-in-js/vite": "2.6.0"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.6.0",
+        "@wyw-in-js/transform": "2.6.0",
+        "@wyw-in-js/processor-utils": "2.6.0",
+        "@wyw-in-js/shared": "2.6.0"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.3.0-wyw2.6.0"
+    },
+    {
+      "id": "app-wyw-dx1.3.0-wyw2.7.1",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.3.0 · wyw 2.7.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.3.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.3.0-wyw2.7.1"
+    },
+    {
+      "id": "app-wyw-dx1.4.1-wyw2.4.4",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.4.1 · wyw 2.4.4",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.4.1",
+        "@wyw-in-js/vite": "2.4.4"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.4.4",
+        "@wyw-in-js/processor-utils": "2.4.1",
+        "@wyw-in-js/shared": "2.4.0",
+        "@wyw-in-js/vite": "2.4.4"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.4.1",
+        "@wyw-in-js/vite": "2.4.4",
+        "@wyw-in-js/transform": "2.4.4",
+        "@wyw-in-js/processor-utils": "2.4.1",
+        "@wyw-in-js/shared": "2.4.0"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.4.1-wyw2.4.4"
+    },
+    {
+      "id": "app-wyw-dx1.4.1-wyw2.7.1",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.4.1 · wyw 2.7.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.4.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.4.1",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.4.1-wyw2.7.1"
+    },
+    {
+      "id": "app-wyw-dx1.5.0-wyw2.7.1",
+      "group": "app",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.5.0 · wyw 2.7.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1",
+        "@wyw-in-js/vite": "2.7.1"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.5.0",
+        "@wyw-in-js/vite": "2.7.1",
+        "@wyw-in-js/transform": "2.7.1",
+        "@wyw-in-js/processor-utils": "2.7.1",
+        "@wyw-in-js/shared": "2.7.1"
+      },
+      "scene": "app",
+      "lock": "wyw-app-dx1.5.0-wyw2.7.1"
+    }
+  ],
+  "builds": [
+    {
+      "lane": "app-dx-styles",
+      "round": 0,
+      "cold": 12091.481665999978,
+      "warm": 12145.913249999983,
+      "load": 5.2,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 0,
+      "cold": 14990.946375,
+      "warm": 14997.862916999962,
+      "load": 4.7,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 0,
+      "cold": 4937.619542,
+      "warm": 4115.879375000019,
+      "load": 5,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-panda",
+      "round": 0,
+      "cold": 4320.770499999984,
+      "warm": 3249.7104579999577,
+      "load": 4.6,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 0,
+      "cold": 10988.979499999958,
+      "warm": 10457.349665999995,
+      "load": 4.4,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 0,
+      "cold": 33329.25237500004,
+      "warm": 33183.07962500001,
+      "load": 4.3,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 0,
+      "cold": 1335.4442500000005,
+      "warm": 971.1041669999831,
+      "load": 5.3,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 0,
+      "cold": 1280.114709000045,
+      "warm": 979.8451249999925,
+      "load": 5.1,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 0,
+      "cold": 1956.169292000006,
+      "warm": 1644.398542000039,
+      "load": 5.1,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 0,
+      "cold": 2748.9982090000412,
+      "warm": 2683.623499999987,
+      "load": 5.2,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 0,
+      "cold": 47221.59179199999,
+      "warm": 46275.43091699999,
+      "load": 5.2,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 0,
+      "cold": 35919.13645800005,
+      "warm": 35520.070916999946,
+      "load": 3.3,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 0,
+      "cold": 21514.74754100002,
+      "warm": 22888.67854200001,
+      "load": 2.9,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 0,
+      "cold": 10843.554832999944,
+      "warm": 10738.436749999993,
+      "load": 3.4,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 0,
+      "cold": 10838.865792000084,
+      "warm": 10576.051875000005,
+      "load": 3.5,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 0,
+      "cold": 35640.676833000034,
+      "warm": 35111.33637500007,
+      "load": 3,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 0,
+      "cold": 11044.974916000036,
+      "warm": 10929.874707999988,
+      "load": 3.9,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 0,
+      "cold": 11118.176250000019,
+      "warm": 10756.908708999981,
+      "load": 4,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 1,
+      "cold": 10691.341125000035,
+      "warm": 10901.311749999993,
+      "load": 3.7,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 1,
+      "cold": 10687.983583000023,
+      "warm": 10585.963958999957,
+      "load": 3.8,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 1,
+      "cold": 35256.306584000005,
+      "warm": 35303.236999999965,
+      "load": 4,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 1,
+      "cold": 10734.506707999972,
+      "warm": 10708.008374999976,
+      "load": 3.9,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 1,
+      "cold": 10996.002832999919,
+      "warm": 10646.501792000025,
+      "load": 3.8,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 1,
+      "cold": 23251.787417000043,
+      "warm": 21702.957209000015,
+      "load": 4,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 1,
+      "cold": 35437.92570800008,
+      "warm": 35246.42670800001,
+      "load": 3.3,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 1,
+      "cold": 45887.76537499996,
+      "warm": 46705.60229099984,
+      "load": 2.7,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 1,
+      "cold": 2702.7069999999367,
+      "warm": 2869.003499999875,
+      "load": 5.4,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 1,
+      "cold": 1880.6471669999883,
+      "warm": 1648.4039580000099,
+      "load": 5.1,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 1,
+      "cold": 1229.373499999987,
+      "warm": 1031.4797499999404,
+      "load": 5.3,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 1,
+      "cold": 1277.3222499999683,
+      "warm": 970.6776250000112,
+      "load": 5.3,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 1,
+      "cold": 34165.04112499999,
+      "warm": 33822.34320899984,
+      "load": 4.9,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 1,
+      "cold": 10750.021332999924,
+      "warm": 10458.77204099996,
+      "load": 4.5,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-panda",
+      "round": 1,
+      "cold": 3724.4526659999974,
+      "warm": 3202.5944169999566,
+      "load": 4,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 1,
+      "cold": 4343.619292000076,
+      "warm": 4141.828916999977,
+      "load": 6.7,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 1,
+      "cold": 13729.080249999883,
+      "warm": 13734.347874999978,
+      "load": 6.5,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-dx-styles",
+      "round": 1,
+      "cold": 10976.552500000224,
+      "warm": 11058.566417000024,
+      "load": 5.3,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-dx-styles",
+      "round": 2,
+      "cold": 12069.98845799989,
+      "warm": 12367.013917000033,
+      "load": 4.4,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 2,
+      "cold": 15275.428000000073,
+      "warm": 15415.245832999935,
+      "load": 6.8,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 2,
+      "cold": 5169.271166999824,
+      "warm": 4925.377583999885,
+      "load": 6,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-panda",
+      "round": 2,
+      "cold": 3744.688957999926,
+      "warm": 3519.775249999948,
+      "load": 6.9,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 2,
+      "cold": 11549.510916,
+      "warm": 11603.16391699994,
+      "load": 8.1,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 2,
+      "cold": 38061.526458000066,
+      "warm": 33315.1225409999,
+      "load": 7.3,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 2,
+      "cold": 1230.1683330000378,
+      "warm": 1008.6924999998882,
+      "load": 5.7,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 2,
+      "cold": 1234.1980840000324,
+      "warm": 980.123915999895,
+      "load": 5.7,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 2,
+      "cold": 1929.985417000018,
+      "warm": 1680.241083000088,
+      "load": 7.7,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 2,
+      "cold": 2802.184999999823,
+      "warm": 2666.8207920000423,
+      "load": 7.7,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 2,
+      "cold": 51536.5959999999,
+      "warm": 53521.414000000106,
+      "load": 7.8,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 2,
+      "cold": 43229.37841699994,
+      "warm": 42307.96924999985,
+      "load": 6.8,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 2,
+      "cold": 26635.32304200018,
+      "warm": 27748.511959000025,
+      "load": 9.2,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 2,
+      "cold": 13177.709584000055,
+      "warm": 12451.73041700013,
+      "load": 6.9,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 2,
+      "cold": 12734.210709000006,
+      "warm": 11417.650542000076,
+      "load": 8.7,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 2,
+      "cold": 35307.557834000094,
+      "warm": 35445.4326249999,
+      "load": 8,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 2,
+      "cold": 11014.061375000048,
+      "warm": 10808.40062500001,
+      "load": 5.9,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 2,
+      "cold": 11251.448875000002,
+      "warm": 10706.351334000006,
+      "load": 5.8,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 3,
+      "cold": 10905.991666000104,
+      "warm": 10586.328541999916,
+      "load": 5.4,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 3,
+      "cold": 10965.914915999863,
+      "warm": 10678.007332999958,
+      "load": 4.8,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 3,
+      "cold": 35212.0280830001,
+      "warm": 35420.3109579999,
+      "load": 4.1,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 3,
+      "cold": 10812.21312500001,
+      "warm": 10845.269291999983,
+      "load": 4.4,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 3,
+      "cold": 10770.946833000053,
+      "warm": 10997.737875000108,
+      "load": 3.8,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 3,
+      "cold": 23205.092916999944,
+      "warm": 21749.7607499999,
+      "load": 4.1,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 3,
+      "cold": 35438.90183300013,
+      "warm": 35081.26295799995,
+      "load": 4,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 3,
+      "cold": 45993.197042000014,
+      "warm": 46325.10766700003,
+      "load": 7.9,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 3,
+      "cold": 2825.4462500000373,
+      "warm": 2581.1850829999894,
+      "load": 5,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 3,
+      "cold": 1957.5104160001501,
+      "warm": 1678.1905829999596,
+      "load": 5.3,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 3,
+      "cold": 1279.2847909997217,
+      "warm": 980.5324160000309,
+      "load": 5.3,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 3,
+      "cold": 1365.622791999951,
+      "warm": 1006.6637920001522,
+      "load": 5.3,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 3,
+      "cold": 33030.78887499962,
+      "warm": 33629.171875,
+      "load": 5.9,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 3,
+      "cold": 10800.84287500009,
+      "warm": 10528.263749999925,
+      "load": 5.7,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-panda",
+      "round": 3,
+      "cold": 3648.439166000113,
+      "warm": 3204.6259169997647,
+      "load": 4.9,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 3,
+      "cold": 4419.413041000254,
+      "warm": 4103.031541999895,
+      "load": 4.3,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 3,
+      "cold": 13982.273124999832,
+      "warm": 13514.07899999991,
+      "load": 4,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-dx-styles",
+      "round": 3,
+      "cold": 11145.406457999721,
+      "warm": 10533.103833000176,
+      "load": 3.6,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-dx-styles",
+      "round": 4,
+      "cold": 10883.538582999725,
+      "warm": 10915.194999999832,
+      "load": 4.2,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 4,
+      "cold": 13483.515124999918,
+      "warm": 13815.221582999919,
+      "load": 4.7,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 4,
+      "cold": 4261.436957999598,
+      "warm": 4199.608833000064,
+      "load": 4.2,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-panda",
+      "round": 4,
+      "cold": 3293.066792000085,
+      "warm": 3225.6365410001017,
+      "load": 4.3,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 4,
+      "cold": 10439.756500000134,
+      "warm": 10473.066875000019,
+      "load": 4.2,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 4,
+      "cold": 32603.820249999873,
+      "warm": 32447.628583999816,
+      "load": 3.5,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 4,
+      "cold": 1190.6315419999883,
+      "warm": 961.4472499997355,
+      "load": 4,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 4,
+      "cold": 1204.762624999974,
+      "warm": 957.169666999951,
+      "load": 3.8,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 4,
+      "cold": 1893.6548750000075,
+      "warm": 1688.2259590001777,
+      "load": 3.8,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 4,
+      "cold": 2639.3562500001863,
+      "warm": 2797.5638749999925,
+      "load": 3.8,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 4,
+      "cold": 46151.96987499995,
+      "warm": 46758.61416600039,
+      "load": 4,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 4,
+      "cold": 36046.932084000204,
+      "warm": 35616.792332999874,
+      "load": 3.2,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 4,
+      "cold": 21908.65687499987,
+      "warm": 23483.85787500022,
+      "load": 5.1,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 4,
+      "cold": 11038.921375000384,
+      "warm": 10637.841458000243,
+      "load": 5.7,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 4,
+      "cold": 11293.543500000145,
+      "warm": 11068.884624999948,
+      "load": 5.1,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 4,
+      "cold": 35631.72825000016,
+      "warm": 35278.58295800025,
+      "load": 4.9,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 4,
+      "cold": 10858.183209000155,
+      "warm": 10892.891500000376,
+      "load": 4.3,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 4,
+      "cold": 11002.204999999609,
+      "warm": 11074.113875000272,
+      "load": 4.6,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 5,
+      "cold": 10769.523499999661,
+      "warm": 10641.159583999775,
+      "load": 6,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 5,
+      "cold": 10821.543291999958,
+      "warm": 10761.50183300022,
+      "load": 7.5,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 5,
+      "cold": 35752.757083999924,
+      "warm": 35258.24954200024,
+      "load": 6,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 5,
+      "cold": 10961.59129199991,
+      "warm": 10718.25312500028,
+      "load": 5.4,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 5,
+      "cold": 10910.123875000048,
+      "warm": 10798.183583999984,
+      "load": 6.2,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 5,
+      "cold": 21693.448083000258,
+      "warm": 21373.462458000053,
+      "load": 7.9,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 5,
+      "cold": 35641.51954199979,
+      "warm": 35649.760624999646,
+      "load": 5.1,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 5,
+      "cold": 45565.84887500014,
+      "warm": 45481.235041999724,
+      "load": 4.1,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 5,
+      "cold": 2710.387416999787,
+      "warm": 2609.951874999795,
+      "load": 3.3,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 5,
+      "cold": 1885.225500000175,
+      "warm": 1656.9093329999596,
+      "load": 3.1,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 5,
+      "cold": 1223.3294579996727,
+      "warm": 975.7326250001788,
+      "load": 3,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 5,
+      "cold": 1325.865959000308,
+      "warm": 978.1736669996753,
+      "load": 3,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 5,
+      "cold": 33699.52966699982,
+      "warm": 32421.118917000014,
+      "load": 3.6,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 5,
+      "cold": 10609.282207999844,
+      "warm": 10650.220457999967,
+      "load": 4.3,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-panda",
+      "round": 5,
+      "cold": 3609.016832999885,
+      "warm": 3191.1377920000814,
+      "load": 3.8,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 5,
+      "cold": 4409.0430419999175,
+      "warm": 4074.8604999999516,
+      "load": 4.2,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 5,
+      "cold": 13602.648165999912,
+      "warm": 13421.339957999997,
+      "load": 4.2,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-dx-styles",
+      "round": 5,
+      "cold": 10899.407416000031,
+      "warm": 10729.865125000011,
+      "load": 3.6,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-dx-styles",
+      "round": 6,
+      "cold": 10461.01325000031,
+      "warm": 10406.937374999747,
+      "load": 3.7,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-linaria",
+      "round": 6,
+      "cold": 13281.194625000004,
+      "warm": 13723.315249999985,
+      "load": 3.3,
+      "hash": "f8ac94b86b7c"
+    },
+    {
+      "lane": "app-vanilla-extract",
+      "round": 6,
+      "cold": 4168.859209000133,
+      "warm": 4149.69700000016,
+      "load": 3.6,
+      "hash": "a1c349c0aa25"
+    },
+    {
+      "lane": "app-panda",
+      "round": 6,
+      "cold": 3294.0472499998286,
+      "warm": 3182.0814999998547,
+      "load": 5.3,
+      "hash": "007250aaed27"
+    },
+    {
+      "lane": "app-stylex",
+      "round": 6,
+      "cold": 10458.305875000078,
+      "warm": 10489.1108339997,
+      "load": 4.7,
+      "hash": "b6e4d0eb79e7"
+    },
+    {
+      "lane": "app-compiled",
+      "round": 6,
+      "cold": 33025.465749999974,
+      "warm": 32368.062957999762,
+      "load": 4.9,
+      "hash": "2ca207c1a472"
+    },
+    {
+      "lane": "app-emotion",
+      "round": 6,
+      "cold": 1054.0514589999802,
+      "warm": 957.722000000067,
+      "load": 3.3,
+      "hash": "45838dd69181"
+    },
+    {
+      "lane": "app-styled-components",
+      "round": 6,
+      "cold": 1202.7580840000883,
+      "warm": 967.2352499999106,
+      "load": 3.3,
+      "hash": "6333a6912610"
+    },
+    {
+      "lane": "app-next-yak",
+      "round": 6,
+      "cold": 1838.4382909997366,
+      "warm": 1670.0711250002496,
+      "load": 4.7,
+      "hash": "6d9e39aa69c1"
+    },
+    {
+      "lane": "app-css-modules",
+      "round": 6,
+      "cold": 2686.9072910002433,
+      "warm": 2549.701624999754,
+      "load": 4.7,
+      "hash": "3585d6820403"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.3.0",
+      "round": 6,
+      "cold": 45246.0765829999,
+      "warm": 46374.24949999992,
+      "load": 4.6,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.4.4",
+      "round": 6,
+      "cold": 35228.86437499989,
+      "warm": 34863.805749999825,
+      "load": 3.9,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.5.1",
+      "round": 6,
+      "cold": 21604.056917000096,
+      "warm": 21260.662750000134,
+      "load": 3.8,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.6.0",
+      "round": 6,
+      "cold": 10717.80849999981,
+      "warm": 10711.882542000152,
+      "load": 4.3,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.3.0-wyw2.7.1",
+      "round": 6,
+      "cold": 10821.656458000187,
+      "warm": 10467.494207999669,
+      "load": 3.8,
+      "hash": "f55dbbfb00b0"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.4.4",
+      "round": 6,
+      "cold": 34906.389124999754,
+      "warm": 35081.08275000006,
+      "load": 4,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.4.1-wyw2.7.1",
+      "round": 6,
+      "cold": 10753.862790999934,
+      "warm": 10460.173624999821,
+      "load": 4,
+      "hash": "d9b43822bfaf"
+    },
+    {
+      "lane": "app-wyw-dx1.5.0-wyw2.7.1",
+      "round": 6,
+      "cold": 11326.883125000168,
+      "warm": 10853.596249999944,
+      "load": 5.7,
+      "hash": "d9b43822bfaf"
+    }
+  ],
+  "sizes": {
+    "app-dx-styles": {
+      "jsRaw": 8086406,
+      "jsGzip": 925290,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "d9b43822bfaf"
+    },
+    "app-linaria": {
+      "jsRaw": 8072175,
+      "jsGzip": 927724,
+      "cssRaw": 1386189,
+      "cssGzip": 125690,
+      "hash": "f8ac94b86b7c"
+    },
+    "app-vanilla-extract": {
+      "jsRaw": 8083882,
+      "jsGzip": 904137,
+      "cssRaw": 1242977,
+      "cssGzip": 100790,
+      "hash": "a1c349c0aa25"
+    },
+    "app-panda": {
+      "jsRaw": 9154462,
+      "jsGzip": 999948,
+      "cssRaw": 38224,
+      "cssGzip": 5202,
+      "hash": "007250aaed27"
+    },
+    "app-stylex": {
+      "jsRaw": 8397670,
+      "jsGzip": 946712,
+      "cssRaw": 41499,
+      "cssGzip": 6913,
+      "hash": "b6e4d0eb79e7"
+    },
+    "app-compiled": {
+      "jsRaw": 8579979,
+      "jsGzip": 951643,
+      "cssRaw": 30100,
+      "cssGzip": 6344,
+      "hash": "2ca207c1a472"
+    },
+    "app-emotion": {
+      "jsRaw": 9016935,
+      "jsGzip": 994629,
+      "cssRaw": 0,
+      "cssGzip": 0,
+      "hash": "45838dd69181"
+    },
+    "app-styled-components": {
+      "jsRaw": 9348641,
+      "jsGzip": 1007999,
+      "cssRaw": 0,
+      "cssGzip": 0,
+      "hash": "6333a6912610"
+    },
+    "app-next-yak": {
+      "jsRaw": 8066172,
+      "jsGzip": 852098,
+      "cssRaw": 1393198,
+      "cssGzip": 105035,
+      "hash": "6d9e39aa69c1"
+    },
+    "app-css-modules": {
+      "jsRaw": 8158036,
+      "jsGzip": 917265,
+      "cssRaw": 1489197,
+      "cssGzip": 123016,
+      "hash": "3585d6820403"
+    },
+    "app-wyw-dx1.3.0-wyw2.3.0": {
+      "jsRaw": 8086376,
+      "jsGzip": 925280,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "f55dbbfb00b0"
+    },
+    "app-wyw-dx1.3.0-wyw2.4.4": {
+      "jsRaw": 8086376,
+      "jsGzip": 925280,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "f55dbbfb00b0"
+    },
+    "app-wyw-dx1.3.0-wyw2.5.1": {
+      "jsRaw": 8086376,
+      "jsGzip": 925280,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "f55dbbfb00b0"
+    },
+    "app-wyw-dx1.3.0-wyw2.6.0": {
+      "jsRaw": 8086376,
+      "jsGzip": 925280,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "f55dbbfb00b0"
+    },
+    "app-wyw-dx1.3.0-wyw2.7.1": {
+      "jsRaw": 8086376,
+      "jsGzip": 925280,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "f55dbbfb00b0"
+    },
+    "app-wyw-dx1.4.1-wyw2.4.4": {
+      "jsRaw": 8086406,
+      "jsGzip": 925290,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "d9b43822bfaf"
+    },
+    "app-wyw-dx1.4.1-wyw2.7.1": {
+      "jsRaw": 8086406,
+      "jsGzip": 925290,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "d9b43822bfaf"
+    },
+    "app-wyw-dx1.5.0-wyw2.7.1": {
+      "jsRaw": 8086406,
+      "jsGzip": 925290,
+      "cssRaw": 1400300,
+      "cssGzip": 122204,
+      "hash": "d9b43822bfaf"
+    }
+  },
+  "browser": {
+    "app-dx-styles": {
+      "samples": [
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.4
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4.4
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.6
+        },
+        {
+          "fcp": 540,
+          "lcp": 540,
+          "load": 3.6
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 2.8
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-linaria": {
+      "samples": [
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.4
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.4
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.8
+        },
+        {
+          "fcp": 508,
+          "lcp": 508,
+          "load": 3.6
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 3.6
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 2.8
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-vanilla-extract": {
+      "samples": [
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.4
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 4.4
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.6
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.6
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 2.8
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-panda": {
+      "samples": [
+        {
+          "fcp": 596,
+          "lcp": 596,
+          "load": 4.5
+        },
+        {
+          "fcp": 580,
+          "lcp": 580,
+          "load": 4.4
+        },
+        {
+          "fcp": 580,
+          "lcp": 580,
+          "load": 4
+        },
+        {
+          "fcp": 592,
+          "lcp": null,
+          "load": 4
+        },
+        {
+          "fcp": 568,
+          "lcp": 568,
+          "load": 3.8
+        },
+        {
+          "fcp": 580,
+          "lcp": 580,
+          "load": 3.8
+        },
+        {
+          "fcp": 568,
+          "lcp": 568,
+          "load": 3.6
+        },
+        {
+          "fcp": 576,
+          "lcp": 576,
+          "load": 3.4
+        },
+        {
+          "fcp": 568,
+          "lcp": 568,
+          "load": 2.8
+        },
+        {
+          "fcp": 568,
+          "lcp": 568,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-stylex": {
+      "samples": [
+        {
+          "fcp": 536,
+          "lcp": 536,
+          "load": 4.5
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.4
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.8
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.7
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.4
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 2.8
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-compiled": {
+      "samples": [
+        {
+          "fcp": 544,
+          "lcp": 544,
+          "load": 4.5
+        },
+        {
+          "fcp": 560,
+          "lcp": 560,
+          "load": 4.3
+        },
+        {
+          "fcp": 540,
+          "lcp": 540,
+          "load": 4
+        },
+        {
+          "fcp": 556,
+          "lcp": 556,
+          "load": 3.9
+        },
+        {
+          "fcp": 544,
+          "lcp": 544,
+          "load": 3.9
+        },
+        {
+          "fcp": 548,
+          "lcp": 548,
+          "load": 3.8
+        },
+        {
+          "fcp": 556,
+          "lcp": 556,
+          "load": 3.7
+        },
+        {
+          "fcp": 540,
+          "lcp": 540,
+          "load": 3.4
+        },
+        {
+          "fcp": 564,
+          "lcp": 564,
+          "load": 3
+        },
+        {
+          "fcp": 544,
+          "lcp": 544,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 243,
+      "examples": [
+        "#57: BUTTON|inline-flex|static|rgb(255, 255, 255)|rgb(17, 104, 141)|rgb(209, 37, 31)|1px|2px|1px|4px|1px|12px|6px|8px|14px|600|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|16.8px|none|1|none|62.0781px|36px|none|3px|rgb(255, 255, 255)|0px :hover{backgroundColor:rgb(173, 31, 26);borderTopColor:rgb(173, 31, 26)} :active{backgroundColor:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px} :disabled{opacity:0.5}  ≠  BUTTON|inline-flex|static|rgb(255, 255, 255)|rgb(209, 37, 31)|rgb(209, 37, 31)|1px|2px|1px|4px|1px|12px|6px|8px|14px|600|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|16.8px|none|1|none|62.0781px|36px|none|3px|rgb(255, 255, 255)|0px :hover{backgroundColor:rgb(173, 31, 26);borderTopColor:rgb(173, 31, 26)} :active{backgroundColor:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px} :disabled{opacity:0.5}",
+        "#158: SECTION|grid|static|rgb(17, 104, 141)|rgb(243, 252, 248)|rgb(17, 104, 141)|0px|0px|0px|6px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|138.312px|none|3px|rgb(17, 104, 141)|0px :hover{backgroundColor:rgb(50, 189, 124)}  ≠  SECTION|grid|static|rgb(209, 37, 31)|rgb(243, 252, 248)|rgb(209, 37, 31)|0px|0px|0px|6px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|138.312px|none|3px|rgb(209, 37, 31)|0px :hover{backgroundColor:rgb(50, 189, 124)}",
+        "#159: H3|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|16.38px|normal|16.38px|700|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24.57px|none|1|none|345px|25.8906px|none|3px|rgb(17, 104, 141)|0px  ≠  H3|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|16.38px|normal|16.38px|700|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24.57px|none|1|none|345px|25.8906px|none|3px|rgb(209, 37, 31)|0px",
+        "#160: P|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|14px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|22.3281px|none|3px|rgb(17, 104, 141)|0px  ≠  P|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|14px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|22.3281px|none|3px|rgb(209, 37, 31)|0px",
+        "#242: SECTION|block|static|rgb(42, 157, 103)|rgb(17, 104, 141)|rgb(42, 157, 103)|0px|0px|0px|0px|0px|0px|0px|16px|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|137.188px|none|3px|rgb(42, 157, 103)|0px  ≠  SECTION|block|static|rgb(42, 157, 103)|rgb(209, 37, 31)|rgb(42, 157, 103)|0px|0px|0px|0px|0px|0px|0px|16px|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|345px|137.188px|none|3px|rgb(42, 157, 103)|0px"
+      ]
+    },
+    "app-emotion": {
+      "samples": [
+        {
+          "fcp": 660,
+          "lcp": 660,
+          "load": 4.5
+        },
+        {
+          "fcp": 652,
+          "lcp": 652,
+          "load": 4.3
+        },
+        {
+          "fcp": 648,
+          "lcp": 648,
+          "load": 4
+        },
+        {
+          "fcp": 636,
+          "lcp": 636,
+          "load": 3.9
+        },
+        {
+          "fcp": 636,
+          "lcp": 636,
+          "load": 3.9
+        },
+        {
+          "fcp": 636,
+          "lcp": 636,
+          "load": 3.8
+        },
+        {
+          "fcp": 652,
+          "lcp": 652,
+          "load": 3.7
+        },
+        {
+          "fcp": 636,
+          "lcp": 636,
+          "load": 3.4
+        },
+        {
+          "fcp": 652,
+          "lcp": 652,
+          "load": 3
+        },
+        {
+          "fcp": 632,
+          "lcp": 632,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-styled-components": {
+      "samples": [
+        {
+          "fcp": 688,
+          "lcp": 688,
+          "load": 4.5
+        },
+        {
+          "fcp": 680,
+          "lcp": 680,
+          "load": 4.3
+        },
+        {
+          "fcp": 672,
+          "lcp": 672,
+          "load": 4
+        },
+        {
+          "fcp": 672,
+          "lcp": 672,
+          "load": 3.9
+        },
+        {
+          "fcp": 676,
+          "lcp": 676,
+          "load": 3.9
+        },
+        {
+          "fcp": 692,
+          "lcp": 692,
+          "load": 3.8
+        },
+        {
+          "fcp": 692,
+          "lcp": 692,
+          "load": 3.7
+        },
+        {
+          "fcp": 672,
+          "lcp": 672,
+          "load": 3.4
+        },
+        {
+          "fcp": 676,
+          "lcp": 676,
+          "load": 3
+        },
+        {
+          "fcp": 700,
+          "lcp": 700,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-next-yak": {
+      "samples": [
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.5
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 4.3
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.4
+        },
+        {
+          "fcp": 508,
+          "lcp": 508,
+          "load": 3
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-css-modules": {
+      "samples": [
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.7
+        },
+        {
+          "fcp": 544,
+          "lcp": 544,
+          "load": 4.3
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4
+        },
+        {
+          "fcp": 508,
+          "lcp": 508,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.8
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.4
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 13,
+      "examples": [
+        "#0: DIV|block|static|rgb(27, 32, 44)|rgb(249, 249, 251)|rgb(27, 32, 44)|0px|0px|0px|0px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|1440px|121882px|none|3px|rgb(27, 32, 44)|0px  ≠  DIV|block|static|rgb(27, 32, 44)|rgb(249, 249, 251)|rgb(27, 32, 44)|0px|0px|0px|0px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|1440px|121866px|none|3px|rgb(27, 32, 44)|0px",
+        "#1: DIV|grid|static|rgb(27, 32, 44)|rgba(0, 0, 0, 0)|rgb(27, 32, 44)|0px|0px|0px|0px|12px|12px|0px|12px|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|1416px|121858px|none|3px|rgb(27, 32, 44)|0px  ≠  DIV|grid|static|rgb(27, 32, 44)|rgba(0, 0, 0, 0)|rgb(27, 32, 44)|0px|0px|0px|0px|12px|12px|0px|12px|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|1416px|121842px|none|3px|rgb(27, 32, 44)|0px",
+        "#9590: SECTION|block|static|rgb(153, 161, 178)|rgb(253, 240, 221)|rgb(153, 161, 178)|0px|0px|0px|14px|12px|0px|0px|8px|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|345px|156.312px|none|3px|rgb(153, 161, 178)|0px :hover{backgroundColor:rgb(96, 194, 235)} :active{opacity:0.85}  ≠  SECTION|block|static|rgb(214, 217, 224)|rgba(0, 0, 0, 0)|rgb(214, 217, 224)|0px|0px|0px|0px|0px|0px|0px|8px|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|345px|168.312px|none|3px|rgb(214, 217, 224)|0px :active{opacity:0.85}",
+        "#9591: H3|block|static|rgb(153, 161, 178)|rgba(0, 0, 0, 0)|rgb(153, 161, 178)|0px|0px|0px|0px|0px|0px|18.72px|normal|18.72px|700|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|28.08px|none|1|none|345px|28.0781px|none|3px|rgb(153, 161, 178)|0px  ≠  H3|block|static|rgb(214, 217, 224)|rgba(0, 0, 0, 0)|rgb(214, 217, 224)|0px|0px|0px|0px|0px|0px|18.72px|normal|18.72px|700|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|28.08px|none|1|none|345px|28.0781px|none|3px|rgb(214, 217, 224)|0px",
+        "#9592: P|block|static|rgb(153, 161, 178)|rgba(0, 0, 0, 0)|rgb(153, 161, 178)|0px|0px|0px|0px|0px|0px|16px|normal|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|345px|24px|none|3px|rgb(153, 161, 178)|0px  ≠  P|block|static|rgb(214, 217, 224)|rgba(0, 0, 0, 0)|rgb(214, 217, 224)|0px|0px|0px|0px|0px|0px|16px|normal|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|345px|24px|none|3px|rgb(214, 217, 224)|0px"
+      ]
+    },
+    "app-wyw-dx1.3.0-wyw2.3.0": {
+      "samples": [
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.7
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.3
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.1
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.3
+        },
+        {
+          "fcp": 532,
+          "lcp": 532,
+          "load": 3
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.3.0-wyw2.4.4": {
+      "samples": [
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.7
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.3
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4.1
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.6
+        },
+        {
+          "fcp": 536,
+          "lcp": 536,
+          "load": 3.9
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 3.7
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.6
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.3
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.3.0-wyw2.5.1": {
+      "samples": [
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 4.7
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.3
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.1
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 3.6
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.9
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.6
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.3
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.1
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.3.0-wyw2.6.0": {
+      "samples": [
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.7
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4.3
+        },
+        {
+          "fcp": 532,
+          "lcp": 532,
+          "load": 4.1
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.6
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.9
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.7
+        },
+        {
+          "fcp": 536,
+          "lcp": 536,
+          "load": 3.6
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.3
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.1
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.3.0-wyw2.7.1": {
+      "samples": [
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4.7
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.3
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.1
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.6
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.6
+        },
+        {
+          "fcp": 536,
+          "lcp": 536,
+          "load": 3.3
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.1
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.4.1-wyw2.4.4": {
+      "samples": [
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.7
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.3
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.1
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.6
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.7
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.6
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.3
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.1
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 2.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.4.1-wyw2.7.1": {
+      "samples": [
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4.7
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.3
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 4.1
+        },
+        {
+          "fcp": 532,
+          "lcp": 532,
+          "load": 3.6
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.9
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.7
+        },
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 3.6
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.3
+        },
+        {
+          "fcp": 532,
+          "lcp": 532,
+          "load": 3.1
+        },
+        {
+          "fcp": 532,
+          "lcp": 532,
+          "load": 3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "app-wyw-dx1.5.0-wyw2.7.1": {
+      "samples": [
+        {
+          "fcp": 516,
+          "lcp": 516,
+          "load": 4.8
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 4.3
+        },
+        {
+          "fcp": 528,
+          "lcp": 528,
+          "load": 4.3
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.6
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.9
+        },
+        {
+          "fcp": 512,
+          "lcp": 512,
+          "load": 3.6
+        },
+        {
+          "fcp": 524,
+          "lcp": 524,
+          "load": 3.6
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3.1
+        },
+        {
+          "fcp": 532,
+          "lcp": 532,
+          "load": 3.1
+        },
+        {
+          "fcp": 520,
+          "lcp": 520,
+          "load": 3
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    }
+  },
+  "phases": {
+    "buildsMs": 4051205.2193750003,
+    "browserMs": 150293.071
+  },
+  "scale": {
+    "features": 2000,
+    "rules": 2,
+    "denseEvery": 100,
+    "denseRules": 150,
+    "groups": 30,
+    "depth": 5,
+    "logic": 11000,
+    "fields": 40
+  }
+}
