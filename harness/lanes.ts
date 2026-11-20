@@ -153,11 +153,17 @@ export const SERIES: [string, string][] = [
   ["1.5.0", "2.7.2"],
 ];
 
-const linaria = wywStack("2.7.1");
+/**
+ * The engine of the market lanes of dx-styles and Linaria and of their diagnostic variants: the
+ * newest wyw-in-js of the series, the one a project installing either library gets.
+ */
+const ENGINE = SERIES.at(-1)![1];
+const linaria = wywStack(ENGINE);
+const onEngine = (made: Lane): Lane => (ENGINE_FLOORS[ENGINE] ? { ...made, pins: ENGINE_FLOORS[ENGINE] } : made);
 
 const SMALL_LANES: Lane[] = [
-  dxLane("market", "app", "1.5.0", "2.7.1"),
-  lane("market-linaria", "market", "linaria", "app", "Linaria 8.3.0", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides),
+  dxLane("market", "app", "1.5.0", ENGINE),
+  onEngine(lane("market-linaria", "market", "linaria", "app", "Linaria 8.3.0", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
   lane("market-vanilla-extract", "market", "vanilla-extract", "app", "vanilla-extract 1.21.3", {
     "@vanilla-extract/css": "1.21.3",
     "@vanilla-extract/recipes": "0.5.7",
@@ -181,7 +187,7 @@ const SMALL_LANES: Lane[] = [
   // Linaria with every token written as a static `var(--…)` in the templates instead of
   // interpolated from an evaluated JS object: how much of the Linaria lane is its tokens.
   {
-    ...lane("diag-linaria-static-vars", "diag", "linaria", "app", "Linaria 8.3.0, static CSS variables", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides),
+    ...onEngine(lane("diag-linaria-static-vars", "diag", "linaria", "app", "Linaria 8.3.0, static CSS variables", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
     options: { staticVars: true },
   },
   // Compiled with its opt-in collision-resistant class hash (off by default in 2.0.0).
@@ -194,15 +200,15 @@ const SMALL_LANES: Lane[] = [
   },
   // wyw-in-js ≥ 2.6.0 can run transforms in worker threads (`parallel`, experimental):
   // `true` uses min(4, cores − 1) workers.
-  { ...dxLane("diag", "app", "1.5.0", "2.7.1"), id: "diag-dx-styles-parallel", label: "dx-styles 1.5.0, parallel", options: { parallel: true } },
-  { ...dxLane("diag", "app", "1.5.0", "2.7.1"), id: "diag-dx-styles-parallel-8", label: "dx-styles 1.5.0, parallel: 8", options: { parallel: 8 } },
-  { ...dxLane("diag", "single", "1.5.0", "2.7.1"), id: "diag-dx-styles-single-parallel", label: "dx-styles 1.5.0, one module, parallel", options: { parallel: true } },
+  { ...dxLane("diag", "app", "1.5.0", ENGINE), id: "diag-dx-styles-parallel", label: "dx-styles 1.5.0, parallel", options: { parallel: true } },
+  { ...dxLane("diag", "app", "1.5.0", ENGINE), id: "diag-dx-styles-parallel-8", label: "dx-styles 1.5.0, parallel: 8", options: { parallel: 8 } },
+  { ...dxLane("diag", "single", "1.5.0", ENGINE), id: "diag-dx-styles-single-parallel", label: "dx-styles 1.5.0, one module, parallel", options: { parallel: true } },
   {
-    ...lane("diag-linaria-parallel", "diag", "linaria", "app", "Linaria 8.3.0, parallel", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides),
+    ...onEngine(lane("diag-linaria-parallel", "diag", "linaria", "app", "Linaria 8.3.0, parallel", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
     options: { parallel: true },
   },
   {
-    ...lane("diag-linaria-static-vars-parallel", "diag", "linaria", "app", "Linaria 8.3.0, static CSS variables, parallel", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides),
+    ...onEngine(lane("diag-linaria-static-vars-parallel", "diag", "linaria", "app", "Linaria 8.3.0, static CSS variables, parallel", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
     options: { staticVars: true, parallel: true },
   },
 ];
@@ -222,7 +228,7 @@ const APP_LANES: Lane[] = SMALL_LANES.filter((l) => l.group === "market" || (l.g
 export const LANES: Lane[] = [...SMALL_LANES, ...APP_LANES];
 
 /** The report lanes a diagnostic run measures next to the diag lanes. */
-export const DIAG_COMPARE = ["market-dx-styles", "market-linaria", "market-compiled", "wyw-single-dx1.5.0-wyw2.7.1"];
+export const DIAG_COMPARE = ["market-dx-styles", "market-linaria", "market-compiled", `wyw-single-dx1.5.0-wyw${ENGINE}`];
 
 export const laneById = (id: string): Lane => {
   const found = LANES.find((l) => l.id === id);

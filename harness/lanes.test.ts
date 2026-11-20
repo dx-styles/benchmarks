@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { generate } from "../generators/panda.ts";
-import { laneById } from "./lanes.ts";
+import { ENGINE_FLOORS, LANES, laneById, SERIES } from "./lanes.ts";
 import { ROOT } from "./util.ts";
 
 // wyw-in-js 2.7.2 needs minimatch ^11.0.5, and no release of that range is as old as the
@@ -47,6 +47,46 @@ test("wyw 2.7.2: the lockfiles differ from the 2.7.1 ones only in the engine and
     const after = packages(`wyw-${layout}-dx1.5.0-wyw2.7.2`);
     const changed = [...before].filter((p) => !after.has(p)).concat([...after].filter((p) => !before.has(p)));
     assert.deepEqual(changed.filter((p) => !engine(p.slice(0, p.lastIndexOf("@")))), [], layout);
+  }
+});
+
+// The market lanes of dx-styles and Linaria and their diagnostic variants run on one engine,
+// the newest wyw-in-js of the series, and install what the series lane of that engine installs.
+test("engine: the market and diagnostic lanes of dx-styles and Linaria run on the newest wyw-in-js of the series", () => {
+  const engine = SERIES.at(-1)![1];
+  assert.equal(engine, "2.7.2");
+  const onEngine = LANES.filter((l) => (l.group === "market" || l.group === "diag") && (l.lib === "dx-styles" || l.lib === "linaria"));
+  assert.deepEqual(onEngine.map((l) => l.id).sort(), [
+    "diag-dx-styles-parallel",
+    "diag-dx-styles-parallel-8",
+    "diag-dx-styles-single-parallel",
+    "diag-linaria-parallel",
+    "diag-linaria-static-vars",
+    "diag-linaria-static-vars-parallel",
+    "market-dx-styles",
+    "market-linaria",
+  ]);
+  for (const lane of onEngine) {
+    for (const pkg of ["transform", "processor-utils", "shared", "vite"]) assert.equal(lane.overrides[`@wyw-in-js/${pkg}`], engine, `${lane.id} @wyw-in-js/${pkg}`);
+    assert.deepEqual(lane.pins, ENGINE_FLOORS[engine], lane.id);
+  }
+  const packages = (id: string): Set<string> => {
+    const lock = JSON.parse(readFileSync(join(ROOT, "locks", `${id}.json`), "utf8")) as { packages: Record<string, { version?: string }> };
+    return new Set(
+      Object.entries(lock.packages)
+        .filter(([path]) => path.includes("node_modules/"))
+        .map(([path, entry]) => `${path.slice(path.lastIndexOf("node_modules/") + "node_modules/".length)}@${entry.version}`),
+    );
+  };
+  const series = packages(`wyw-app-dx1.5.0-wyw${engine}`);
+  for (const id of ["market-dx-styles", "diag-dx-styles-parallel", "diag-dx-styles-parallel-8", "diag-dx-styles-single-parallel"]) {
+    assert.deepEqual([...packages(id)].sort(), [...series].sort(), id);
+  }
+  const linaria = packages("market-linaria");
+  assert.deepEqual([...linaria].filter((p) => !series.has(p)), ["@linaria/core@8.3.0"]);
+  assert.deepEqual([...series].filter((p) => !linaria.has(p)).sort(), ["csstype@3.2.3", "dx-styles@1.5.0"]);
+  for (const id of ["diag-linaria-parallel", "diag-linaria-static-vars", "diag-linaria-static-vars-parallel"]) {
+    assert.deepEqual([...packages(id)].sort(), [...linaria].sort(), id);
   }
 });
 
