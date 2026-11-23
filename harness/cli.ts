@@ -16,7 +16,8 @@
  *          --lanes=<id,id> --no-install (reuse installed lanes)
  * app:     --build-timeout=900 (seconds; a lane whose build runs longer leaves the run)
  *          and the scale: --features=2000 --rules=2 --dense-every=100 --dense-rules=150
- *          --groups=30 --depth=5 --logic=<5.5 × features> --fields=40
+ *          --groups=30 --depth=5 --logic=<5.5 × features> --fields=40 --fresh=0 --responsive=0
+ *          (percent; --responsive only in the dx-styles lanes of the atomic comparison)
  * Unknown options are rejected.
  */
 import { execFileSync } from "node:child_process";

@@ -20,6 +20,8 @@ export const STATE_SELECTOR: Record<State, string> = {
 export interface Rule {
   readonly decls: Decls;
   readonly states?: Partial<Record<State, Decls>>;
+  /** Declarations under `@media <query>`, keyed by the query (the app scene's responsive variants). */
+  readonly media?: Record<string, Decls>;
 }
 
 export interface FlatSlot {
@@ -60,5 +62,6 @@ export const ruleTokens = (rule: Rule): string[] => {
   };
   collect(rule.decls);
   for (const decls of Object.values(rule.states ?? {})) collect(decls!);
+  for (const decls of Object.values(rule.media ?? {})) collect(decls);
   return paths;
 };

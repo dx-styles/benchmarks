@@ -38,9 +38,40 @@ Generated deterministically from these parameters (same parameters, same files):
 | D | `--depth` | 5 | Re-export chain depth per group |
 | M | `--logic` | 5.5 · F | Ordinary (non-style) modules |
 | C | `--fields` | 40 | Runtime fields a feature maps |
+| V | `--fresh` | 0 | Percent of the features' free declarations that take a value of their own |
+| B | `--responsive` | 0 | Percent of the features' own rules with variants under two `@media` ranges |
 
 At the defaults: 2,000 feature modules with 6,960 style rules, 150 barrel modules and
-11,000 logic modules on top of the design system.
+11,000 logic modules on top of the design system. V and B at 0 give the same files as before
+they existed.
+
+### Fresh values (V)
+
+At V = 0 every value a feature declares comes from the design system: a token, or one of a few
+keywords and numbers (`block`, `0.9`, `underline`). So most declarations repeat across features,
+which is the best case for an atomic model, where a repeated declaration is one shared class.
+At V > 0 each free declaration (any property but `display` and `text-decoration-line`, states
+included) takes, with probability V %, a value no other declaration in the scene has: a length
+in hundredths of a pixel, a colour, a font weight, a line height or an opacity of its own. That
+is the worst case for sharing; real one-off values repeat now and then. The levels the sweep
+measures are 0, 10, 25 and 50, chosen before any measurement: 0 is a strictly tokenized
+application, 50 one where half of the values are ad hoc.
+
+### Responsive variants (B)
+
+The scene has no `@media` at B = 0. At B > 0 each own rule of a feature (every rule but rule 1,
+the merged margins) gets, with probability B %, a value for one property under two ranges that
+do not overlap, `(48rem <= width < 80rem)` and `(width >= 80rem)`: one of its paddings, its gap
+or its font size, from the design system's tokens. The ranges do not overlap because the atomic
+output of dx-styles has no order between two `@media` of one property that do; its
+documentation asks a mobile-first cascade of `min-width` queries to be written so. Only the
+dx-styles generator writes these variants, so B > 0 runs only in `app-dx-styles`,
+`app-dx-styles-atomic` and their sweep variants; any other lane stops the run. The sweep
+measures B = 0 and B = 25.
+
+Fresh values and responsive variants come from random streams of their own, drawn feature by
+feature: a scene of 2,250 features has the 2,000 features of a scene of 2,000, values and
+variants included (only the logic modules a feature imports depend on F).
 
 ## What each lane builds
 
@@ -93,6 +124,30 @@ Two libraries needed more than the table's idiom:
 Render parity is checked against `app-dx-styles`. Compiled differs on elements whose color
 hits its default class-hash collision (`danger600` and `info800`), as on the main scene.
 
-The app lanes are `app-<library>` and `app-wyw-dx<dx>-wyw<wyw>` for the dx-styles × wyw-in-js
-series (per-component modules). Each one installs from the lockfile of its main-scene lane,
-with the same packages.
+The app lanes are `app-<library>`, `app-dx-styles-atomic` (dx-styles with
+`processors.dxStyles.output: "atomic"`) and `app-wyw-dx<dx>-wyw<wyw>` for the dx-styles ×
+wyw-in-js series (per-component modules). Each one installs from the lockfile of its main-scene
+lane, with the same packages.
+
+## Size sweep
+
+`npm run bench:sweep` builds the two dx-styles models across sizes and both parameters, one
+build per point (sizes do not depend on the load, so the sweep needs no quiet machine). Its
+results go to `results/<time>-sweep.{json,md}`. The points, fixed before the first measurement:
+
+- lanes `app-dx-styles` and `app-dx-styles-atomic`, with Vite's default CSS minifier
+  (lightningcss); at B = 25 also with `build.cssMinify: "esbuild"`, which the dx-styles
+  documentation advises for atoms inside at-rules (lanes `app-dx-styles-esbuild` and
+  `app-dx-styles-atomic-esbuild`, the same packages plus esbuild);
+- F = 250, 500, …, 2,000;
+- V = 0, 10, 25, 50, each at B = 0 and at B = 25.
+
+For every point: JS, CSS and their sum, raw, gzip and brotli; the number of style rules in the
+CSS (atoms in the atomic lane); the CSS file's hash; and, against the point with the next smaller
+F of the same series, how many rules (a selector with its body, inside its at-rules) and how
+many bytes of them appeared and disappeared. Two probes at F = 2,000, V = 0 and V = 25, B = 0
+measure the same against the F = 2,000 point: one feature added (F = 2,001, M kept at 11,000)
+and one value changed (in feature 1,000, the first free declaration of rule 0 moves to the next
+value of its design-system list). Render parity of the atomic lane against the semantic one is
+checked at F = 1,000 for every level other than V = 0, B = 0, at a window 1,440 px wide and, at
+B = 25, also 1,024 and 640 px wide (each range active, and neither).

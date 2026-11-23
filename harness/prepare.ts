@@ -116,11 +116,23 @@ const writeFiles = async (dir: string, files: Record<string, string>): Promise<v
   }
 };
 
+/**
+ * Responsive variants are written only by the dx-styles generator (`@media` keys of its style
+ * objects) and checked only in the lanes of the atomic comparison; elsewhere a responsive level
+ * would be dropped without a word, so it stops the run.
+ */
+export const checkLaneScale = (lane: Lane, scale: Scale): void => {
+  if (scale.responsive > 0 && !(lane.lib === "dx-styles" && lane.id.startsWith("app-dx-styles"))) {
+    throw new Error(`${lane.id}: --responsive applies only to app-dx-styles and app-dx-styles-atomic (and their sweep variants)`);
+  }
+};
+
 /** (Re)write the lane's sources; keeps node_modules. An app lane needs the scale of its scene. */
 export const writeLane = async (lane: Lane, scale?: Scale): Promise<PreparedLane> => {
   const dir = laneDir(lane);
   const app = lane.scene === "app";
   if (app && !scale) throw new Error(`${lane.id}: an app lane needs a scale`);
+  if (app) checkLaneScale(lane, scale!);
   const source = app
     ? (await appGeneratorFor(lane.lib)).generate(buildScene(scale!), lane.options ?? {})
     : (await generatorFor(lane.lib)).generate(lane.layout, lane.options ?? {});

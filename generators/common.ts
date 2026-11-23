@@ -89,6 +89,9 @@ export const jsRule = (
       lines.push(`${indent}${JSON.stringify(selectorKey(STATE_SELECTOR[state]))}: {\n${jsDecls(decls, exprOf, `${indent}  `)}\n${indent}},`);
     }
   }
+  for (const [query, decls] of Object.entries(rule.media ?? {})) {
+    lines.push(`${indent}${JSON.stringify(`@media ${query}`)}: {\n${jsDecls(decls, exprOf, `${indent}  `)}\n${indent}},`);
+  }
   return `{\n${lines.filter(Boolean).join("\n")}\n${indent.slice(2)}}`;
 };
 

@@ -25,6 +25,10 @@ export interface Scale {
   logic: number;
   /** Runtime fields a feature maps. */
   fields: number;
+  /** Percent (0–100) of the free declarations of the features that take a value of their own. */
+  fresh: number;
+  /** Percent (0–100) of the own rules of the features with variants under two @media ranges. */
+  responsive: number;
 }
 
 export const DEFAULT_SCALE: Scale = {
@@ -36,6 +40,8 @@ export const DEFAULT_SCALE: Scale = {
   depth: 5,
   logic: 11000,
   fields: 40,
+  fresh: 0,
+  responsive: 0,
 };
 
 export const SCALE_FLAGS: Record<keyof Scale, string> = {
@@ -47,7 +53,12 @@ export const SCALE_FLAGS: Record<keyof Scale, string> = {
   depth: "depth",
   logic: "logic",
   fields: "fields",
+  fresh: "fresh",
+  responsive: "responsive",
 };
+
+/** The parameters given in percent, where 0 is allowed (and the default). */
+const PERCENT: ReadonlySet<keyof Scale> = new Set(["fresh", "responsive"]);
 
 /** The scale from `--<flag>=<n>` options; other options are left to the caller. */
 export const parseScale = (args: string[]): Scale => {
@@ -58,6 +69,11 @@ export const parseScale = (args: string[]): Scale => {
     if (arg === undefined) continue;
     const raw = arg.slice(flag.length + 3);
     const value = Number(raw);
+    if (PERCENT.has(key)) {
+      if (!/^\d+$/.test(raw) || value > 100) throw new Error(`--${flag} must be a whole percentage from 0 to 100, got "${raw}"`);
+      scale[key] = value;
+      continue;
+    }
     if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < 1) {
       throw new Error(`--${flag} must be a positive integer, got "${raw}"`);
     }
@@ -148,9 +164,88 @@ const POOL: [string, Value[]][] = [
 
 const OWN_PROPERTIES = 4;
 
+/** Properties whose values are keywords: they never take a fresh value. */
+const KEYWORD_PROPERTIES = new Set(["display", "textDecorationLine"]);
+
+/**
+ * The two ranges of a responsive variant. They do not overlap: the atomic output of dx-styles has
+ * no order between two @media of one property that overlap, and its documentation asks a
+ * mobile-first cascade of min-width queries to be written as such ranges.
+ */
+export const BREAKPOINTS = ["(48rem <= width < 80rem)", "(width >= 80rem)"];
+
+/** The properties a responsive variant sets, with the values it draws from. */
+const RESPONSIVE: [string, Value[]][] = [
+  ["paddingTop", SPACE],
+  ["paddingLeft", SPACE],
+  ["gap", SPACE],
+  ["fontSize", tokens("fontSize")],
+];
+export const RESPONSIVE_PROPERTIES = RESPONSIVE.map(([prop]) => prop);
+
+/** Distinct values per property: n-th fresh value of a property is made from u = 1 + (n · 1237 mod 4000). */
+const FRESH_LIMIT = 4000;
+const hexColor = (n: number): string => `#${(Math.imul(n + 1, 0x9e3779b1) & 0xffffff).toString(16).padStart(6, "0")}`;
+const freshValue = (prop: string, n: number): string => {
+  if (n >= FRESH_LIMIT) throw new Error(`more than ${FRESH_LIMIT} fresh values of ${prop}: lower --fresh or --features`);
+  const u = 1 + ((n * 1237) % FRESH_LIMIT);
+  switch (prop) {
+    case "color":
+    case "backgroundColor":
+      return hexColor(n);
+    case "boxShadow":
+      return `0 1px 3px ${hexColor(n)}`;
+    case "fontSize":
+      return `${(1000 + u) / 100}px`;
+    case "fontWeight":
+      return `${(500 + u) / 5}`;
+    case "lineHeight":
+      return `${(4000 + u) / 4000}`;
+    case "opacity":
+      return `${(4000 + u) / 10000}`;
+    default:
+      // paddings, gap, radius, margins
+      return `${u / 100}px`;
+  }
+};
+
+/**
+ * Responsive variants and fresh values come from streams of their own and are drawn feature by
+ * feature, so at level 0 the scene is the one without them, and a larger scene keeps every feature
+ * of a smaller one.
+ */
 export const buildScene = (scale: Scale): Scene => {
   const random = mulberry32(1);
   const pick = <T>(list: readonly T[]): T => list[Math.floor(random() * list.length)]!;
+  const responsiveRandom = mulberry32(2);
+  const pickResponsive = <T>(list: readonly T[]): T => list[Math.floor(responsiveRandom() * list.length)]!;
+  const freshRandom = mulberry32(3);
+  const freshCount = new Map<string, number>();
+
+  /** Rule k ≠ 1 of a feature, with variants for one property under BREAKPOINTS at the responsive level. */
+  const withMedia = (rule: Rule): Rule => {
+    if (responsiveRandom() >= scale.responsive / 100) return rule;
+    const declared = RESPONSIVE.filter(([prop]) => prop in rule.decls);
+    const [prop, values] = pickResponsive(declared.length > 0 ? declared : RESPONSIVE);
+    return { ...rule, media: Object.fromEntries(BREAKPOINTS.map((query) => [query, { [prop]: pickResponsive(values) }])) };
+  };
+
+  /** Every free declaration takes a fresh value at the fresh level. */
+  const withFresh = (rule: Rule): Rule => {
+    const swap = (decls: Decls): Decls =>
+      Object.fromEntries(
+        Object.entries(decls).map(([prop, value]) => {
+          if (KEYWORD_PROPERTIES.has(prop) || freshRandom() >= scale.fresh / 100) return [prop, value];
+          const n = freshCount.get(prop) ?? 0;
+          freshCount.set(prop, n + 1);
+          return [prop, freshValue(prop, n)];
+        }),
+      );
+    const out: { decls: Decls; states?: Rule["states"]; media?: Rule["media"] } = { decls: swap(rule.decls) };
+    if (rule.states) out.states = Object.fromEntries(Object.entries(rule.states).map(([state, decls]) => [state, swap(decls!)]));
+    if (rule.media) out.media = Object.fromEntries(Object.entries(rule.media).map(([query, decls]) => [query, swap(decls)]));
+    return out;
+  };
 
   const ownRule = (): Rule => {
     const order = POOL.map((_, i) => i);
@@ -183,6 +278,8 @@ export const buildScene = (scale: Scale): Scene => {
       // compiler that emits one class per declaration then has no order for the two.
       rules.push(k === 1 ? { decls: { marginBlockStart: pick(SPACE), marginInlineStart: pick(SPACE) } } : ownRule());
     }
+    if (scale.responsive > 0) rules.forEach((rule, k) => k !== 1 && (rules[k] = withMedia(rule)));
+    if (scale.fresh > 0) rules.forEach((rule, k) => (rules[k] = withFresh(rule)));
     const leaves: number[] = [];
     for (let k = index; k < leafCount; k += scale.features) leaves.push(firstLeaf + k);
     if (leaves.length === 0) leaves.push(firstLeaf + (index % leafCount));

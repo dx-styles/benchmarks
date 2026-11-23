@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
+
+import { checkLaneScale } from "../harness/prepare.ts";
+import { laneById } from "../harness/lanes.ts";
 
 import { mergeUiClassName } from "./emit.ts";
 import { acceptClassName } from "./generators/compiled.ts";
@@ -70,4 +74,72 @@ test("compiled: every design-system component accepts a className", async () => 
     assert.equal(out.split("\n").length, text.split("\n").length, path);
   }
   assert.throws(() => acceptClassName("export const X = 1;"), /className/);
+});
+
+// The files of every app lane at the default scale as of commit 3420bb0, before the scene had
+// fresh values and responsive variants: those parameters at their defaults change no byte.
+const AT_3420BB0: Record<string, string> = {
+  "dx-styles": "7bdd618a67c7",
+  linaria: "c3c8e51cb105",
+  "vanilla-extract": "4848fe6e336d",
+  panda: "808eafe3530e",
+  stylex: "c116548d1afe",
+  compiled: "4254e04800ae",
+  emotion: "270670ff603b",
+  "styled-components": "ec2de6b7f9ff",
+  "next-yak": "fdb304b7870c",
+  "css-modules": "93588a322fbb",
+};
+
+test("at the default scale every app lane writes the files of 3420bb0", async () => {
+  const scene = buildScene(DEFAULT_SCALE);
+  for (const [lib, expected] of Object.entries(AT_3420BB0)) {
+    const { generate } = await import(`./generators/${lib}.ts`);
+    const source = generate(scene, {});
+    const hash = createHash("sha256");
+    for (const path of Object.keys(source.files).sort()) hash.update(`${path}\0${source.files[path]}\0`);
+    hash.update(JSON.stringify(source.vite));
+    assert.equal(hash.digest("hex").slice(0, 12), expected, lib);
+  }
+});
+
+const smallScale = { ...DEFAULT_SCALE, features: 12, denseEvery: 4, denseRules: 6, groups: 2, depth: 2, logic: 66, fields: 3 };
+
+test("fresh values reach the feature styles of every library", async () => {
+  const base = buildScene(smallScale);
+  const scene = buildScene({ ...smallScale, fresh: 50 });
+  const fresh = (i: number): string[] => {
+    const all = (s: typeof scene): string[] =>
+      s.features[i]!.rules.flatMap((r) => [r.decls, ...Object.values(r.states ?? {})].flatMap((d) => Object.values(d!).map((v) => JSON.stringify(v))));
+    const before = all(base);
+    return all(scene).flatMap((v, j) => (v === before[j] ? [] : [JSON.parse(v) as string]));
+  };
+  assert.ok(scene.features.reduce((n, f) => n + fresh(f.index).length, 0) > 20);
+  for (const lib of Object.keys(LIBS)) {
+    const { generate } = await import(`./generators/${lib}.ts`);
+    const out = generate(scene, {});
+    for (const f of scene.features) {
+      const text = Object.entries(out.files as Record<string, string>).filter(([p]) => p.startsWith(`src/features/f-${f.index}.`)).map(([, t]) => t).join("\n");
+      for (const value of fresh(f.index)) assert.ok(text.includes(value), `${lib} feature ${f.index}: ${value}`);
+    }
+  }
+});
+
+test("dx-styles writes the responsive variants as @media keys; other lanes refuse a responsive level", async () => {
+  const scene = buildScene({ ...smallScale, responsive: 50 });
+  const { generate } = await import("./generators/dx-styles.ts");
+  const out = generate(scene, {});
+  for (const f of scene.features) {
+    const tsx = out.files[`src/features/f-${f.index}.tsx`]!;
+    const ranges = f.rules.filter((r) => r.media).length;
+    assert.equal(tsx.match(/"@media \(48rem <= width < 80rem\)": \{/g)?.length ?? 0, ranges, `feature ${f.index}`);
+    assert.equal(tsx.match(/"@media \(width >= 80rem\)": \{/g)?.length ?? 0, ranges, `feature ${f.index}`);
+  }
+  assert.ok(scene.features.some((f) => f.rules.some((r) => r.media)));
+  const at = { ...smallScale, responsive: 25 };
+  for (const id of ["app-dx-styles", "app-dx-styles-atomic"]) checkLaneScale(laneById(id), at);
+  for (const id of ["app-linaria", "app-stylex", "app-wyw-dx1.6.0-wyw2.7.2"]) {
+    assert.throws(() => checkLaneScale(laneById(id), at), /--responsive applies only to app-dx-styles and app-dx-styles-atomic/, id);
+    checkLaneScale(laneById(id), smallScale);
+  }
 });
