@@ -1,0 +1,1769 @@
+{
+  "group": "diag",
+  "environment": {
+    "date": "2026-11-23 19:26 UTC",
+    "machine": "Apple M3 Max",
+    "cores": 16,
+    "memoryGb": 64,
+    "os": "macOS 26.6.2",
+    "node": "24.4.1",
+    "npm": "11.4.2",
+    "chromium": "156.0.8078.4",
+    "benchCommit": "9069edc+dirty",
+    "cards": 120,
+    "rounds": 7,
+    "maxLoad": 8
+  },
+  "lanes": [
+    {
+      "id": "market-dx-styles",
+      "group": "market",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.6.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      }
+    },
+    {
+      "id": "market-linaria",
+      "group": "market",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      }
+    },
+    {
+      "id": "market-compiled",
+      "group": "market",
+      "lib": "compiled",
+      "layout": "app",
+      "label": "Compiled 2.0.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      }
+    },
+    {
+      "id": "wyw-single-dx1.6.0-wyw2.7.2",
+      "group": "wyw",
+      "lib": "dx-styles",
+      "layout": "single",
+      "label": "dx-styles 1.6.0, one module · wyw 2.7.2",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      }
+    },
+    {
+      "id": "diag-linaria-static-vars",
+      "group": "diag",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0, static CSS variables",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "options": {
+        "staticVars": true
+      }
+    },
+    {
+      "id": "diag-compiled-collision-resistant",
+      "group": "diag",
+      "lib": "compiled",
+      "layout": "app",
+      "label": "Compiled 2.0.0, collisionResistantHash",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "options": {
+        "collisionResistantHash": true
+      }
+    },
+    {
+      "id": "diag-dx-styles-parallel",
+      "group": "diag",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.6.0, parallel",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "options": {
+        "parallel": true
+      }
+    },
+    {
+      "id": "diag-dx-styles-parallel-8",
+      "group": "diag",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.6.0, parallel: 8",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "options": {
+        "parallel": 8
+      }
+    },
+    {
+      "id": "diag-dx-styles-single-parallel",
+      "group": "diag",
+      "lib": "dx-styles",
+      "layout": "single",
+      "label": "dx-styles 1.6.0, one module, parallel",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.6.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "options": {
+        "parallel": true
+      }
+    },
+    {
+      "id": "diag-linaria-parallel",
+      "group": "diag",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0, parallel",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "options": {
+        "parallel": true
+      }
+    },
+    {
+      "id": "diag-linaria-static-vars-parallel",
+      "group": "diag",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0, static CSS variables, parallel",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "options": {
+        "staticVars": true,
+        "parallel": true
+      }
+    }
+  ],
+  "builds": [
+    {
+      "lane": "market-dx-styles",
+      "round": 0,
+      "cold": 610.2704169999997,
+      "warm": 591.3617090000007,
+      "load": 3.8,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 0,
+      "cold": 1721.2864999999983,
+      "warm": 1737.907416999995,
+      "load": 3.8,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 0,
+      "cold": 5147.924749999998,
+      "warm": 4996.341999999997,
+      "load": 4,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 0,
+      "cold": 737.3219169999938,
+      "warm": 729.0064589999965,
+      "load": 3.5,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 0,
+      "cold": 424.5107500000013,
+      "warm": 339.34024999999383,
+      "load": 3.5,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 0,
+      "cold": 5363.9154169999965,
+      "warm": 5032.085332999995,
+      "load": 3.5,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 0,
+      "cold": 595.4042499999996,
+      "warm": 566.9990420000031,
+      "load": 3.8,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 0,
+      "cold": 585.4053750000021,
+      "warm": 566.9338750000024,
+      "load": 3.8,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 0,
+      "cold": 989.4230000000025,
+      "warm": 927.0024169999961,
+      "load": 3.8,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 0,
+      "cold": 1131.2690409999996,
+      "warm": 892.1994170000035,
+      "load": 3.8,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 0,
+      "cold": 430.4722499999989,
+      "warm": 407.40754199999355,
+      "load": 3.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 1,
+      "cold": 396.549874999997,
+      "warm": 381.56962499999645,
+      "load": 3.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 1,
+      "cold": 1217.6202090000006,
+      "warm": 910.231541000001,
+      "load": 3.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 1,
+      "cold": 961.7359579999902,
+      "warm": 958.8611249999958,
+      "load": 3.6,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 1,
+      "cold": 555.1382080000039,
+      "warm": 538.1747500000056,
+      "load": 3.6,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 1,
+      "cold": 548.9962499999965,
+      "warm": 533.3447920000035,
+      "load": 3.6,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 1,
+      "cold": 5216.948208000002,
+      "warm": 5040.874334000007,
+      "load": 3.6,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 1,
+      "cold": 335.99575000000186,
+      "warm": 329.80112499999814,
+      "load": 3.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 1,
+      "cold": 742.9037500000122,
+      "warm": 739.8032079999975,
+      "load": 3.5,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 1,
+      "cold": 5085.161957999997,
+      "warm": 5079.872833999994,
+      "load": 3.5,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 1,
+      "cold": 1738.4622089999903,
+      "warm": 1716.994166999997,
+      "load": 3.4,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 1,
+      "cold": 602.8905830000003,
+      "warm": 624.7044159999932,
+      "load": 3.2,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 2,
+      "cold": 610.6879170000029,
+      "warm": 581.4272500000079,
+      "load": 3.2,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 2,
+      "cold": 1689.3401250000024,
+      "warm": 1693.6844169999968,
+      "load": 3.2,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 2,
+      "cold": 5244.765957999989,
+      "warm": 4930.530333000002,
+      "load": 3,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 2,
+      "cold": 729.9838339999988,
+      "warm": 742.2243330000056,
+      "load": 2.8,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 2,
+      "cold": 339.64304199999606,
+      "warm": 334.8828749999957,
+      "load": 2.8,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 2,
+      "cold": 5052.335458000001,
+      "warm": 5452.835291999989,
+      "load": 2.8,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 2,
+      "cold": 677.0077500000043,
+      "warm": 526.0204589999921,
+      "load": 4.6,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 2,
+      "cold": 675.643916999994,
+      "warm": 565.5844590000052,
+      "load": 4.6,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 2,
+      "cold": 1100.3252090000024,
+      "warm": 935.4212909999915,
+      "load": 4.4,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 2,
+      "cold": 1041.234083999996,
+      "warm": 950.0786250000092,
+      "load": 4.4,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 2,
+      "cold": 531.3260829999927,
+      "warm": 383.5520839999954,
+      "load": 4.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 3,
+      "cold": 388.42887500001234,
+      "warm": 387.23895800000173,
+      "load": 4.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 3,
+      "cold": 1039.108332999982,
+      "warm": 980.3429159999941,
+      "load": 4.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 3,
+      "cold": 936.915875000006,
+      "warm": 941.0197909999988,
+      "load": 4.7,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 3,
+      "cold": 583.0749169999908,
+      "warm": 571.4774159999797,
+      "load": 5,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 3,
+      "cold": 545.8682499999995,
+      "warm": 519.1903329999768,
+      "load": 5,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 3,
+      "cold": 5116.945124999998,
+      "warm": 5162.082834000001,
+      "load": 5,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 3,
+      "cold": 333.5422499999986,
+      "warm": 323.50333300000057,
+      "load": 4.7,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 3,
+      "cold": 724.3863750000019,
+      "warm": 720.1106250000012,
+      "load": 4.7,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 3,
+      "cold": 5063.641165999987,
+      "warm": 5155.52691700001,
+      "load": 4.5,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 3,
+      "cold": 1732.723209000018,
+      "warm": 1706.9798329999903,
+      "load": 5.5,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 3,
+      "cold": 778.9627080000064,
+      "warm": 584.0987919999752,
+      "load": 5.5,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 4,
+      "cold": 607.7626660000242,
+      "warm": 619.7337499999849,
+      "load": 5.6,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 4,
+      "cold": 1733.980499999976,
+      "warm": 1705.7492910000146,
+      "load": 5.6,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 4,
+      "cold": 5067.467042000004,
+      "warm": 5062.799541999993,
+      "load": 5.6,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 4,
+      "cold": 736.7119169999787,
+      "warm": 736.2869580000115,
+      "load": 5.4,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 4,
+      "cold": 356.2112919999927,
+      "warm": 354.0146250000107,
+      "load": 5.4,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 4,
+      "cold": 5076.858875000005,
+      "warm": 4973.924874999997,
+      "load": 5.4,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 4,
+      "cold": 548.4667500000214,
+      "warm": 537.048833000008,
+      "load": 5.1,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 4,
+      "cold": 536.3139589999919,
+      "warm": 561.9837920000136,
+      "load": 5.1,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 4,
+      "cold": 944.8157499999797,
+      "warm": 947.3502499999886,
+      "load": 5.1,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 4,
+      "cold": 956.038125000021,
+      "warm": 1087.2439580000064,
+      "load": 5.3,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 4,
+      "cold": 387.5247920000111,
+      "warm": 375.89241599998786,
+      "load": 5.3,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 5,
+      "cold": 390.4109579999931,
+      "warm": 384.049417000002,
+      "load": 5.3,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 5,
+      "cold": 940.2872919999936,
+      "warm": 1150.1199999999953,
+      "load": 5.3,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 5,
+      "cold": 936.0795829999843,
+      "warm": 956.4744170000195,
+      "load": 5.1,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 5,
+      "cold": 546.624959000008,
+      "warm": 567.4522910000233,
+      "load": 5.1,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 5,
+      "cold": 547.6503749999974,
+      "warm": 539.4257920000236,
+      "load": 4.8,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 5,
+      "cold": 4988.053041999985,
+      "warm": 5021.699791000021,
+      "load": 4.8,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 5,
+      "cold": 362.14791599998716,
+      "warm": 324.17795799998567,
+      "load": 5,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 5,
+      "cold": 756.2811250000086,
+      "warm": 737.2835830000113,
+      "load": 5,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 5,
+      "cold": 5166.8562499999825,
+      "warm": 5110.796666000009,
+      "load": 5,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 5,
+      "cold": 1697.3169589999889,
+      "warm": 1729.321499999991,
+      "load": 5.1,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 5,
+      "cold": 631.4041250000009,
+      "warm": 585.4332920000015,
+      "load": 4.8,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 6,
+      "cold": 611.5794579999929,
+      "warm": 615.1069169999973,
+      "load": 4.8,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 6,
+      "cold": 1729.0717080000031,
+      "warm": 1766.8106250000128,
+      "load": 4.8,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 6,
+      "cold": 5096.462415999995,
+      "warm": 5154.396166999999,
+      "load": 4.7,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "wyw-single-dx1.6.0-wyw2.7.2",
+      "round": 6,
+      "cold": 733.684500000003,
+      "warm": 750.7508749999979,
+      "load": 4.9,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-static-vars",
+      "round": 6,
+      "cold": 342.1787919999915,
+      "warm": 331.9468749999942,
+      "load": 4.9,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-compiled-collision-resistant",
+      "round": 6,
+      "cold": 5121.415374999982,
+      "warm": 5271.454499999993,
+      "load": 4.7,
+      "hash": "cf21626c351e"
+    },
+    {
+      "lane": "diag-dx-styles-parallel",
+      "round": 6,
+      "cold": 535.8671670000185,
+      "warm": 541.6763330000103,
+      "load": 4.4,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-parallel-8",
+      "round": 6,
+      "cold": 560.7317499999772,
+      "warm": 552.4715419999557,
+      "load": 4.4,
+      "hash": "68fc4f5986d8"
+    },
+    {
+      "lane": "diag-dx-styles-single-parallel",
+      "round": 6,
+      "cold": 936.6633339999826,
+      "warm": 978.0324170000385,
+      "load": 4.4,
+      "hash": "685124180a26"
+    },
+    {
+      "lane": "diag-linaria-parallel",
+      "round": 6,
+      "cold": 893.2023329999647,
+      "warm": 941.4841250000172,
+      "load": 4.4,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "diag-linaria-static-vars-parallel",
+      "round": 6,
+      "cold": 387.0590830000001,
+      "warm": 394.823291000037,
+      "load": 5.2,
+      "hash": "29d0bb09b539"
+    }
+  ],
+  "sizes": {
+    "market-dx-styles": {
+      "jsRaw": 301858,
+      "jsGzip": 81827,
+      "cssRaw": 391461,
+      "cssGzip": 20043,
+      "hash": "68fc4f5986d8"
+    },
+    "market-linaria": {
+      "jsRaw": 287341,
+      "jsGzip": 84026,
+      "cssRaw": 373779,
+      "cssGzip": 23841,
+      "hash": "29d0bb09b539"
+    },
+    "market-compiled": {
+      "jsRaw": 386698,
+      "jsGzip": 85611,
+      "cssRaw": 22297,
+      "cssGzip": 5267,
+      "hash": "340c4cea3ce0"
+    },
+    "wyw-single-dx1.6.0-wyw2.7.2": {
+      "jsRaw": 305047,
+      "jsGzip": 82141,
+      "cssRaw": 391576,
+      "cssGzip": 20057,
+      "hash": "685124180a26"
+    },
+    "diag-linaria-static-vars": {
+      "jsRaw": 287341,
+      "jsGzip": 84026,
+      "cssRaw": 373779,
+      "cssGzip": 23841,
+      "hash": "29d0bb09b539"
+    },
+    "diag-compiled-collision-resistant": {
+      "jsRaw": 408162,
+      "jsGzip": 86447,
+      "cssRaw": 23280,
+      "cssGzip": 5854,
+      "hash": "cf21626c351e"
+    },
+    "diag-dx-styles-parallel": {
+      "jsRaw": 301858,
+      "jsGzip": 81827,
+      "cssRaw": 391461,
+      "cssGzip": 20043,
+      "hash": "68fc4f5986d8"
+    },
+    "diag-dx-styles-parallel-8": {
+      "jsRaw": 301858,
+      "jsGzip": 81827,
+      "cssRaw": 391461,
+      "cssGzip": 20043,
+      "hash": "68fc4f5986d8"
+    },
+    "diag-dx-styles-single-parallel": {
+      "jsRaw": 305047,
+      "jsGzip": 82141,
+      "cssRaw": 391576,
+      "cssGzip": 20057,
+      "hash": "685124180a26"
+    },
+    "diag-linaria-parallel": {
+      "jsRaw": 287341,
+      "jsGzip": 84026,
+      "cssRaw": 373779,
+      "cssGzip": 23841,
+      "hash": "29d0bb09b539"
+    },
+    "diag-linaria-static-vars-parallel": {
+      "jsRaw": 287341,
+      "jsGzip": 84026,
+      "cssRaw": 373779,
+      "cssGzip": 23841,
+      "hash": "29d0bb09b539"
+    }
+  },
+  "browser": {
+    "market-dx-styles": {
+      "samples": [
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.1
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.1
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.2
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-linaria": {
+      "samples": [
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 140,
+          "lcp": 140,
+          "load": 5.3
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.1
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.1
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.2
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-compiled": {
+      "samples": [
+        {
+          "fcp": 180,
+          "lcp": 180,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.5
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.1
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.1
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.2
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 5,
+      "examples": [
+        "#2056: A|inline|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|inline|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#2110: A|inline|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|inline|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#3633: A|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|94.0938px|18px|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|94.0938px|18px|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#3634: A|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|107.406px|21px|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|107.406px|21px|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#3635: A|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|115.406px|24px|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|115.406px|24px|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}"
+      ]
+    },
+    "wyw-single-dx1.6.0-wyw2.7.2": {
+      "samples": [
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.1
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-linaria-static-vars": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.3
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.5
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.3
+        },
+        {
+          "fcp": 140,
+          "lcp": 140,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.1
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-compiled-collision-resistant": {
+      "samples": [
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.5
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.1
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-dx-styles-parallel": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.5
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.1
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-dx-styles-parallel-8": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.1
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-dx-styles-single-parallel": {
+      "samples": [
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.3
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.1
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-linaria-parallel": {
+      "samples": [
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 140,
+          "lcp": 140,
+          "load": 5.3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 5.1
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "diag-linaria-static-vars-parallel": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.3
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.5
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 5.1
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.1
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.4
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 5.2
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    }
+  },
+  "phases": {
+    "buildsMs": 259829.11104199997,
+    "browserMs": 42182.513957999996
+  }
+}
