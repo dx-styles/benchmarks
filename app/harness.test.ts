@@ -44,4 +44,6 @@ test("options that would make a run silently differ from the request stop it", (
   checkOptions("app", ["--features=250", "--lanes=app-dx-styles,app-linaria", "--build-timeout=0.001", "--no-install"], { npm_config_features: "250" });
   checkOptions("prepare", ["--lanes=app-linaria,market-linaria"], {});
   checkOptions("hashes", ["--against=results/a.json"], {});
+  checkOptions("sweep", ["--no-install"], {});
+  assert.throws(() => checkOptions("sweep", ["--features=250"], {}), /--features=250 does not apply to sweep/);
 });

@@ -17,6 +17,8 @@ export interface LaneSource {
     first?: string[];
     /** Extra top-level config entries (`key: value` text). */
     extra?: string[];
+    /** Extra entries of the `build` block (`key: value` text). */
+    build?: string[];
   };
   /** Side-effect imports for src/main.tsx (CSS entry files and the like). */
   mainImports?: string[];

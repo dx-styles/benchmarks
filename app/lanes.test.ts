@@ -25,7 +25,7 @@ test("21 app lanes, each the app scene of a small-scene lane, on that lane's loc
 });
 
 test("current lanes keep the small scene; only the atomic lane borrows a lockfile", () => {
-  for (const lane of LANES.filter((l) => l.group !== "app")) {
+  for (const lane of LANES.filter((l) => l.group !== "app" && l.group !== "sweep")) {
     assert.deepEqual([lane.scene, lane.lock], [undefined, lane.id === "market-dx-styles-atomic" ? "market-dx-styles" : undefined], lane.id);
   }
 });

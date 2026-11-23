@@ -18,6 +18,7 @@
     "bench:diag": "node harness/cli.ts diag",
     "summary": "node harness/cli.ts summary",
     "bench:app": "node harness/cli.ts app",
+    "bench:sweep": "node harness/cli.ts sweep",
     "test": "node --test harness/*.test.ts app/*.test.ts"
   },
   "devDependencies": {

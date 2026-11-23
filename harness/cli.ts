@@ -6,6 +6,7 @@
  *   wyw       the dx-styles × wyw-in-js version series
  *   diag      the diagnostic lanes next to the report lanes they explain
  *   app       the app scene (app/) in every app lane: build, size, first paint, parity
+ *   sweep     the size sweep of the two dx-styles output models (app/README.md)
  *   prepare   write and install lanes without measuring
  *   report    re-render Markdown from a results JSON (--from=results/<file>.json)
  *   summary   rewrite RESULTS.md from the newest results of each group
@@ -28,10 +29,11 @@ import { join } from "node:path";
 import { parseScale, type Scale } from "../app/scene.ts";
 import { compareRenders, measureBrowser } from "./browser.ts";
 import { build, CARDS, measureSize, parallelFallbacks, type SizeMetrics } from "./build.ts";
-import { DIAG_COMPARE, type Lane, LANES } from "./lanes.ts";
+import { DIAG_COMPARE, type Lane, laneById, LANES } from "./lanes.ts";
 import { measureBuilds } from "./measure.ts";
 import { checkOptions } from "./options.ts";
 import { installLane, type PreparedLane, writeLane } from "./prepare.ts";
+import { renderSweep, runSweep, SWEEP_PLAN, sweepDeps, type SweepResult } from "./sweep.ts";
 import { type Environment, renderMarket, renderWyw, type RunResult } from "./report.ts";
 import { log, ROOT, sleep } from "./util.ts";
 
@@ -261,6 +263,20 @@ switch (command) {
     // The results go to results/<time>-app.*; RESULTS.md is left alone.
     await save({ ...(await runMarket(await prepare(select("app"), !flag("no-install"), scale), "app", "app-dx-styles")), scale });
     break;
+  case "sweep": {
+    // The results go to results/<time>-sweep.*; RESULTS.md is left alone.
+    const ids = ["app-dx-styles", "app-dx-styles-atomic", "app-dx-styles-esbuild", "app-dx-styles-atomic-esbuild"];
+    if (!flag("no-install")) for (const id of ids) await installLane(await writeLane(laneById(id), scale), log);
+    const start = performance.now();
+    const result = await runSweep(sweepDeps(log));
+    const run: SweepResult = { group: "sweep", environment: environment(), plan: SWEEP_PLAN, ...result, phases: { sweepMs: performance.now() - start } };
+    const dir = join(ROOT, "results");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, `${stamp}-sweep.json`), `${JSON.stringify(run, null, 2)}\n`);
+    await writeFile(join(dir, `${stamp}-sweep.md`), renderSweep(run));
+    log(`[results] results/${stamp}-sweep.{json,md}`);
+    break;
+  }
   case "summary":
     await summary();
     break;

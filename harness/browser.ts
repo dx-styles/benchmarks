@@ -157,8 +157,9 @@ const visit = async (
   url: string,
   ready: PreparedLane["ready"],
   withFingerprint: boolean,
+  width = 1440,
 ): Promise<{ fcp: number; lcp: number | null; fingerprint?: string[] }> => {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
   try {
     const page = await context.newPage();
     const errors: string[] = [];
@@ -200,6 +201,24 @@ export const measureBrowser = async (lanes: PreparedLane[], samples: number): Pr
     for (const { server } of servers.values()) server.close();
   }
   return results;
+};
+
+/** The fingerprint of each lane's page in a window `width` px wide (the size sweep's parity). */
+export const fingerprintLanes = async (lanes: PreparedLane[], width: number): Promise<string[][]> => {
+  const browser = await chromium.launch({ channel: "chromium" });
+  const servers: Server[] = [];
+  try {
+    const out: string[][] = [];
+    for (const p of lanes) {
+      const { server, url } = await serve(join(p.dir, "dist"));
+      servers.push(server);
+      out.push((await visit(browser, url, p.ready, true, width)).fingerprint!);
+    }
+    return out;
+  } finally {
+    await browser.close();
+    for (const server of servers) server.close();
+  }
 };
 
 export type ComparedRender = BrowserResult & { differing: number; examples: string[]; noReference?: true };

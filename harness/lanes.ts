@@ -82,9 +82,9 @@ export interface Lane {
   id: string;
   /**
    * market and wyw make the report; diag lanes answer one question and run only on `diag`;
-   * app lanes build the app scene (app/) and run only on `app`.
+   * app lanes build the app scene (app/) and run only on `app`; sweep lanes only on `sweep`.
    */
-  group: "market" | "wyw" | "diag" | "app";
+  group: "market" | "wyw" | "diag" | "app" | "sweep";
   /** The scene the lane builds: the design system alone (`small`, when absent) or the app scene. */
   scene?: "small" | "app";
   /** The lane whose lockfile (locks/<lock>.json) and package name this lane installs with. */
@@ -233,7 +233,28 @@ const APP_LANES: Lane[] = SMALL_LANES.filter((l) => l.group === "market" || (l.g
   lock: l.lock ?? l.id,
 }));
 
-export const LANES: Lane[] = [...SMALL_LANES, ...APP_LANES];
+/**
+ * The two dx-styles app lanes with `build.cssMinify: "esbuild"`, for the size sweep only: the
+ * dx-styles documentation advises esbuild for atoms inside at-rules, which lightningcss keeps
+ * repeated. esbuild is an optional peer dependency of Vite 8 (^0.27.0 || ^0.28.0); 0.28.2 is the
+ * newest release the release-age rule allows. One lockfile: the market lane's plus esbuild.
+ */
+const ESBUILD = "0.28.2";
+const SWEEP_LANES: Lane[] = ["app-dx-styles", "app-dx-styles-atomic"].map((id) => {
+  const base = APP_LANES.find((l) => l.id === id)!;
+  return {
+    ...base,
+    id: `${id}-esbuild`,
+    group: "sweep",
+    label: `${base.label}, esbuild CSS minifier`,
+    deps: { ...base.deps, esbuild: ESBUILD },
+    watch: { ...base.watch, esbuild: ESBUILD },
+    lock: "app-dx-styles-esbuild",
+    options: { ...base.options, cssMinify: "esbuild" },
+  };
+});
+
+export const LANES: Lane[] = [...SMALL_LANES, ...APP_LANES, ...SWEEP_LANES];
 
 /** The report lanes a diagnostic run measures next to the diag lanes. */
 export const DIAG_COMPARE = ["market-dx-styles", "market-linaria", "market-compiled", `wyw-single-dx${DX}-wyw${ENGINE}`];

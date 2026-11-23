@@ -84,6 +84,7 @@ const viteConfig = (source: LaneSource): string =>
     "    cssCodeSplit: false,",
     '    outDir: "dist",',
     "    emptyOutDir: true,",
+    ...(source.vite.build ?? []).map((line) => `    ${line},`),
     "  },",
     "});",
     "",
@@ -127,14 +128,17 @@ export const checkLaneScale = (lane: Lane, scale: Scale): void => {
   }
 };
 
-/** (Re)write the lane's sources; keeps node_modules. An app lane needs the scale of its scene. */
-export const writeLane = async (lane: Lane, scale?: Scale): Promise<PreparedLane> => {
+/**
+ * (Re)write the lane's sources; keeps node_modules. An app lane needs the scale of its scene, and
+ * takes the scene itself when one is given (the sweep's probe with one value changed).
+ */
+export const writeLane = async (lane: Lane, scale?: Scale, scene?: Scene): Promise<PreparedLane> => {
   const dir = laneDir(lane);
   const app = lane.scene === "app";
   if (app && !scale) throw new Error(`${lane.id}: an app lane needs a scale`);
   if (app) checkLaneScale(lane, scale!);
   const source = app
-    ? (await appGeneratorFor(lane.lib)).generate(buildScene(scale!), lane.options ?? {})
+    ? (await appGeneratorFor(lane.lib)).generate(scene ?? buildScene(scale!), lane.options ?? {})
     : (await generatorFor(lane.lib)).generate(lane.layout, lane.options ?? {});
   for (const sub of ["src", "dist", ".vite-cache", ...(source.cleanDirs ?? [])]) {
     await rm(join(dir, sub), { recursive: true, force: true });

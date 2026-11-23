@@ -68,7 +68,8 @@ const uiSource = (imports: string[], spreads: string[]): string =>
 
 /**
  * `parallel`: wyw-in-js worker threads (diagnostic); `output: "atomic"`: the atomic output model
- * (dx-styles ≥ 1.6.0), passed as `processors.dxStyles.output`.
+ * (dx-styles ≥ 1.6.0), passed as `processors.dxStyles.output`; `cssMinify`: Vite's CSS minifier
+ * (the size sweep's esbuild lanes).
  */
 export const generate = (layout: Layout, options: Record<string, boolean | number | string> = {}): LaneSource => {
   const files: Record<string, string> = {};
@@ -110,6 +111,7 @@ export const generate = (layout: Layout, options: Record<string, boolean | numbe
       plugins: [
         `wyw({ displayName: false, prefixer: false, processors: { dxStyles: { minifyClassNames: true${options.output !== undefined ? `, output: ${JSON.stringify(options.output)}` : ""} } }${options.parallel !== undefined ? `, parallel: ${options.parallel}` : ""} })`,
       ],
+      ...(options.cssMinify !== undefined ? { build: [`cssMinify: ${JSON.stringify(options.cssMinify)}`] } : {}),
     },
   };
 };

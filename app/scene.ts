@@ -183,6 +183,10 @@ const RESPONSIVE: [string, Value[]][] = [
 ];
 export const RESPONSIVE_PROPERTIES = RESPONSIVE.map(([prop]) => prop);
 
+/** The design-system values a feature's property draws from (empty for a property it never sets). */
+export const designValues = (prop: string): Value[] =>
+  [...POOL, ...RESPONSIVE, ["marginBlockStart", SPACE] as [string, Value[]], ["marginInlineStart", SPACE] as [string, Value[]]].find(([p]) => p === prop)?.[1] ?? [];
+
 /** Distinct values per property: n-th fresh value of a property is made from u = 1 + (n · 1237 mod 4000). */
 const FRESH_LIMIT = 4000;
 const hexColor = (n: number): string => `#${(Math.imul(n + 1, 0x9e3779b1) & 0xffffff).toString(16).padStart(6, "0")}`;

@@ -24,6 +24,10 @@ export const optionValue = (args: string[], name: string): string | undefined =>
 
 /** `env` is the process environment: npm keeps the flags it is given before `--` as npm_config_*. */
 export const checkOptions = (command: string, args: string[], env: Record<string, string | undefined>): void => {
+  if (command === "sweep") {
+    const other = args.find((a) => a !== "--no-install");
+    if (other) throw new Error(`${other} does not apply to sweep: its points are fixed (app/README.md, "Size sweep")`);
+  }
   for (const arg of args) {
     const name = arg.replace(/^--/, "").split("=")[0]!;
     if (!arg.startsWith("--") || !OPTIONS.has(name)) throw new Error(`unknown option ${arg.startsWith("--") ? `--${name}` : arg}`);
