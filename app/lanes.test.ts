@@ -8,23 +8,26 @@ import { ROOT } from "../harness/util.ts";
 import { generate as generatePanda } from "./generators/panda.ts";
 import { buildScene, DEFAULT_SCALE } from "./scene.ts";
 
-test("19 app lanes, each on an existing lockfile with its lock lane's packages", () => {
+test("21 app lanes, each the app scene of a small-scene lane, on that lane's lockfile and packages", () => {
   const app = LANES.filter((l) => l.group === "app");
-  assert.equal(app.length, 19);
-  assert.ok(app.some((l) => l.id === "app-wyw-dx1.5.0-wyw2.7.2"));
+  assert.equal(app.length, 21);
+  for (const id of ["app-wyw-dx1.5.0-wyw2.7.2", "app-wyw-dx1.6.0-wyw2.7.2", "app-dx-styles-atomic"]) assert.ok(app.some((l) => l.id === id), id);
   for (const lane of app) {
     assert.equal(lane.scene, "app");
-    const lock = laneById(lane.lock!);
-    assert.notEqual(lock.group, "app");
-    assert.deepEqual([lane.lib, lane.layout, lane.deps, lane.overrides, lane.watch, lane.options], [lock.lib, lock.layout, lock.deps, lock.overrides, lock.watch, lock.options]);
+    const small = laneById(lane.id.startsWith("app-wyw-") ? lane.id.replace(/^app-wyw-/, "wyw-app-") : lane.id.replace(/^app-/, "market-"));
+    assert.equal(lane.lock, small.lock ?? small.id, lane.id);
+    assert.notEqual(laneById(lane.lock!).group, "app");
+    assert.deepEqual([lane.lib, lane.layout, lane.deps, lane.overrides, lane.watch, lane.options], [small.lib, small.layout, small.deps, small.overrides, small.watch, small.options]);
     assert.ok(existsSync(join(ROOT, "locks", `${lane.lock}.json`)), lane.lock);
   }
   assert.ok(app.some((l) => l.id === "app-dx-styles") && app.some((l) => l.id === "app-wyw-dx1.4.1-wyw2.4.4"));
   assert.equal(new Set(LANES.map((l) => l.id)).size, LANES.length);
 });
 
-test("current lanes keep the small scene", () => {
-  for (const lane of LANES.filter((l) => l.group !== "app")) assert.deepEqual([lane.scene, lane.lock], [undefined, undefined], lane.id);
+test("current lanes keep the small scene; only the atomic lane borrows a lockfile", () => {
+  for (const lane of LANES.filter((l) => l.group !== "app")) {
+    assert.deepEqual([lane.scene, lane.lock], [undefined, lane.id === "market-dx-styles-atomic" ? "market-dx-styles" : undefined], lane.id);
+  }
 });
 
 // The app lane takes its Panda config from the design system and its packages from the market

@@ -66,8 +66,11 @@ const uiSource = (imports: string[], spreads: string[]): string =>
     "",
   ].join("\n");
 
-/** `parallel`: wyw-in-js worker threads (diagnostic). */
-export const generate = (layout: Layout, options: Record<string, boolean | number> = {}): LaneSource => {
+/**
+ * `parallel`: wyw-in-js worker threads (diagnostic); `output: "atomic"`: the atomic output model
+ * (dx-styles ≥ 1.6.0), passed as `processors.dxStyles.output`.
+ */
+export const generate = (layout: Layout, options: Record<string, boolean | number | string> = {}): LaneSource => {
   const files: Record<string, string> = {};
   if (layout === "single") {
     files["src/styles.ts"] = [
@@ -105,7 +108,7 @@ export const generate = (layout: Layout, options: Record<string, boolean | numbe
     vite: {
       imports: ['import wyw from "@wyw-in-js/vite";'],
       plugins: [
-        `wyw({ displayName: false, prefixer: false, processors: { dxStyles: { minifyClassNames: true } }${options.parallel !== undefined ? `, parallel: ${options.parallel}` : ""} })`,
+        `wyw({ displayName: false, prefixer: false, processors: { dxStyles: { minifyClassNames: true${options.output !== undefined ? `, output: ${JSON.stringify(options.output)}` : ""} } }${options.parallel !== undefined ? `, parallel: ${options.parallel}` : ""} })`,
       ],
     },
   };

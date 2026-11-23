@@ -99,12 +99,12 @@ export interface PreparedLane {
 
 const generatorFor = async (lib: string) =>
   (await import(join(ROOT, "generators", `${lib}.ts`))) as {
-    generate: (layout: Lane["layout"], options: Record<string, boolean | number>) => LaneSource;
+    generate: (layout: Lane["layout"], options: Record<string, boolean | number | string>) => LaneSource;
   };
 
 const appGeneratorFor = async (lib: string) =>
   (await import(join(ROOT, "app", "generators", `${lib}.ts`))) as {
-    generate: (scene: Scene, options: Record<string, boolean | number>) => LaneSource;
+    generate: (scene: Scene, options: Record<string, boolean | number | string>) => LaneSource;
   };
 
 /** Write files in parallel batches: an app lane has some 15,000 of them. */

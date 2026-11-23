@@ -8,7 +8,7 @@ import type { Scene } from "../scene.ts";
 const LIB = "dx-styles";
 const ref = (path: string): string => `t.${path}`;
 
-export const generate = (scene: Scene, options: Record<string, boolean | number> = {}): LaneSource => {
+export const generate = (scene: Scene, options: Record<string, boolean | number | string> = {}): LaneSource => {
   const files: Record<string, string> = barrelFiles(scene, { names: ["t"], from: "../styles/tokens" });
   for (const f of scene.features) {
     files[`src/features/f-${f.index}.tsx`] = featureSource(scene, f, LIB, {

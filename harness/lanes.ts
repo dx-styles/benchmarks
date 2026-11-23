@@ -89,8 +89,8 @@ export interface Lane {
   scene?: "small" | "app";
   /** The lane whose lockfile (locks/<lock>.json) and package name this lane installs with. */
   lock?: string;
-  /** Generator options of a diagnostic variant. */
-  options?: Record<string, boolean | number>;
+  /** Generator options of a variant (a diagnostic, the atomic output of dx-styles). */
+  options?: Record<string, boolean | number | string>;
   /** Generator module name under generators/. */
   lib: string;
   layout: Layout;
@@ -140,7 +140,10 @@ const dxLane = (group: Lane["group"], layout: Layout, dx: string, wyw: string): 
   return ENGINE_FLOORS[wyw] ? { ...made, pins: ENGINE_FLOORS[wyw] } : made;
 };
 
-/** dx-styles × wyw-in-js combinations of the version series (dx-styles 1.3.0 accepts wyw ≥ 2.3.0). */
+/**
+ * dx-styles × wyw-in-js combinations of the version series (dx-styles 1.3.0 accepts wyw ≥ 2.3.0,
+ * 1.5.0 needs ≥ 2.7.1, 1.6.0 needs ≥ 2.7.2).
+ */
 export const SERIES: [string, string][] = [
   ["1.3.0", "2.3.0"],
   ["1.3.0", "2.4.4"],
@@ -151,18 +154,22 @@ export const SERIES: [string, string][] = [
   ["1.4.1", "2.7.1"],
   ["1.5.0", "2.7.1"],
   ["1.5.0", "2.7.2"],
+  ["1.6.0", "2.7.2"],
 ];
 
 /**
- * The engine of the market lanes of dx-styles and Linaria and of their diagnostic variants: the
- * newest wyw-in-js of the series, the one a project installing either library gets.
+ * The dx-styles and the engine of the market lanes of dx-styles and Linaria and of their
+ * diagnostic variants: the newest point of the series, what a project installing either library
+ * gets. The market lane of dx-styles has a twin with the same packages in the series.
  */
-const ENGINE = SERIES.at(-1)![1];
+const [DX, ENGINE] = SERIES.at(-1)!;
 const linaria = wywStack(ENGINE);
 const onEngine = (made: Lane): Lane => (ENGINE_FLOORS[ENGINE] ? { ...made, pins: ENGINE_FLOORS[ENGINE] } : made);
 
 const SMALL_LANES: Lane[] = [
-  dxLane("market", "app", "1.5.0", ENGINE),
+  dxLane("market", "app", DX, ENGINE),
+  // The atomic output model of dx-styles (1.6.0): the same lane with processors.dxStyles.output.
+  { ...dxLane("market", "app", DX, ENGINE), id: "market-dx-styles-atomic", label: `dx-styles ${DX}, atomic`, lock: "market-dx-styles", options: { output: "atomic" } },
   onEngine(lane("market-linaria", "market", "linaria", "app", "Linaria 8.3.0", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
   lane("market-vanilla-extract", "market", "vanilla-extract", "app", "vanilla-extract 1.21.3", {
     "@vanilla-extract/css": "1.21.3",
@@ -200,9 +207,9 @@ const SMALL_LANES: Lane[] = [
   },
   // wyw-in-js ≥ 2.6.0 can run transforms in worker threads (`parallel`, experimental):
   // `true` uses min(4, cores − 1) workers.
-  { ...dxLane("diag", "app", "1.5.0", ENGINE), id: "diag-dx-styles-parallel", label: "dx-styles 1.5.0, parallel", options: { parallel: true } },
-  { ...dxLane("diag", "app", "1.5.0", ENGINE), id: "diag-dx-styles-parallel-8", label: "dx-styles 1.5.0, parallel: 8", options: { parallel: 8 } },
-  { ...dxLane("diag", "single", "1.5.0", ENGINE), id: "diag-dx-styles-single-parallel", label: "dx-styles 1.5.0, one module, parallel", options: { parallel: true } },
+  { ...dxLane("diag", "app", DX, ENGINE), id: "diag-dx-styles-parallel", label: `dx-styles ${DX}, parallel`, options: { parallel: true } },
+  { ...dxLane("diag", "app", DX, ENGINE), id: "diag-dx-styles-parallel-8", label: `dx-styles ${DX}, parallel: 8`, options: { parallel: 8 } },
+  { ...dxLane("diag", "single", DX, ENGINE), id: "diag-dx-styles-single-parallel", label: `dx-styles ${DX}, one module, parallel`, options: { parallel: true } },
   {
     ...onEngine(lane("diag-linaria-parallel", "diag", "linaria", "app", "Linaria 8.3.0, parallel", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
     options: { parallel: true },
@@ -214,21 +221,22 @@ const SMALL_LANES: Lane[] = [
 ];
 
 /**
- * The app scene on the packages and lockfiles of the market lanes (`app-<lib>`) and of the
- * per-component series (`app-wyw-dx<dx>-wyw<wyw>`; one styles module has no meaning there).
+ * The app scene on the packages and lockfiles of the market lanes (`app-<lib>`, `market-` becomes
+ * `app-`) and of the per-component series (`app-wyw-dx<dx>-wyw<wyw>`; one styles module has no
+ * meaning there).
  */
 const APP_LANES: Lane[] = SMALL_LANES.filter((l) => l.group === "market" || (l.group === "wyw" && l.layout === "app")).map((l) => ({
   ...l,
-  id: l.group === "market" ? `app-${l.lib}` : l.id.replace(/^wyw-app-/, "app-wyw-"),
+  id: l.group === "market" ? l.id.replace(/^market-/, "app-") : l.id.replace(/^wyw-app-/, "app-wyw-"),
   group: "app",
   scene: "app",
-  lock: l.id,
+  lock: l.lock ?? l.id,
 }));
 
 export const LANES: Lane[] = [...SMALL_LANES, ...APP_LANES];
 
 /** The report lanes a diagnostic run measures next to the diag lanes. */
-export const DIAG_COMPARE = ["market-dx-styles", "market-linaria", "market-compiled", `wyw-single-dx1.5.0-wyw${ENGINE}`];
+export const DIAG_COMPARE = ["market-dx-styles", "market-linaria", "market-compiled", `wyw-single-dx${DX}-wyw${ENGINE}`];
 
 export const laneById = (id: string): Lane => {
   const found = LANES.find((l) => l.id === id);
