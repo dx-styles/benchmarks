@@ -35,7 +35,7 @@ import { checkOptions } from "./options.ts";
 import { installLane, type PreparedLane, writeLane } from "./prepare.ts";
 import { renderSweep, runSweep, SWEEP_PLAN, sweepDeps, type SweepResult } from "./sweep.ts";
 import { type Environment, renderMarket, renderWyw, type RunResult } from "./report.ts";
-import { log, ROOT, sleep } from "./util.ts";
+import { benchCommit, log, ROOT, sleep } from "./util.ts";
 
 const [command = "all", ...rest] = process.argv.slice(2);
 
@@ -57,16 +57,7 @@ const buildTimeout = Number(opt("build-timeout", command === "app" ? "900" : "0"
 
 const sh = (cmd: string, args: string[]): string => execFileSync(cmd, args, { encoding: "utf8" }).trim();
 
-const benchCommit = (): string => {
-  try {
-    const head = sh("git", ["-C", ROOT, "rev-parse", "--short", "HEAD"]);
-    return `${head}${sh("git", ["-C", ROOT, "status", "--porcelain"]) ? "+dirty" : ""}`;
-  } catch {
-    return "uncommitted";
-  }
-};
-
-const COMMIT = benchCommit();
+const COMMIT = benchCommit(ROOT);
 
 const environment = (chromium?: string): Environment => ({
   date: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",

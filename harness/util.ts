@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { loadavg } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,6 +52,23 @@ export const run = (
       }
     });
   });
+
+/** What a run writes: results of earlier runs do not change what the next run measures. */
+const RUN_OUTPUT = [":(exclude)results", ":(exclude)RESULTS.md"];
+
+/**
+ * The short HEAD of the bench repository at `root`, with "+dirty" when its tree differs from it
+ * in anything but run output.
+ */
+export const benchCommit = (root: string): string => {
+  const git = (...args: string[]): string =>
+    execFileSync("git", ["-C", root, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  try {
+    return `${git("rev-parse", "--short", "HEAD")}${git("status", "--porcelain", "--", ".", ...RUN_OUTPUT) ? "+dirty" : ""}`;
+  } catch {
+    return "uncommitted";
+  }
+};
 
 export const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
