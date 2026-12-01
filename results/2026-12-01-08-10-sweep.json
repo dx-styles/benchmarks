@@ -1,0 +1,5160 @@
+{
+  "group": "sweep",
+  "environment": {
+    "date": "2026-12-01 08:53 UTC",
+    "machine": "Apple M3 Max",
+    "cores": 16,
+    "memoryGb": 64,
+    "os": "macOS 26.6.2",
+    "node": "24.4.1",
+    "npm": "11.4.2",
+    "benchCommit": "07e4914",
+    "cards": 120,
+    "rounds": 7,
+    "maxLoad": 8
+  },
+  "plan": {
+    "features": [
+      250,
+      500,
+      750,
+      1000,
+      1250,
+      1500,
+      1750,
+      2000
+    ],
+    "fresh": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "configs": [
+      {
+        "responsive": 0,
+        "minifier": "lightningcss"
+      },
+      {
+        "responsive": 25,
+        "minifier": "lightningcss"
+      },
+      {
+        "responsive": 25,
+        "minifier": "esbuild"
+      }
+    ],
+    "parityAt": 1000,
+    "probes": {
+      "fresh": [
+        0,
+        25
+      ],
+      "at": 2000
+    }
+  },
+  "points": [
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 506973,
+        "cssGzip": 32487,
+        "cssBrotli": 24247,
+        "hash": "04f06287ca71"
+      },
+      "rules": 4057,
+      "cssHash": "ab360598dbc4",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1442253,
+        "jsGzip": 198916,
+        "jsBrotli": 108047,
+        "cssRaw": 85682,
+        "cssGzip": 7763,
+        "cssBrotli": 6354,
+        "hash": "a07375e7f721"
+      },
+      "rules": 534,
+      "cssHash": "a5dece84cfc3",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 644715,
+        "cssGzip": 46379,
+        "cssBrotli": 36378,
+        "hash": "6c1257479166"
+      },
+      "rules": 5514,
+      "cssHash": "c0c75e3b6991",
+      "diff": {
+        "appeared": 1457,
+        "appearedBytes": 137742,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2462919,
+        "jsGzip": 313102,
+        "jsBrotli": 148552,
+        "cssRaw": 86518,
+        "cssGzip": 7803,
+        "cssBrotli": 6430,
+        "hash": "325a33525a3f"
+      },
+      "rules": 541,
+      "cssHash": "d8a04e1baaf7",
+      "diff": {
+        "appeared": 7,
+        "appearedBytes": 836,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 757697,
+        "cssGzip": 57744,
+        "cssBrotli": 46003,
+        "hash": "1b234489c8f3"
+      },
+      "rules": 6708,
+      "cssHash": "ef94620274f7",
+      "diff": {
+        "appeared": 1194,
+        "appearedBytes": 112982,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3465623,
+        "jsGzip": 425510,
+        "jsBrotli": 185986,
+        "cssRaw": 86518,
+        "cssGzip": 7849,
+        "cssBrotli": 6407,
+        "hash": "a81353df832c"
+      },
+      "rules": 541,
+      "cssHash": "7016176b629d",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 897801,
+        "cssGzip": 71724,
+        "cssBrotli": 57931,
+        "hash": "847f67cece49"
+      },
+      "rules": 8190,
+      "cssHash": "bc015710f925",
+      "diff": {
+        "appeared": 1482,
+        "appearedBytes": 140104,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4488657,
+        "jsGzip": 541473,
+        "jsBrotli": 224159,
+        "cssRaw": 87270,
+        "cssGzip": 7831,
+        "cssBrotli": 6454,
+        "hash": "7cc914535499"
+      },
+      "rules": 542,
+      "cssHash": "f2665316d201",
+      "diff": {
+        "appeared": 3,
+        "appearedBytes": 901,
+        "disappeared": 2,
+        "disappearedBytes": 149
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1012433,
+        "cssGzip": 83243,
+        "cssBrotli": 67510,
+        "hash": "a8964bcb18b8"
+      },
+      "rules": 9408,
+      "cssHash": "0ca64084ab18",
+      "diff": {
+        "appeared": 1218,
+        "appearedBytes": 114632,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5494865,
+        "jsGzip": 654606,
+        "jsBrotli": 261916,
+        "cssRaw": 87419,
+        "cssGzip": 7899,
+        "cssBrotli": 6439,
+        "hash": "4e907b5ec0d3"
+      },
+      "rules": 544,
+      "cssHash": "e8e54556ccfc",
+      "diff": {
+        "appeared": 2,
+        "appearedBytes": 149,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1149048,
+        "cssGzip": 96945,
+        "cssBrotli": 79026,
+        "hash": "b6c2c4176e33"
+      },
+      "rules": 10847,
+      "cssHash": "6d8b96f5bb73",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 136615,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6542832,
+        "jsGzip": 772690,
+        "jsBrotli": 300244,
+        "cssRaw": 87419,
+        "cssGzip": 7865,
+        "cssBrotli": 6448,
+        "hash": "0b95a4ea4bf9"
+      },
+      "rules": 544,
+      "cssHash": "f9eff3e25442",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1262193,
+        "cssGzip": 108358,
+        "cssBrotli": 88597,
+        "hash": "d25d7de969da"
+      },
+      "rules": 12042,
+      "cssHash": "46004be41db7",
+      "diff": {
+        "appeared": 1195,
+        "appearedBytes": 113145,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7572190,
+        "jsGzip": 888183,
+        "jsBrotli": 339213,
+        "cssRaw": 87646,
+        "cssGzip": 7857,
+        "cssBrotli": 6446,
+        "hash": "d863db9e85e6"
+      },
+      "rules": 544,
+      "cssHash": "c8aff1d910de",
+      "diff": {
+        "appeared": 1,
+        "appearedBytes": 302,
+        "disappeared": 1,
+        "disappearedBytes": 75
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1400300,
+        "cssGzip": 122204,
+        "cssBrotli": 100121,
+        "hash": "585b471fd945"
+      },
+      "rules": 13490,
+      "cssHash": "86d1bffadc1c",
+      "diff": {
+        "appeared": 1448,
+        "appearedBytes": 138107,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 0,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8621122,
+        "jsGzip": 1006089,
+        "jsBrotli": 378696,
+        "cssRaw": 87721,
+        "cssGzip": 7832,
+        "cssBrotli": 6438,
+        "hash": "04cdbe5cc50c"
+      },
+      "rules": 545,
+      "cssHash": "28d4f4946e71",
+      "diff": {
+        "appeared": 1,
+        "appearedBytes": 75,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 528791,
+        "cssGzip": 34413,
+        "cssBrotli": 25860,
+        "hash": "a4a2a9ea85e6"
+      },
+      "rules": 4333,
+      "cssHash": "8da16d1cadc0",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 200498,
+        "jsBrotli": 108627,
+        "cssRaw": 128557,
+        "cssGzip": 9273,
+        "cssBrotli": 7464,
+        "hash": "dd0b954d311b"
+      },
+      "rules": 741,
+      "cssHash": "828a22b62a1e",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 695574,
+        "cssGzip": 50732,
+        "cssBrotli": 39858,
+        "hash": "c1121d74c82d"
+      },
+      "rules": 6156,
+      "cssHash": "c97db7e1c24e",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 166783,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 316687,
+        "jsBrotli": 150131,
+        "cssRaw": 182548,
+        "cssGzip": 10532,
+        "cssBrotli": 8375,
+        "hash": "dbb605c59622"
+      },
+      "rules": 1002,
+      "cssHash": "31e48fe3c6ec",
+      "diff": {
+        "appeared": 261,
+        "appearedBytes": 54017,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 829934,
+        "cssGzip": 63988,
+        "cssBrotli": 50927,
+        "hash": "cfa8d832407d"
+      },
+      "rules": 7620,
+      "cssHash": "31063db7d16c",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 134360,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 430714,
+        "jsBrotli": 188316,
+        "cssRaw": 222449,
+        "cssGzip": 11140,
+        "cssBrotli": 8899,
+        "hash": "5976e5bf43e7"
+      },
+      "rules": 1193,
+      "cssHash": "29702c12fc01",
+      "diff": {
+        "appeared": 191,
+        "appearedBytes": 39953,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 996879,
+        "cssGzip": 80285,
+        "cssBrotli": 64419,
+        "hash": "544e2e0d72c3"
+      },
+      "rules": 9442,
+      "cssHash": "4155e0847dd0",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 166945,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 548338,
+        "jsBrotli": 227193,
+        "cssRaw": 273110,
+        "cssGzip": 12003,
+        "cssBrotli": 9521,
+        "hash": "b5475e23c201"
+      },
+      "rules": 1435,
+      "cssHash": "310c82a462c0",
+      "diff": {
+        "appeared": 244,
+        "appearedBytes": 50890,
+        "disappeared": 2,
+        "disappearedBytes": 149
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1135227,
+        "cssGzip": 93869,
+        "cssBrotli": 75689,
+        "hash": "42c0026c4feb"
+      },
+      "rules": 10960,
+      "cssHash": "053d5af1c76a",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 138348,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 662929,
+        "jsBrotli": 265992,
+        "cssRaw": 319007,
+        "cssGzip": 12695,
+        "cssBrotli": 10252,
+        "hash": "025670692fe5"
+      },
+      "rules": 1656,
+      "cssHash": "cbba2f889b87",
+      "diff": {
+        "appeared": 221,
+        "appearedBytes": 45977,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1296339,
+        "cssGzip": 109829,
+        "cssBrotli": 88785,
+        "hash": "8cb035683a86"
+      },
+      "rules": 12709,
+      "cssHash": "dc61ddd8ea99",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 161112,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 782717,
+        "jsBrotli": 303956,
+        "cssRaw": 367231,
+        "cssGzip": 13516,
+        "cssBrotli": 10900,
+        "hash": "ef4bfdb06fa9"
+      },
+      "rules": 1889,
+      "cssHash": "3c12beb15190",
+      "diff": {
+        "appeared": 233,
+        "appearedBytes": 48250,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1428751,
+        "cssGzip": 122872,
+        "cssBrotli": 99677,
+        "hash": "7712b001da27"
+      },
+      "rules": 14148,
+      "cssHash": "1febc146e628",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 132412,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 899467,
+        "jsBrotli": 343393,
+        "cssRaw": 408752,
+        "cssGzip": 14040,
+        "cssBrotli": 11464,
+        "hash": "b40f04474d69"
+      },
+      "rules": 2087,
+      "cssHash": "1e573141f846",
+      "diff": {
+        "appeared": 199,
+        "appearedBytes": 41676,
+        "disappeared": 1,
+        "disappearedBytes": 75
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1594249,
+        "cssGzip": 139123,
+        "cssBrotli": 112951,
+        "hash": "76ff1a78e8a0"
+      },
+      "rules": 15942,
+      "cssHash": "a6fdab4c311d",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 165498,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1018946,
+        "jsBrotli": 383192,
+        "cssRaw": 454931,
+        "cssGzip": 14826,
+        "cssBrotli": 12127,
+        "hash": "aec78e61cc0f"
+      },
+      "rules": 2312,
+      "cssHash": "b30017ce353a",
+      "diff": {
+        "appeared": 225,
+        "appearedBytes": 46391,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 527671,
+        "cssGzip": 34151,
+        "cssBrotli": 26115,
+        "hash": "ddc32d8b15e6"
+      },
+      "rules": 4333,
+      "cssHash": "ef5d294a4c12",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 200498,
+        "jsBrotli": 108627,
+        "cssRaw": 95569,
+        "cssGzip": 8318,
+        "cssBrotli": 6796,
+        "hash": "7d3349b43d61"
+      },
+      "rules": 582,
+      "cssHash": "d2c3688831e6",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 688964,
+        "cssGzip": 50348,
+        "cssBrotli": 39915,
+        "hash": "12fdaa54d64f"
+      },
+      "rules": 6156,
+      "cssHash": "5d2be1f8e4aa",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 161293,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 316687,
+        "jsBrotli": 150131,
+        "cssRaw": 96405,
+        "cssGzip": 8348,
+        "cssBrotli": 6859,
+        "hash": "933e37e5d014"
+      },
+      "rules": 589,
+      "cssHash": "91a6f8a7f80a",
+      "diff": {
+        "appeared": 7,
+        "appearedBytes": 836,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 819274,
+        "cssGzip": 63481,
+        "cssBrotli": 50899,
+        "hash": "d82c11c2ee1a"
+      },
+      "rules": 7620,
+      "cssHash": "7d288deb6687",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 130310,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 430714,
+        "jsBrotli": 188316,
+        "cssRaw": 96405,
+        "cssGzip": 8389,
+        "cssBrotli": 6845,
+        "hash": "7f61b3f2ed30"
+      },
+      "rules": 589,
+      "cssHash": "2d342558487b",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 981119,
+        "cssGzip": 79602,
+        "cssBrotli": 64547,
+        "hash": "85deee9ab6a1"
+      },
+      "rules": 9442,
+      "cssHash": "de02b2142ec1",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 161845,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 548338,
+        "jsBrotli": 227193,
+        "cssRaw": 97008,
+        "cssGzip": 8371,
+        "cssBrotli": 6858,
+        "hash": "abe1d5d80638"
+      },
+      "rules": 591,
+      "cssHash": "1016583910c6",
+      "diff": {
+        "appeared": 2,
+        "appearedBytes": 603,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1114967,
+        "cssGzip": 93069,
+        "cssBrotli": 75695,
+        "hash": "fe5d989d66dc"
+      },
+      "rules": 10960,
+      "cssHash": "124884358e8b",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 133848,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 662929,
+        "jsBrotli": 265992,
+        "cssRaw": 97008,
+        "cssGzip": 8420,
+        "cssBrotli": 6862,
+        "hash": "44e6a88040a0"
+      },
+      "rules": 591,
+      "cssHash": "2f6f3d417502",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1271429,
+        "cssGzip": 108876,
+        "cssBrotli": 88745,
+        "hash": "d2231b69f7ca"
+      },
+      "rules": 12709,
+      "cssHash": "b2cf0b86dbf4",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 156462,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 782717,
+        "jsBrotli": 303956,
+        "cssRaw": 97008,
+        "cssGzip": 8414,
+        "cssBrotli": 6877,
+        "hash": "43ffdc2acaf6"
+      },
+      "rules": 591,
+      "cssHash": "4e60cb9f5de6",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1400181,
+        "cssGzip": 121828,
+        "cssBrotli": 99610,
+        "hash": "16f9e6a18f2d"
+      },
+      "rules": 14148,
+      "cssHash": "55561cbc137b",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 128752,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 899467,
+        "jsBrotli": 343393,
+        "cssRaw": 97310,
+        "cssGzip": 8398,
+        "cssBrotli": 6872,
+        "hash": "64aeb783f8f1"
+      },
+      "rules": 592,
+      "cssHash": "3f19e2ca1202",
+      "diff": {
+        "appeared": 1,
+        "appearedBytes": 302,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1560489,
+        "cssGzip": 137986,
+        "cssBrotli": 112792,
+        "hash": "244230564644"
+      },
+      "rules": 15942,
+      "cssHash": "8d6e57dfe4b9",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 160308,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1018946,
+        "jsBrotli": 383192,
+        "cssRaw": 97310,
+        "cssGzip": 8403,
+        "cssBrotli": 6862,
+        "hash": "caadaeedbc8a"
+      },
+      "rules": 592,
+      "cssHash": "f12b43cf2af3",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 503677,
+        "cssGzip": 33731,
+        "cssBrotli": 25336,
+        "hash": "a25d2ba63fa1"
+      },
+      "rules": 4057,
+      "cssHash": "dfa340e558a1",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1442253,
+        "jsGzip": 200568,
+        "jsBrotli": 109694,
+        "cssRaw": 114007,
+        "cssGzip": 11641,
+        "cssBrotli": 9778,
+        "hash": "15a6ab3aabf1"
+      },
+      "rules": 800,
+      "cssHash": "f79449420fdb",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 636960,
+        "cssGzip": 49419,
+        "cssBrotli": 38909,
+        "hash": "037afe2fe44a"
+      },
+      "rules": 5514,
+      "cssHash": "7d35a2745351",
+      "diff": {
+        "appeared": 1457,
+        "appearedBytes": 133283,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2462919,
+        "jsGzip": 317235,
+        "jsBrotli": 152222,
+        "cssRaw": 154182,
+        "cssGzip": 17017,
+        "cssBrotli": 14211,
+        "hash": "b01be9f8158d"
+      },
+      "rules": 1173,
+      "cssHash": "48d2ad0e5e4e",
+      "diff": {
+        "appeared": 373,
+        "appearedBytes": 40175,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 746585,
+        "cssGzip": 62128,
+        "cssBrotli": 49742,
+        "hash": "8778a70d8a40"
+      },
+      "rules": 6708,
+      "cssHash": "141c75647e23",
+      "diff": {
+        "appeared": 1194,
+        "appearedBytes": 109625,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3465623,
+        "jsGzip": 431480,
+        "jsBrotli": 191071,
+        "cssRaw": 184360,
+        "cssGzip": 20856,
+        "cssBrotli": 17377,
+        "hash": "bab7bea306e8"
+      },
+      "rules": 1449,
+      "cssHash": "2ebb6cd945ad",
+      "diff": {
+        "appeared": 276,
+        "appearedBytes": 30178,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 882638,
+        "cssGzip": 77861,
+        "cssBrotli": 63015,
+        "hash": "f75da3a9dbff"
+      },
+      "rules": 8190,
+      "cssHash": "37be82790b62",
+      "diff": {
+        "appeared": 1482,
+        "appearedBytes": 136053,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4488657,
+        "jsGzip": 550012,
+        "jsBrotli": 232039,
+        "cssRaw": 215820,
+        "cssGzip": 25462,
+        "cssBrotli": 21205,
+        "hash": "3fb5e8439656"
+      },
+      "rules": 1791,
+      "cssHash": "a088f6a7e8f8",
+      "diff": {
+        "appeared": 343,
+        "appearedBytes": 31535,
+        "disappeared": 1,
+        "disappearedBytes": 75
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 993837,
+        "cssGzip": 90836,
+        "cssBrotli": 73892,
+        "hash": "73905742651b"
+      },
+      "rules": 9408,
+      "cssHash": "b3fde0f5dbe3",
+      "diff": {
+        "appeared": 1218,
+        "appearedBytes": 111199,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5494865,
+        "jsGzip": 664523,
+        "jsBrotli": 270545,
+        "cssRaw": 244993,
+        "cssGzip": 29349,
+        "cssBrotli": 24498,
+        "hash": "f4ca598ad867"
+      },
+      "rules": 2077,
+      "cssHash": "df8bd1c31129",
+      "diff": {
+        "appeared": 286,
+        "appearedBytes": 29173,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1126513,
+        "cssGzip": 106240,
+        "cssBrotli": 86670,
+        "hash": "a43c6fa42af7"
+      },
+      "rules": 10847,
+      "cssHash": "6ccdc5516217",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 132676,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6542832,
+        "jsGzip": 785200,
+        "jsBrotli": 310672,
+        "cssRaw": 276630,
+        "cssGzip": 33693,
+        "cssBrotli": 28127,
+        "hash": "b50ea05b3336"
+      },
+      "rules": 2398,
+      "cssHash": "9570be1266f4",
+      "diff": {
+        "appeared": 321,
+        "appearedBytes": 31637,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1235985,
+        "cssGzip": 119151,
+        "cssBrotli": 97401,
+        "hash": "1dd197056112"
+      },
+      "rules": 12042,
+      "cssHash": "d5db47ff2479",
+      "diff": {
+        "appeared": 1195,
+        "appearedBytes": 109472,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7572190,
+        "jsGzip": 902509,
+        "jsBrotli": 351891,
+        "cssRaw": 307926,
+        "cssGzip": 37792,
+        "cssBrotli": 31399,
+        "hash": "7d65f56e455b"
+      },
+      "rules": 2695,
+      "cssHash": "c14968d78393",
+      "diff": {
+        "appeared": 297,
+        "appearedBytes": 31296,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1370229,
+        "cssGzip": 134706,
+        "cssBrotli": 110431,
+        "hash": "b5b5489ec1b5"
+      },
+      "rules": 13490,
+      "cssHash": "08f704a949e4",
+      "diff": {
+        "appeared": 1448,
+        "appearedBytes": 134244,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8621122,
+        "jsGzip": 1022247,
+        "jsBrotli": 393885,
+        "cssRaw": 338573,
+        "cssGzip": 42179,
+        "cssBrotli": 34914,
+        "hash": "c2ddd0a8fe53"
+      },
+      "rules": 3013,
+      "cssHash": "6bf3b9e06758",
+      "diff": {
+        "appeared": 318,
+        "appearedBytes": 30647,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 525108,
+        "cssGzip": 35768,
+        "cssBrotli": 27206,
+        "hash": "f906b0d03539"
+      },
+      "rules": 4333,
+      "cssHash": "e336a41e5d64",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 202244,
+        "jsBrotli": 110461,
+        "cssRaw": 159140,
+        "cssGzip": 13896,
+        "cssBrotli": 11344,
+        "hash": "6f2c4e143e97"
+      },
+      "rules": 1024,
+      "cssHash": "de77821b7ea1",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 687160,
+        "cssGzip": 53920,
+        "cssBrotli": 42699,
+        "hash": "7583a6259e91"
+      },
+      "rules": 6156,
+      "cssHash": "19b52c8cbf73",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 162052,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 321151,
+        "jsBrotli": 154357,
+        "cssRaw": 252603,
+        "cssGzip": 20821,
+        "cssBrotli": 17024,
+        "hash": "7f2752e2c88e"
+      },
+      "rules": 1662,
+      "cssHash": "4d4549731779",
+      "diff": {
+        "appeared": 638,
+        "appearedBytes": 93463,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 817879,
+        "cssGzip": 68671,
+        "cssBrotli": 55053,
+        "hash": "00cc4ede2c4d"
+      },
+      "rules": 7620,
+      "cssHash": "ab4781eab00a",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 130719,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 437118,
+        "jsBrotli": 193597,
+        "cssRaw": 325789,
+        "cssGzip": 26234,
+        "cssBrotli": 21309,
+        "hash": "d82a4e716000"
+      },
+      "rules": 2142,
+      "cssHash": "9246832a0558",
+      "diff": {
+        "appeared": 480,
+        "appearedBytes": 73264,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 980260,
+        "cssGzip": 86819,
+        "cssBrotli": 70247,
+        "hash": "c91e114e1f6c"
+      },
+      "rules": 9442,
+      "cssHash": "6cb57400a2f0",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 162381,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 557228,
+        "jsBrotli": 235726,
+        "cssRaw": 416781,
+        "cssGzip": 32600,
+        "cssBrotli": 26572,
+        "hash": "3b15480eb1ea"
+      },
+      "rules": 2738,
+      "cssHash": "e139514cf26d",
+      "diff": {
+        "appeared": 597,
+        "appearedBytes": 91121,
+        "disappeared": 1,
+        "disappearedBytes": 75
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1115109,
+        "cssGzip": 101765,
+        "cssBrotli": 82632,
+        "hash": "e4b1951ac10a"
+      },
+      "rules": 10960,
+      "cssHash": "a00a15e144bf",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 134849,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 673656,
+        "jsBrotli": 275239,
+        "cssRaw": 489729,
+        "cssGzip": 37666,
+        "cssBrotli": 30662,
+        "hash": "eae2ef777046"
+      },
+      "rules": 3226,
+      "cssHash": "74c6e8b7a363",
+      "diff": {
+        "appeared": 488,
+        "appearedBytes": 73002,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1271395,
+        "cssGzip": 119737,
+        "cssBrotli": 97470,
+        "hash": "acb729fbccea"
+      },
+      "rules": 12709,
+      "cssHash": "4315b07062ec",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 156286,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 795753,
+        "jsBrotli": 316844,
+        "cssRaw": 580597,
+        "cssGzip": 44744,
+        "cssBrotli": 36264,
+        "hash": "46ca6f1e947a"
+      },
+      "rules": 3849,
+      "cssHash": "39e1906ed18f",
+      "diff": {
+        "appeared": 623,
+        "appearedBytes": 90868,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1400417,
+        "cssGzip": 134215,
+        "cssBrotli": 109354,
+        "hash": "2dbd2481ab9a"
+      },
+      "rules": 14148,
+      "cssHash": "146a1890b8e5",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 129022,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 914775,
+        "jsBrotli": 358603,
+        "cssRaw": 648567,
+        "cssGzip": 49462,
+        "cssBrotli": 40145,
+        "hash": "994bb21a2f59"
+      },
+      "rules": 4301,
+      "cssHash": "76d9d58dee35",
+      "diff": {
+        "appeared": 452,
+        "appearedBytes": 68024,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1561114,
+        "cssGzip": 152418,
+        "cssBrotli": 124217,
+        "hash": "9083f1c311a1"
+      },
+      "rules": 15942,
+      "cssHash": "94219160f202",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 160697,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1036992,
+        "jsBrotli": 398929,
+        "cssRaw": 733167,
+        "cssGzip": 56096,
+        "cssBrotli": 45380,
+        "hash": "132b74ab9809"
+      },
+      "rules": 4888,
+      "cssHash": "dabb5cf7eb66",
+      "diff": {
+        "appeared": 587,
+        "appearedBytes": 84760,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 523988,
+        "cssGzip": 35414,
+        "cssBrotli": 27401,
+        "hash": "24afdbc66cb3"
+      },
+      "rules": 4333,
+      "cssHash": "b9a911f0c229",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 202244,
+        "jsBrotli": 110461,
+        "cssRaw": 128340,
+        "cssGzip": 12752,
+        "cssBrotli": 10656,
+        "hash": "85abb1c9f292"
+      },
+      "rules": 878,
+      "cssHash": "62c9f9c6b9ee",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 680550,
+        "cssGzip": 53346,
+        "cssBrotli": 42802,
+        "hash": "06406d0d6adb"
+      },
+      "rules": 6156,
+      "cssHash": "218477a9a190",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 156562,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 321151,
+        "jsBrotli": 154357,
+        "cssRaw": 172595,
+        "cssGzip": 18532,
+        "cssBrotli": 15456,
+        "hash": "0652530ef553"
+      },
+      "rules": 1283,
+      "cssHash": "63388e2087cc",
+      "diff": {
+        "appeared": 405,
+        "appearedBytes": 44255,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 807219,
+        "cssGzip": 67936,
+        "cssBrotli": 55050,
+        "hash": "a03677540b70"
+      },
+      "rules": 7620,
+      "cssHash": "933125cf8e59",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 126669,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 437118,
+        "jsBrotli": 193597,
+        "cssRaw": 208951,
+        "cssGzip": 22888,
+        "cssBrotli": 18969,
+        "hash": "626bd4d31377"
+      },
+      "rules": 1588,
+      "cssHash": "273857ddabd3",
+      "diff": {
+        "appeared": 305,
+        "appearedBytes": 36356,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 964500,
+        "cssGzip": 85865,
+        "cssBrotli": 70203,
+        "hash": "1497ca0d03b1"
+      },
+      "rules": 9442,
+      "cssHash": "726ebc9c1e35",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 157281,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 557228,
+        "jsBrotli": 235726,
+        "cssRaw": 254706,
+        "cssGzip": 28191,
+        "cssBrotli": 23419,
+        "hash": "563b5ad69a0a"
+      },
+      "rules": 1969,
+      "cssHash": "2aa4a9a84953",
+      "diff": {
+        "appeared": 381,
+        "appearedBytes": 45755,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1094849,
+        "cssGzip": 100630,
+        "cssBrotli": 82391,
+        "hash": "e9f06417bd76"
+      },
+      "rules": 10960,
+      "cssHash": "c64f5665225d",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 130349,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 673656,
+        "jsBrotli": 275239,
+        "cssRaw": 285528,
+        "cssGzip": 32153,
+        "cssBrotli": 26828,
+        "hash": "3114e761ccb7"
+      },
+      "rules": 2257,
+      "cssHash": "87a7e120fe7e",
+      "diff": {
+        "appeared": 288,
+        "appearedBytes": 30822,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1246485,
+        "cssGzip": 118338,
+        "cssBrotli": 97268,
+        "hash": "5fc67ce919df"
+      },
+      "rules": 12709,
+      "cssHash": "218c50abe0f1",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 151636,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 795753,
+        "jsBrotli": 316844,
+        "cssRaw": 331350,
+        "cssGzip": 38089,
+        "cssBrotli": 31667,
+        "hash": "a0bdee47da15"
+      },
+      "rules": 2665,
+      "cssHash": "f873b7b849ee",
+      "diff": {
+        "appeared": 408,
+        "appearedBytes": 45822,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1371847,
+        "cssGzip": 132708,
+        "cssBrotli": 109017,
+        "hash": "f5f0efbb0d2d"
+      },
+      "rules": 14148,
+      "cssHash": "a10984e15624",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 125362,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 914775,
+        "jsBrotli": 358603,
+        "cssRaw": 361086,
+        "cssGzip": 41897,
+        "cssBrotli": 34677,
+        "hash": "0e998a413b82"
+      },
+      "rules": 2936,
+      "cssHash": "814557178c43",
+      "diff": {
+        "appeared": 271,
+        "appearedBytes": 29736,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1527354,
+        "cssGzip": 150641,
+        "cssBrotli": 123793,
+        "hash": "7566ec92e7c6"
+      },
+      "rules": 15942,
+      "cssHash": "8da1e6f06243",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 155507,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1036992,
+        "jsBrotli": 398929,
+        "cssRaw": 402871,
+        "cssGzip": 47346,
+        "cssBrotli": 39111,
+        "hash": "b89bb858e8b7"
+      },
+      "rules": 3318,
+      "cssHash": "533a8c61e8df",
+      "diff": {
+        "appeared": 382,
+        "appearedBytes": 41785,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 498421,
+        "cssGzip": 35238,
+        "cssBrotli": 26777,
+        "hash": "3359b11b6170"
+      },
+      "rules": 4057,
+      "cssHash": "b105e531a5a5",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1442253,
+        "jsGzip": 202838,
+        "jsBrotli": 112003,
+        "cssRaw": 160826,
+        "cssGzip": 17765,
+        "cssBrotli": 14842,
+        "hash": "5e0ad163ecca"
+      },
+      "rules": 1220,
+      "cssHash": "03769ad54dd6",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 626119,
+        "cssGzip": 52638,
+        "cssBrotli": 41890,
+        "hash": "571be7a707e4"
+      },
+      "rules": 5514,
+      "cssHash": "f2074cb3847a",
+      "diff": {
+        "appeared": 1457,
+        "appearedBytes": 127698,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2462919,
+        "jsGzip": 322268,
+        "jsBrotli": 156683,
+        "cssRaw": 246672,
+        "cssGzip": 29348,
+        "cssBrotli": 24443,
+        "hash": "5f0764828c0f"
+      },
+      "rules": 2063,
+      "cssHash": "8eef888ccb66",
+      "diff": {
+        "appeared": 843,
+        "appearedBytes": 85846,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 730713,
+        "cssGzip": 66855,
+        "cssBrotli": 53959,
+        "hash": "ecd29874bc19"
+      },
+      "rules": 6708,
+      "cssHash": "93f068a04441",
+      "diff": {
+        "appeared": 1194,
+        "appearedBytes": 104594,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3465623,
+        "jsGzip": 438598,
+        "jsBrotli": 196635,
+        "cssRaw": 317157,
+        "cssGzip": 38682,
+        "cssBrotli": 32083,
+        "hash": "655ec5d5bfcd"
+      },
+      "rules": 2734,
+      "cssHash": "a76104f64838",
+      "diff": {
+        "appeared": 671,
+        "appearedBytes": 70485,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 860178,
+        "cssGzip": 84664,
+        "cssBrotli": 69035,
+        "hash": "09957b4ec7e5"
+      },
+      "rules": 8190,
+      "cssHash": "9dc01104ded7",
+      "diff": {
+        "appeared": 1482,
+        "appearedBytes": 129465,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4488657,
+        "jsGzip": 560477,
+        "jsBrotli": 240920,
+        "cssRaw": 401812,
+        "cssGzip": 50683,
+        "cssBrotli": 42000,
+        "hash": "fa614880c070"
+      },
+      "rules": 3617,
+      "cssHash": "05ced12e249a",
+      "diff": {
+        "appeared": 883,
+        "appearedBytes": 84655,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 966768,
+        "cssGzip": 99102,
+        "cssBrotli": 81137,
+        "hash": "7b60ffe02a30"
+      },
+      "rules": 9408,
+      "cssHash": "8f07af27abd2",
+      "diff": {
+        "appeared": 1218,
+        "appearedBytes": 106590,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5494865,
+        "jsGzip": 677642,
+        "jsBrotli": 281469,
+        "cssRaw": 472317,
+        "cssGzip": 60024,
+        "cssBrotli": 49514,
+        "hash": "2290449f1c0a"
+      },
+      "rules": 4285,
+      "cssHash": "c761b755cd41",
+      "diff": {
+        "appeared": 668,
+        "appearedBytes": 70505,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1093358,
+        "cssGzip": 116379,
+        "cssBrotli": 95443,
+        "hash": "4f61e95a3596"
+      },
+      "rules": 10847,
+      "cssHash": "0883d813115d",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 126590,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6542832,
+        "jsGzip": 800942,
+        "jsBrotli": 324327,
+        "cssRaw": 553243,
+        "cssGzip": 71333,
+        "cssBrotli": 58588,
+        "hash": "73fc7091c9b1"
+      },
+      "rules": 5090,
+      "cssHash": "53b4fcc6ecaf",
+      "diff": {
+        "appeared": 805,
+        "appearedBytes": 80926,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1197876,
+        "cssGzip": 130817,
+        "cssBrotli": 107523,
+        "hash": "7ff6d542d306"
+      },
+      "rules": 12042,
+      "cssHash": "8895a2cf2bb5",
+      "diff": {
+        "appeared": 1195,
+        "appearedBytes": 104518,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7572190,
+        "jsGzip": 921110,
+        "jsBrotli": 366472,
+        "cssRaw": 621587,
+        "cssGzip": 81103,
+        "cssBrotli": 66506,
+        "hash": "623f9b836f33"
+      },
+      "rules": 5789,
+      "cssHash": "b03b03dfd0df",
+      "diff": {
+        "appeared": 699,
+        "appearedBytes": 68344,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1325543,
+        "cssGzip": 148286,
+        "cssBrotli": 122085,
+        "hash": "f07a920b84b7"
+      },
+      "rules": 13490,
+      "cssHash": "c9e0a2421b26",
+      "diff": {
+        "appeared": 1448,
+        "appearedBytes": 127667,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8621122,
+        "jsGzip": 1044403,
+        "jsBrotli": 410192,
+        "cssRaw": 699657,
+        "cssGzip": 92576,
+        "cssBrotli": 75449,
+        "hash": "b5b0a6328084"
+      },
+      "rules": 6624,
+      "cssHash": "eea09ef7ab30",
+      "diff": {
+        "appeared": 835,
+        "appearedBytes": 78070,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 519342,
+        "cssGzip": 37358,
+        "cssBrotli": 28602,
+        "hash": "205c343cd01b"
+      },
+      "rules": 4333,
+      "cssHash": "909a2d36ef0d",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 204902,
+        "jsBrotli": 113083,
+        "cssRaw": 203083,
+        "cssGzip": 20617,
+        "cssBrotli": 16800,
+        "hash": "daa1b40da9a3"
+      },
+      "rules": 1469,
+      "cssHash": "e3df5c75dd36",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 675165,
+        "cssGzip": 57478,
+        "cssBrotli": 45884,
+        "hash": "e21652ae2262"
+      },
+      "rules": 6156,
+      "cssHash": "52bad5a7ceb7",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 155823,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 326672,
+        "jsBrotli": 159179,
+        "cssRaw": 351547,
+        "cssGzip": 35331,
+        "cssBrotli": 28364,
+        "hash": "5207762dd3d0"
+      },
+      "rules": 2589,
+      "cssHash": "28f059f3772d",
+      "diff": {
+        "appeared": 1120,
+        "appearedBytes": 148464,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 800156,
+        "cssGzip": 73888,
+        "cssBrotli": 59692,
+        "hash": "0efb9648b41b"
+      },
+      "rules": 7620,
+      "cssHash": "3ef3849af9e7",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 124991,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 445327,
+        "jsBrotli": 200172,
+        "cssRaw": 467270,
+        "cssGzip": 47547,
+        "cssBrotli": 37711,
+        "hash": "fb56397bff2b"
+      },
+      "rules": 3495,
+      "cssHash": "c8a44f29c4d5",
+      "diff": {
+        "appeared": 906,
+        "appearedBytes": 115749,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 955485,
+        "cssGzip": 94258,
+        "cssBrotli": 76663,
+        "hash": "f85cc7765e47"
+      },
+      "rules": 9442,
+      "cssHash": "93bce48665d0",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 155329,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 569248,
+        "jsBrotli": 245435,
+        "cssRaw": 609273,
+        "cssGzip": 62137,
+        "cssBrotli": 49243,
+        "hash": "fc028267aed9"
+      },
+      "rules": 4614,
+      "cssHash": "114fd7904148",
+      "diff": {
+        "appeared": 1119,
+        "appearedBytes": 142003,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1084712,
+        "cssGzip": 110939,
+        "cssBrotli": 90581,
+        "hash": "52126401f10f"
+      },
+      "rules": 10960,
+      "cssHash": "0ee20fa3c4b0",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 129227,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 688323,
+        "jsBrotli": 286100,
+        "cssRaw": 723493,
+        "cssGzip": 74276,
+        "cssBrotli": 58456,
+        "hash": "e28fed9d833b"
+      },
+      "rules": 5530,
+      "cssHash": "fb12e3d9b0d8",
+      "diff": {
+        "appeared": 916,
+        "appearedBytes": 114274,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1234814,
+        "cssGzip": 130802,
+        "cssBrotli": 107057,
+        "hash": "9eda63900150"
+      },
+      "rules": 12709,
+      "cssHash": "968299d4fcaa",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 150102,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 814181,
+        "jsBrotli": 331529,
+        "cssRaw": 865708,
+        "cssGzip": 89198,
+        "cssBrotli": 69454,
+        "hash": "d6dbc27b1fc0"
+      },
+      "rules": 6644,
+      "cssHash": "cea0f64babd5",
+      "diff": {
+        "appeared": 1114,
+        "appearedBytes": 142215,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1358084,
+        "cssGzip": 147078,
+        "cssBrotli": 120413,
+        "hash": "a19c586a4bf4"
+      },
+      "rules": 14148,
+      "cssHash": "eb74e1db5232",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 123270,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 935808,
+        "jsBrotli": 367745,
+        "cssRaw": 973644,
+        "cssGzip": 101128,
+        "cssBrotli": 78439,
+        "hash": "1ebe2f92543b"
+      },
+      "rules": 7535,
+      "cssHash": "188bba2058ff",
+      "diff": {
+        "appeared": 891,
+        "appearedBytes": 107936,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1512411,
+        "cssGzip": 167254,
+        "cssBrotli": 137052,
+        "hash": "7256b22daddf"
+      },
+      "rules": 15942,
+      "cssHash": "7732b79348c5",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 154327,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1060775,
+        "jsBrotli": 418420,
+        "cssRaw": 1117557,
+        "cssGzip": 115964,
+        "cssBrotli": 89517,
+        "hash": "26928a657ea9"
+      },
+      "rules": 8627,
+      "cssHash": "aec3c32ff1e4",
+      "diff": {
+        "appeared": 1092,
+        "appearedBytes": 144019,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 518222,
+        "cssGzip": 37014,
+        "cssBrotli": 28917,
+        "hash": "85fe7a3c3545"
+      },
+      "rules": 4333,
+      "cssHash": "e7f46d822d2d",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 204902,
+        "jsBrotli": 113083,
+        "cssRaw": 177285,
+        "cssGzip": 19468,
+        "cssBrotli": 16151,
+        "hash": "2f572f9ea25a"
+      },
+      "rules": 1349,
+      "cssHash": "eea9c2bdbc21",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 668555,
+        "cssGzip": 56848,
+        "cssBrotli": 45908,
+        "hash": "321441b722fb"
+      },
+      "rules": 6156,
+      "cssHash": "09b0c0395953",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 150333,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 326672,
+        "jsBrotli": 159179,
+        "cssRaw": 282097,
+        "cssGzip": 32536,
+        "cssBrotli": 26971,
+        "hash": "bd190316e945"
+      },
+      "rules": 2267,
+      "cssHash": "356898e1e547",
+      "diff": {
+        "appeared": 918,
+        "appearedBytes": 104812,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 789496,
+        "cssGzip": 73016,
+        "cssBrotli": 59724,
+        "hash": "32864b9ed686"
+      },
+      "rules": 7620,
+      "cssHash": "cc7fc0f70c40",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 120941,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 445327,
+        "jsBrotli": 200172,
+        "cssRaw": 365876,
+        "cssGzip": 43391,
+        "cssBrotli": 35748,
+        "hash": "85949e1cf0c7"
+      },
+      "rules": 3025,
+      "cssHash": "ced9d549239a",
+      "diff": {
+        "appeared": 758,
+        "appearedBytes": 83779,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 939725,
+        "cssGzip": 93069,
+        "cssBrotli": 76694,
+        "hash": "3ef9d41549f5"
+      },
+      "rules": 9442,
+      "cssHash": "9c371dd22adf",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 150229,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 569248,
+        "jsBrotli": 245435,
+        "cssRaw": 467996,
+        "cssGzip": 56516,
+        "cssBrotli": 46316,
+        "hash": "ce30acc91d51"
+      },
+      "rules": 3958,
+      "cssHash": "4f46053b49cd",
+      "diff": {
+        "appeared": 933,
+        "appearedBytes": 102120,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1064452,
+        "cssGzip": 109571,
+        "cssBrotli": 90404,
+        "hash": "4494627b8207"
+      },
+      "rules": 10960,
+      "cssHash": "b91391d2c2ab",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 124727,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 688323,
+        "jsBrotli": 286100,
+        "cssRaw": 545741,
+        "cssGzip": 67167,
+        "cssBrotli": 54738,
+        "hash": "f9adbe8b59de"
+      },
+      "rules": 4705,
+      "cssHash": "42df099fadda",
+      "diff": {
+        "appeared": 747,
+        "appearedBytes": 77745,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1209904,
+        "cssGzip": 129151,
+        "cssBrotli": 106755,
+        "hash": "3d57997b6a19"
+      },
+      "rules": 12709,
+      "cssHash": "59bbb72197d6",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 145452,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 814181,
+        "jsBrotli": 331529,
+        "cssRaw": 646932,
+        "cssGzip": 80386,
+        "cssBrotli": 65291,
+        "hash": "c2fd96ad366f"
+      },
+      "rules": 5626,
+      "cssHash": "42c47d2c328a",
+      "diff": {
+        "appeared": 921,
+        "appearedBytes": 101191,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1329514,
+        "cssGzip": 145245,
+        "cssBrotli": 120026,
+        "hash": "4b9567b43802"
+      },
+      "rules": 14148,
+      "cssHash": "4cf34bd3e499",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 119610,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 935808,
+        "jsBrotli": 367745,
+        "cssRaw": 721562,
+        "cssGzip": 90940,
+        "cssBrotli": 73583,
+        "hash": "64ed695bb9ce"
+      },
+      "rules": 6363,
+      "cssHash": "3f410b863b72",
+      "diff": {
+        "appeared": 737,
+        "appearedBytes": 74630,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1478651,
+        "cssGzip": 165158,
+        "cssBrotli": 136511,
+        "hash": "97af95de8867"
+      },
+      "rules": 15942,
+      "cssHash": "bd2671b0d83a",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 149137,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1060775,
+        "jsBrotli": 418420,
+        "cssRaw": 826546,
+        "cssGzip": 104261,
+        "cssBrotli": 84009,
+        "hash": "51a2f9b0146d"
+      },
+      "rules": 7272,
+      "cssHash": "2489596c49bd",
+      "diff": {
+        "appeared": 909,
+        "appearedBytes": 104984,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 489946,
+        "cssGzip": 37361,
+        "cssBrotli": 28596,
+        "hash": "dfc507beb4a6"
+      },
+      "rules": 4057,
+      "cssHash": "182816e83678",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1442253,
+        "jsGzip": 206503,
+        "jsBrotli": 114222,
+        "cssRaw": 231589,
+        "cssGzip": 27714,
+        "cssBrotli": 22712,
+        "hash": "b0bb1fd91a9c"
+      },
+      "rules": 1926,
+      "cssHash": "e1c17f4cee20",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 607497,
+        "cssGzip": 57339,
+        "cssBrotli": 45853,
+        "hash": "408e8bb13b86"
+      },
+      "rules": 5514,
+      "cssHash": "68e3242f0b3d",
+      "diff": {
+        "appeared": 1457,
+        "appearedBytes": 117551,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2462919,
+        "jsGzip": 330254,
+        "jsBrotli": 158298,
+        "cssRaw": 405428,
+        "cssGzip": 51231,
+        "cssBrotli": 41636,
+        "hash": "d98b617ea68b"
+      },
+      "rules": 3612,
+      "cssHash": "f4fa1988c889",
+      "diff": {
+        "appeared": 1686,
+        "appearedBytes": 173839,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 703485,
+        "cssGzip": 73732,
+        "cssBrotli": 59863,
+        "hash": "2c05bd29102d"
+      },
+      "rules": 6708,
+      "cssHash": "79afd080ebdc",
+      "diff": {
+        "appeared": 1194,
+        "appearedBytes": 95988,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3465623,
+        "jsGzip": 451238,
+        "jsBrotli": 199222,
+        "cssRaw": 543421,
+        "cssGzip": 71121,
+        "cssBrotli": 57061,
+        "hash": "a1722c6259c6"
+      },
+      "rules": 4998,
+      "cssHash": "c6cd2d54669a",
+      "diff": {
+        "appeared": 1386,
+        "appearedBytes": 137993,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 822816,
+        "cssGzip": 94147,
+        "cssBrotli": 77029,
+        "hash": "86ca381f3d56"
+      },
+      "rules": 8190,
+      "cssHash": "711bd5d3d355",
+      "diff": {
+        "appeared": 1482,
+        "appearedBytes": 119331,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4488657,
+        "jsGzip": 577406,
+        "jsBrotli": 254913,
+        "cssRaw": 722083,
+        "cssGzip": 95663,
+        "cssBrotli": 76147,
+        "hash": "3298d6a91f3d"
+      },
+      "rules": 6710,
+      "cssHash": "95ce72bc2e5f",
+      "diff": {
+        "appeared": 1712,
+        "appearedBytes": 178662,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 920759,
+        "cssGzip": 110871,
+        "cssBrotli": 91017,
+        "hash": "d8953e79ea97"
+      },
+      "rules": 9408,
+      "cssHash": "dd1079ce0465",
+      "diff": {
+        "appeared": 1218,
+        "appearedBytes": 97943,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5494865,
+        "jsGzip": 698116,
+        "jsBrotli": 297224,
+        "cssRaw": 864074,
+        "cssGzip": 115258,
+        "cssBrotli": 91542,
+        "hash": "2554848a82c9"
+      },
+      "rules": 8082,
+      "cssHash": "6638fd428338",
+      "diff": {
+        "appeared": 1372,
+        "appearedBytes": 141991,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1037891,
+        "cssGzip": 130691,
+        "cssBrotli": 107358,
+        "hash": "5428898091c1"
+      },
+      "rules": 10847,
+      "cssHash": "c84d881af681",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 117132,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6542832,
+        "jsGzip": 826911,
+        "jsBrotli": 345468,
+        "cssRaw": 1025880,
+        "cssGzip": 137956,
+        "cssBrotli": 109242,
+        "hash": "f1e5e61022e9"
+      },
+      "rules": 9676,
+      "cssHash": "8ea4bd68356c",
+      "diff": {
+        "appeared": 1594,
+        "appearedBytes": 161806,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1134064,
+        "cssGzip": 147295,
+        "cssBrotli": 121250,
+        "hash": "966ad0be85f7"
+      },
+      "rules": 12042,
+      "cssHash": "29e73df31635",
+      "diff": {
+        "appeared": 1195,
+        "appearedBytes": 96173,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7572190,
+        "jsGzip": 951032,
+        "jsBrotli": 390851,
+        "cssRaw": 1157577,
+        "cssGzip": 157991,
+        "cssBrotli": 124776,
+        "hash": "4ce6bf6fb5a5"
+      },
+      "rules": 11071,
+      "cssHash": "fd53d9ce142d",
+      "diff": {
+        "appeared": 1395,
+        "appearedBytes": 131697,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1251784,
+        "cssGzip": 167418,
+        "cssBrotli": 137895,
+        "hash": "add7305581ac"
+      },
+      "rules": 13490,
+      "cssHash": "5484c5ddc7d5",
+      "diff": {
+        "appeared": 1448,
+        "appearedBytes": 117720,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8621122,
+        "jsGzip": 1078803,
+        "jsBrotli": 439068,
+        "cssRaw": 1316981,
+        "cssGzip": 181772,
+        "cssBrotli": 143184,
+        "hash": "192aefdfddb4"
+      },
+      "rules": 12727,
+      "cssHash": "b97a51e12b93",
+      "diff": {
+        "appeared": 1656,
+        "appearedBytes": 159404,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 509718,
+        "cssGzip": 39701,
+        "cssBrotli": 30712,
+        "hash": "33bfa0826fbf"
+      },
+      "rules": 4333,
+      "cssHash": "a2269826e9df",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 208815,
+        "jsBrotli": 113876,
+        "cssRaw": 281894,
+        "cssGzip": 31595,
+        "cssBrotli": 25585,
+        "hash": "3f5c1209b10a"
+      },
+      "rules": 2205,
+      "cssHash": "47e4f9583e0b",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 654266,
+        "cssGzip": 62628,
+        "cssBrotli": 50472,
+        "hash": "cf700ce82bd0"
+      },
+      "rules": 6156,
+      "cssHash": "e157b0cc4fdc",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 144548,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 335508,
+        "jsBrotli": 165941,
+        "cssRaw": 520755,
+        "cssGzip": 59548,
+        "cssBrotli": 47290,
+        "hash": "cdd1f907f004"
+      },
+      "rules": 4191,
+      "cssHash": "a76f14f052ef",
+      "diff": {
+        "appeared": 1986,
+        "appearedBytes": 238861,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 770205,
+        "cssGzip": 81328,
+        "cssBrotli": 66266,
+        "hash": "7c8ade37397f"
+      },
+      "rules": 7620,
+      "cssHash": "ce81357ed6b6",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 115939,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 458220,
+        "jsBrotli": 211387,
+        "cssRaw": 708114,
+        "cssGzip": 82954,
+        "cssBrotli": 65057,
+        "hash": "e94bce43b88e"
+      },
+      "rules": 5836,
+      "cssHash": "cc6a0b6c849c",
+      "diff": {
+        "appeared": 1645,
+        "appearedBytes": 187385,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 913954,
+        "cssGzip": 104433,
+        "cssBrotli": 85731,
+        "hash": "797808d010c0"
+      },
+      "rules": 9442,
+      "cssHash": "3fed283caca2",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 143749,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 587004,
+        "jsBrotli": 259469,
+        "cssRaw": 940800,
+        "cssGzip": 111623,
+        "cssBrotli": 86975,
+        "hash": "cced6341484a"
+      },
+      "rules": 7842,
+      "cssHash": "288c5f478870",
+      "diff": {
+        "appeared": 2006,
+        "appearedBytes": 232686,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1034041,
+        "cssGzip": 123420,
+        "cssBrotli": 101484,
+        "hash": "2659811642d4"
+      },
+      "rules": 10960,
+      "cssHash": "5b745bd28472",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 120087,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 710619,
+        "jsBrotli": 304234,
+        "cssRaw": 1127326,
+        "cssGzip": 134295,
+        "cssBrotli": 104191,
+        "hash": "597db7fcb0a7"
+      },
+      "rules": 9445,
+      "cssHash": "ab221e8fec0d",
+      "diff": {
+        "appeared": 1603,
+        "appearedBytes": 186526,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1173492,
+        "cssGzip": 145941,
+        "cssBrotli": 120337,
+        "hash": "d27c6f2a01f9"
+      },
+      "rules": 12709,
+      "cssHash": "8957e48dda37",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 139451,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 841169,
+        "jsBrotli": 353334,
+        "cssRaw": 1356258,
+        "cssGzip": 161993,
+        "cssBrotli": 124730,
+        "hash": "f73e8d853206"
+      },
+      "rules": 11401,
+      "cssHash": "a64e0abfb1a6",
+      "diff": {
+        "appeared": 1956,
+        "appearedBytes": 228932,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1287597,
+        "cssGzip": 164454,
+        "cssBrotli": 135671,
+        "hash": "f522e6375be1"
+      },
+      "rules": 14148,
+      "cssHash": "a46195894a96",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 114105,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 966893,
+        "jsBrotli": 398734,
+        "cssRaw": 1538993,
+        "cssGzip": 184954,
+        "cssBrotli": 141926,
+        "hash": "861290fbdebb"
+      },
+      "rules": 12994,
+      "cssHash": "a02163c5f489",
+      "diff": {
+        "appeared": 1593,
+        "appearedBytes": 182735,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1430735,
+        "cssGzip": 187525,
+        "cssBrotli": 154851,
+        "hash": "b97076fdbe40"
+      },
+      "rules": 15942,
+      "cssHash": "7660af0bcc1b",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 143138,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1098088,
+        "jsBrotli": 443325,
+        "cssRaw": 1776861,
+        "cssGzip": 213173,
+        "cssBrotli": 163171,
+        "hash": "a74b285f9293"
+      },
+      "rules": 14958,
+      "cssHash": "bca5312abb85",
+      "diff": {
+        "appeared": 1964,
+        "appearedBytes": 237894,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1245524,
+        "jsGzip": 185493,
+        "jsBrotli": 102772,
+        "cssRaw": 508598,
+        "cssGzip": 39369,
+        "cssBrotli": 31012,
+        "hash": "d63c949830db"
+      },
+      "rules": 4333,
+      "cssHash": "d5e25a06c938",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 1448325,
+        "jsGzip": 208815,
+        "jsBrotli": 113876,
+        "cssRaw": 261811,
+        "cssGzip": 30512,
+        "cssBrotli": 25011,
+        "hash": "17b51a835925"
+      },
+      "rules": 2117,
+      "cssHash": "0624500c63b2",
+      "diff": null
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2213762,
+        "jsGzip": 289915,
+        "jsBrotli": 139904,
+        "cssRaw": 647656,
+        "cssGzip": 62034,
+        "cssBrotli": 50560,
+        "hash": "aae4c0715ce1"
+      },
+      "rules": 6156,
+      "cssHash": "2a93d1af3cb3",
+      "diff": {
+        "appeared": 1823,
+        "appearedBytes": 139058,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 2477043,
+        "jsGzip": 335508,
+        "jsBrotli": 165941,
+        "cssRaw": 467168,
+        "cssGzip": 56688,
+        "cssBrotli": 46081,
+        "hash": "4d2c49dc1455"
+      },
+      "rules": 3958,
+      "cssHash": "11322ee48c0c",
+      "diff": {
+        "appeared": 1841,
+        "appearedBytes": 205357,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3174192,
+        "jsGzip": 393041,
+        "jsBrotli": 174632,
+        "cssRaw": 759545,
+        "cssGzip": 80573,
+        "cssBrotli": 66265,
+        "hash": "cef49363d4c8"
+      },
+      "rules": 7620,
+      "cssHash": "bc6378a9a675",
+      "diff": {
+        "appeared": 1464,
+        "appearedBytes": 111889,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 3485687,
+        "jsGzip": 458220,
+        "jsBrotli": 211387,
+        "cssRaw": 629885,
+        "cssGzip": 78656,
+        "cssBrotli": 63617,
+        "hash": "9ef33d7c562b"
+      },
+      "rules": 5495,
+      "cssHash": "92b4ac1c7fa7",
+      "diff": {
+        "appeared": 1537,
+        "appearedBytes": 162717,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4144252,
+        "jsGzip": 497903,
+        "jsBrotli": 210924,
+        "cssRaw": 898194,
+        "cssGzip": 103413,
+        "cssBrotli": 85588,
+        "hash": "fc8d4e554b34"
+      },
+      "rules": 9442,
+      "cssHash": "8547b2d7ed0b",
+      "diff": {
+        "appeared": 1822,
+        "appearedBytes": 138649,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 4516201,
+        "jsGzip": 587004,
+        "jsBrotli": 259469,
+        "cssRaw": 831480,
+        "cssGzip": 105468,
+        "cssBrotli": 84947,
+        "hash": "9912554c78c5"
+      },
+      "rules": 7363,
+      "cssHash": "46fe7a384162",
+      "diff": {
+        "appeared": 1868,
+        "appearedBytes": 201595,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5107672,
+        "jsGzip": 601317,
+        "jsBrotli": 245128,
+        "cssRaw": 1013781,
+        "cssGzip": 122169,
+        "cssBrotli": 101500,
+        "hash": "f5f3bb4fb2d9"
+      },
+      "rules": 10960,
+      "cssHash": "6f8aeb0c0262",
+      "diff": {
+        "appeared": 1518,
+        "appearedBytes": 115587,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1250,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 5529009,
+        "jsGzip": 710619,
+        "jsBrotli": 304234,
+        "cssRaw": 991346,
+        "cssGzip": 126801,
+        "cssBrotli": 101723,
+        "hash": "cfb52d4a20fd"
+      },
+      "rules": 8851,
+      "cssHash": "6ab6fa697ac7",
+      "diff": {
+        "appeared": 1488,
+        "appearedBytes": 159866,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6103593,
+        "jsGzip": 709943,
+        "jsBrotli": 271279,
+        "cssRaw": 1148582,
+        "cssGzip": 144476,
+        "cssBrotli": 120008,
+        "hash": "a3bebe1f1185"
+      },
+      "rules": 12709,
+      "cssHash": "4d6b97c740f7",
+      "diff": {
+        "appeared": 1749,
+        "appearedBytes": 134801,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1500,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 6583796,
+        "jsGzip": 841169,
+        "jsBrotli": 353334,
+        "cssRaw": 1187591,
+        "cssGzip": 152659,
+        "cssBrotli": 122255,
+        "hash": "a13e5589d800"
+      },
+      "rules": 10659,
+      "cssHash": "60aa5c45fc55",
+      "diff": {
+        "appeared": 1808,
+        "appearedBytes": 196245,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 1750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7090635,
+        "jsGzip": 816597,
+        "jsBrotli": 316278,
+        "cssRaw": 1259027,
+        "cssGzip": 162785,
+        "cssBrotli": 135338,
+        "hash": "47dbf6166a4d"
+      },
+      "rules": 14148,
+      "cssHash": "e1c180459357",
+      "diff": {
+        "appeared": 1439,
+        "appearedBytes": 110445,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 1750,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 7618522,
+        "jsGzip": 966893,
+        "jsBrotli": 398734,
+        "cssRaw": 1346598,
+        "cssGzip": 174308,
+        "cssBrotli": 139072,
+        "hash": "d294151a1187"
+      },
+      "rules": 12147,
+      "cssHash": "9e5412b96be3",
+      "diff": {
+        "appeared": 1488,
+        "appearedBytes": 159007,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-esbuild",
+      "model": "semantic",
+      "features": 2000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1396975,
+        "cssGzip": 185530,
+        "cssBrotli": 154386,
+        "hash": "40dd8d75776e"
+      },
+      "rules": 15942,
+      "cssHash": "2ef5dee7b9bd",
+      "diff": {
+        "appeared": 1794,
+        "appearedBytes": 137948,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic-esbuild",
+      "model": "atomic",
+      "features": 2000,
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "size": {
+        "jsRaw": 8675066,
+        "jsGzip": 1098088,
+        "jsBrotli": 443325,
+        "cssRaw": 1555260,
+        "cssGzip": 200956,
+        "cssBrotli": 159177,
+        "hash": "29edf9c18495"
+      },
+      "rules": 13983,
+      "cssHash": "97d52c5cf3f7",
+      "diff": {
+        "appeared": 1836,
+        "appearedBytes": 208662,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    }
+  ],
+  "probes": [
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "fresh": 0,
+      "features": 2001,
+      "probe": "one feature added",
+      "size": {
+        "jsRaw": 8088346,
+        "jsGzip": 925956,
+        "jsBrotli": 353998,
+        "cssRaw": 1400608,
+        "cssGzip": 122232,
+        "cssBrotli": 100176,
+        "hash": "97caf2396b36"
+      },
+      "rules": 13493,
+      "cssHash": "c654efcd6548",
+      "diff": {
+        "appeared": 3,
+        "appearedBytes": 308,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "fresh": 0,
+      "features": 2001,
+      "probe": "one feature added",
+      "size": {
+        "jsRaw": 8622225,
+        "jsGzip": 1006035,
+        "jsBrotli": 377683,
+        "cssRaw": 87721,
+        "cssGzip": 7844,
+        "cssBrotli": 6450,
+        "hash": "a99c3d12a8af"
+      },
+      "rules": 545,
+      "cssHash": "a9b2bd432e43",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "fresh": 0,
+      "features": 2000,
+      "probe": "one value changed",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1400300,
+        "cssGzip": 122205,
+        "cssBrotli": 100143,
+        "hash": "88da3f00cb6a"
+      },
+      "rules": 13490,
+      "cssHash": "4f15ae35efab",
+      "diff": {
+        "appeared": 1,
+        "appearedBytes": 154,
+        "disappeared": 1,
+        "disappearedBytes": 154
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "fresh": 0,
+      "features": 2000,
+      "probe": "one value changed",
+      "size": {
+        "jsRaw": 8621122,
+        "jsGzip": 1006093,
+        "jsBrotli": 367960,
+        "cssRaw": 87721,
+        "cssGzip": 7832,
+        "cssBrotli": 6438,
+        "hash": "3953a8ba08bf"
+      },
+      "rules": 545,
+      "cssHash": "28d4f4946e71",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "fresh": 25,
+      "features": 2001,
+      "probe": "one feature added",
+      "size": {
+        "jsRaw": 8088346,
+        "jsGzip": 925956,
+        "jsBrotli": 353998,
+        "cssRaw": 1325837,
+        "cssGzip": 148318,
+        "cssBrotli": 122247,
+        "hash": "0fa346fde185"
+      },
+      "rules": 13493,
+      "cssHash": "eacda1e8cf39",
+      "diff": {
+        "appeared": 3,
+        "appearedBytes": 294,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "fresh": 25,
+      "features": 2001,
+      "probe": "one feature added",
+      "size": {
+        "jsRaw": 8622225,
+        "jsGzip": 1044550,
+        "jsBrotli": 411029,
+        "cssRaw": 699749,
+        "cssGzip": 92593,
+        "cssBrotli": 75445,
+        "hash": "64124fbc54a4"
+      },
+      "rules": 6625,
+      "cssHash": "d084381c86d8",
+      "diff": {
+        "appeared": 1,
+        "appearedBytes": 92,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    },
+    {
+      "lane": "app-dx-styles",
+      "model": "semantic",
+      "fresh": 25,
+      "features": 2000,
+      "probe": "one value changed",
+      "size": {
+        "jsRaw": 8087339,
+        "jsGzip": 925498,
+        "jsBrotli": 352457,
+        "cssRaw": 1325543,
+        "cssGzip": 148286,
+        "cssBrotli": 122022,
+        "hash": "a9a748712ab7"
+      },
+      "rules": 13490,
+      "cssHash": "fef3c492ae98",
+      "diff": {
+        "appeared": 1,
+        "appearedBytes": 118,
+        "disappeared": 1,
+        "disappearedBytes": 118
+      }
+    },
+    {
+      "lane": "app-dx-styles-atomic",
+      "model": "atomic",
+      "fresh": 25,
+      "features": 2000,
+      "probe": "one value changed",
+      "size": {
+        "jsRaw": 8621122,
+        "jsGzip": 1044407,
+        "jsBrotli": 409424,
+        "cssRaw": 699657,
+        "cssGzip": 92576,
+        "cssBrotli": 75449,
+        "hash": "95ed8fce75b8"
+      },
+      "rules": 6624,
+      "cssHash": "eea09ef7ab30",
+      "diff": {
+        "appeared": 0,
+        "appearedBytes": 0,
+        "disappeared": 0,
+        "disappearedBytes": 0
+      }
+    }
+  ],
+  "parity": [
+    {
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 0,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 10,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 10,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 25,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 25,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 50,
+      "responsive": 0,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "lightningcss",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "fresh": 50,
+      "responsive": 25,
+      "minifier": "esbuild",
+      "features": 1000,
+      "widths": [
+        {
+          "width": 1440,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 1024,
+          "differing": 0,
+          "examples": []
+        },
+        {
+          "width": 640,
+          "differing": 0,
+          "examples": []
+        }
+      ]
+    }
+  ],
+  "phases": {
+    "sweepMs": 2557278.278708
+  }
+}
