@@ -89,16 +89,17 @@ test("engine: the market and diagnostic lanes of dx-styles and Linaria run on th
   }
   const linaria = packages("market-linaria");
   assert.deepEqual([...linaria].filter((p) => !series.has(p)), ["@linaria/core@8.3.0"]);
-  assert.deepEqual([...series].filter((p) => !linaria.has(p)).sort(), ["csstype@3.2.3", "dx-styles@1.6.0"]);
+  assert.deepEqual([...series].filter((p) => !linaria.has(p)).sort(), ["csstype@3.2.3", "dx-styles@1.7.0"]);
   for (const id of ["diag-linaria-parallel", "diag-linaria-static-vars", "diag-linaria-static-vars-parallel"]) {
     assert.deepEqual([...packages(id)].sort(), [...linaria].sort(), id);
   }
 });
 
-// dx-styles 1.6.0 (2026-11-16) requires wyw-in-js ^2.7.2. The market, app and diagnostic lanes of
-// dx-styles move to it, and the series gains 1.6.0 on 2.7.2 so that the market lane keeps a twin
-// with the same packages in the series; the older points of the series stay as they were.
-test("dx-styles 1.6.0: the main and diagnostic lanes run it on wyw 2.7.2, the series keeps its points and gains it", () => {
+// dx-styles 1.7.0 (2026-12-01) has the dependencies of 1.6.0 and changes its runtime (class names
+// of cx and recipes are parsed once). The market, app and diagnostic lanes of dx-styles move to
+// it, and the series gains 1.7.0 on 2.7.2 so that the market lane keeps a twin with the same
+// packages in the series; the older points of the series, 1.6.0 among them, stay as they were.
+test("dx-styles 1.7.0: the main and diagnostic lanes run it on wyw 2.7.2, the series keeps its points and gains it", () => {
   assert.deepEqual(SERIES, [
     ["1.3.0", "2.3.0"],
     ["1.3.0", "2.4.4"],
@@ -110,6 +111,7 @@ test("dx-styles 1.6.0: the main and diagnostic lanes run it on wyw 2.7.2, the se
     ["1.5.0", "2.7.1"],
     ["1.5.0", "2.7.2"],
     ["1.6.0", "2.7.2"],
+    ["1.7.0", "2.7.2"],
   ]);
   const ids = [
     "market-dx-styles",
@@ -119,18 +121,23 @@ test("dx-styles 1.6.0: the main and diagnostic lanes run it on wyw 2.7.2, the se
     "diag-dx-styles-parallel",
     "diag-dx-styles-parallel-8",
     "diag-dx-styles-single-parallel",
-    "wyw-app-dx1.6.0-wyw2.7.2",
-    "wyw-single-dx1.6.0-wyw2.7.2",
-    "app-wyw-dx1.6.0-wyw2.7.2",
+    "wyw-app-dx1.7.0-wyw2.7.2",
+    "wyw-single-dx1.7.0-wyw2.7.2",
+    "app-wyw-dx1.7.0-wyw2.7.2",
   ];
   for (const id of ids) {
     const lane = laneById(id);
-    assert.equal(lane.deps["dx-styles"], "1.6.0", id);
+    assert.equal(lane.deps["dx-styles"], "1.7.0", id);
     assert.equal(lane.overrides["@wyw-in-js/transform"], "2.7.2", id);
     const lock = JSON.parse(readFileSync(join(ROOT, "locks", `${lane.lock ?? lane.id}.json`), "utf8")) as { packages: Record<string, { version?: string }> };
-    assert.equal(lock.packages["node_modules/dx-styles"]?.version, "1.6.0", id);
+    assert.equal(lock.packages["node_modules/dx-styles"]?.version, "1.7.0", id);
   }
   assert.equal(laneById("wyw-app-dx1.5.0-wyw2.7.2").deps["dx-styles"], "1.5.0");
+  for (const id of ["wyw-app-dx1.6.0-wyw2.7.2", "wyw-single-dx1.6.0-wyw2.7.2", "app-wyw-dx1.6.0-wyw2.7.2"]) {
+    const lane = laneById(id);
+    const lock = JSON.parse(readFileSync(join(ROOT, "locks", `${lane.lock ?? lane.id}.json`), "utf8")) as { packages: Record<string, { version?: string }> };
+    assert.deepEqual([lane.deps["dx-styles"], lock.packages["node_modules/dx-styles"]?.version], ["1.6.0", "1.6.0"], id);
+  }
 });
 
 // The atomic model is one option of the same build (processors.dxStyles.output); everything else,

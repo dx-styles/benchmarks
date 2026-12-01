@@ -142,7 +142,7 @@ const dxLane = (group: Lane["group"], layout: Layout, dx: string, wyw: string): 
 
 /**
  * dx-styles × wyw-in-js combinations of the version series (dx-styles 1.3.0 accepts wyw ≥ 2.3.0,
- * 1.5.0 needs ≥ 2.7.1, 1.6.0 needs ≥ 2.7.2).
+ * 1.5.0 needs ≥ 2.7.1, 1.6.0 and 1.7.0 need ≥ 2.7.2).
  */
 export const SERIES: [string, string][] = [
   ["1.3.0", "2.3.0"],
@@ -155,6 +155,7 @@ export const SERIES: [string, string][] = [
   ["1.5.0", "2.7.1"],
   ["1.5.0", "2.7.2"],
   ["1.6.0", "2.7.2"],
+  ["1.7.0", "2.7.2"],
 ];
 
 /**
@@ -168,7 +169,7 @@ const onEngine = (made: Lane): Lane => (ENGINE_FLOORS[ENGINE] ? { ...made, pins:
 
 const SMALL_LANES: Lane[] = [
   dxLane("market", "app", DX, ENGINE),
-  // The atomic output model of dx-styles (1.6.0): the same lane with processors.dxStyles.output.
+  // The atomic output model of dx-styles (≥ 1.6.0): the same lane with processors.dxStyles.output.
   { ...dxLane("market", "app", DX, ENGINE), id: "market-dx-styles-atomic", label: `dx-styles ${DX}, atomic`, lock: "market-dx-styles", options: { output: "atomic" } },
   onEngine(lane("market-linaria", "market", "linaria", "app", "Linaria 8.3.0", { "@linaria/core": "8.3.0", ...linaria.deps }, linaria.overrides)),
   lane("market-vanilla-extract", "market", "vanilla-extract", "app", "vanilla-extract 1.21.3", {

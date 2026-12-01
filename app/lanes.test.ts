@@ -8,10 +8,10 @@ import { ROOT } from "../harness/util.ts";
 import { generate as generatePanda } from "./generators/panda.ts";
 import { buildScene, DEFAULT_SCALE } from "./scene.ts";
 
-test("21 app lanes, each the app scene of a small-scene lane, on that lane's lockfile and packages", () => {
+test("22 app lanes, each the app scene of a small-scene lane, on that lane's lockfile and packages", () => {
   const app = LANES.filter((l) => l.group === "app");
-  assert.equal(app.length, 21);
-  for (const id of ["app-wyw-dx1.5.0-wyw2.7.2", "app-wyw-dx1.6.0-wyw2.7.2", "app-dx-styles-atomic"]) assert.ok(app.some((l) => l.id === id), id);
+  assert.equal(app.length, 22);
+  for (const id of ["app-wyw-dx1.5.0-wyw2.7.2", "app-wyw-dx1.6.0-wyw2.7.2", "app-wyw-dx1.7.0-wyw2.7.2", "app-dx-styles-atomic"]) assert.ok(app.some((l) => l.id === id), id);
   for (const lane of app) {
     assert.equal(lane.scene, "app");
     const small = laneById(lane.id.startsWith("app-wyw-") ? lane.id.replace(/^app-wyw-/, "wyw-app-") : lane.id.replace(/^app-/, "market-"));
