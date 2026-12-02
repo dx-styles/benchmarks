@@ -121,13 +121,32 @@ Two libraries needed more than the table's idiom:
   `className` and passes it next to its `css` prop, which Compiled merges. Compiled resolves
   the tokens through the barrels statically (no runtime variables in its CSS).
 
-Render parity is checked against `app-dx-styles`. Compiled differs on elements whose color
-hits its default class-hash collision (`danger600` and `info800`), as on the main scene.
+Render parity is checked against `app-dx-styles`. Two lanes differ, both through a collision of
+short class names:
+
+- **Compiled** differs on elements whose color hits its default class-hash collision
+  (`danger600` and `info800`), as on the main scene: 243 elements at 2,000 features.
+- **CSS Modules** differs on 13 elements at 2,000 features. Vite 8.3.5 names a CSS Modules class
+  `_<local name>_<hash>_<line>` (the default of the postcss-modules it bundles), where the hash
+  is the first five base-36 digits of a hash of the file's CSS and the file's path is not part
+  of the name. Every feature file uses the same local names on the same lines, so two files whose
+  hashes share those five digits define the same classes: at 2,000 features
+  `f-1768.module.css` and `f-1880.module.css` do, and the elements of feature 1,768 get the rules
+  of feature 1,880. The lane keeps Vite's default naming, as an application would. With the
+  scene's uniform names and lines, the chance of at least one such pair is about 0.5% at 250
+  feature files, 8% at 1,000 and 27% at 2,000.
 
 The app lanes are `app-<library>`, `app-dx-styles-atomic` (dx-styles with
 `processors.dxStyles.output: "atomic"`) and `app-wyw-dx<dx>-wyw<wyw>` for the dx-styles ×
 wyw-in-js series (per-component modules). Each one installs from the lockfile of its main-scene
 lane, with the same packages.
+
+First paint of the app scene moves between runs more than it differs between most lanes. In the
+run of 2026-12-02 the dx-styles and vanilla-extract lanes painted either near 524 ms or near
+564 ms from one load to the next, and the bundle of dx-styles 1.6.0 on wyw-in-js 2.7.2, byte for
+byte the same in both runs, painted at 524 ms (median) on 2026-11-23 and at 558 ms on
+2026-12-02. Compare the first paint of app lanes only within one run, and only where the
+difference is larger than that spread.
 
 ## Size sweep
 

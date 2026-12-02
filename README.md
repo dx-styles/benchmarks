@@ -2,7 +2,9 @@
 
 Build time, bundle size, first paint and render parity of [dx-styles](https://dx-styles.dev),
 eight other CSS-in-JS libraries and plain CSS Modules, all on one generated scene; plus the build of dx-styles
-across [wyw-in-js](https://github.com/Anber/wyw-in-js) releases, the engine it compiles with.
+across [wyw-in-js](https://github.com/Anber/wyw-in-js) releases, the engine it compiles with. A second,
+application-scale scene and a size sweep of the two dx-styles output models are described in
+[app/README.md](./app/README.md).
 
 The numbers of the last run are in [RESULTS.md](./RESULTS.md). This file explains what they
 measure and how to reproduce them.
@@ -15,12 +17,13 @@ npx playwright install chromium
 npm run bench
 ```
 
-Node 24 or newer. A full run installs 26 lanes (about 2 GB under `work.noindex/`), waits 90 s,
-and then takes about an hour; it writes `results/<time>-market.{json,md}`,
+Node 24 or newer. A full run installs 33 lanes (about 3 GB under `work.noindex/`), waits 90 s,
+and then builds and loads them, about 10 minutes on the machine below; it writes `results/<time>-market.{json,md}`,
 `results/<time>-wyw.{json,md}` and `RESULTS.md`. `npm run bench:market` and `npm run bench:wyw`
-run one half; `npm run bench:diag` runs the two diagnostic lanes next to the lanes they explain.
+run one half; `npm run bench:diag` runs the diagnostic lanes next to the lanes they explain.
 Options: `--rounds=7`, `--fcp=10`, `--max-load=8`, `--no-install` (reuse installed lanes),
-`--lanes=<id,…>`.
+`--lanes=<id,…>`. The app scene has `npm run bench:app` and `npm run bench:sweep`
+([app/README.md](./app/README.md)).
 
 ## The scene
 
@@ -42,8 +45,9 @@ page with the same design:
 
 | Lane | Version | Token layer | Styles | Build |
 | --- | --- | --- | --- | --- |
-| dx-styles | 1.5.0 | `createTokenContract` + `createTheme` | `css`, `recipe` | `@wyw-in-js/vite` 2.7.1 |
-| Linaria | 8.3.0 | CSS variables on the app root, an evaluated JS object | `css` (a class per variant) | `@wyw-in-js/vite` 2.7.1 |
+| dx-styles | 1.7.0 | `createTokenContract` + `createTheme` | `css`, `recipe` | `@wyw-in-js/vite` 2.7.2 |
+| dx-styles, atomic | 1.7.0 | the same | the same, with `processors.dxStyles.output: "atomic"` | `@wyw-in-js/vite` 2.7.2 |
+| Linaria | 8.3.0 | CSS variables on the app root, an evaluated JS object | `css` (a class per variant) | `@wyw-in-js/vite` 2.7.2 |
 | vanilla-extract | 1.21.3 | `createThemeContract` + `createTheme` | `style`, `recipe` | `@vanilla-extract/vite-plugin` 5.2.6 |
 | Panda | 2.4.0 | config tokens | `css`, `cva` | `panda codegen` + PostCSS, with `@pandacss/preset-base` |
 | StyleX | 0.19.1 | `defineVars` | `stylex.create`, `stylex.props` | `@stylexjs/unplugin` |
@@ -53,8 +57,12 @@ page with the same design:
 | next-yak | 9.10.3 | CSS variables on the app root | template literals, `css` per variant | `next-yak/vite` |
 | CSS Modules | — | CSS variables on the app root | `.module.css` | Vite |
 
-Linaria runs on the same engine as dx-styles (wyw-in-js 2.7.1), so its lane is a gauge of what the
-shared engine costs, not a competitor. CSS Modules is the baseline with no CSS-in-JS at all.
+The two dx-styles lanes build the same source with the same packages. The default output gives
+each `css` block and recipe variant a class of its own; the atomic output, new in dx-styles 1.6.0,
+splits the declarations into one class per property and value, shared by every rule that uses
+them, and composes those classes at run time. Linaria runs on the same engine as dx-styles
+(wyw-in-js 2.7.2), so its lane is a gauge of what the shared engine costs, not a competitor. CSS
+Modules is the baseline with no CSS-in-JS at all.
 
 ## Lanes and method
 
@@ -94,38 +102,44 @@ shared engine costs, not a competitor. CSS Modules is the baseline with no CSS-i
 
 The `wyw` half builds the dx-styles scene on wyw-in-js 2.3.0, 2.4.4, 2.5.1, 2.6.0 and 2.7.1 with
 dx-styles 1.3.0 (the release whose range accepts all of them), and adds dx-styles 1.4.1 on 2.4.4
-and 2.7.1 and dx-styles 1.5.0 on 2.7.1 (1.5.0 requires 2.7.1). Each combination runs in two
-layouts: the per-component modules above, and all styles in one module.
+and 2.7.1, dx-styles 1.5.0 on 2.7.1 and 2.7.2, and dx-styles 1.6.0 and 1.7.0 on 2.7.2 (1.5.0
+requires 2.7.1, 1.6.0 and 1.7.0 require 2.7.2). Each combination runs in two layouts: the
+per-component modules above, and all styles in one module.
 
-## What the run of 2026-11-10 shows
+## What the run of 2026-12-02 shows
 
 Full tables: [RESULTS.md](./RESULTS.md). Apple M3 Max, 16 cores, macOS 26.6.2, Node 24.4.1;
 medians of 7 warm builds, percentages from the unrounded medians.
 
 - **dx-styles across wyw-in-js releases.** With dx-styles 1.3.0 and per-component modules the
-  build takes 1.31 s on wyw-in-js 2.3.0, 1.23 s on 2.4.4, 0.79 s on 2.5.1, 0.61 s on 2.6.0 and
-  0.59 s on 2.7.1; with one styles module, 1.81 s → 1.67 → 1.22 → 0.70 → 0.71 s. Every step but
-  2.6.0 → 2.7.1 is outside the noise (the ranges do not overlap), with one exception: with
-  per-component modules the ranges of 2.3.0 and 2.4.4 overlap, although 2.4.4 was faster in
-  each of the 7 rounds. Each dx-styles release builds a byte-identical bundle on every
-  wyw-in-js release.
-- **dx-styles 1.4.1 on 2.4.4 → 1.5.0 on 2.7.1:** 1.22 s → 0.60 s (−50%) with per-component
-  modules, 1.66 s → 0.70 s (−58%) with one module. The gain comes from the engine: on 2.7.1,
-  dx-styles 1.4.1 and 1.5.0 build byte-identical bundles in the same time (0.60 s both with
-  per-component modules; 0.71 s and 0.70 s with one module, the ranges overlap), and 1.5.0
-  requires wyw-in-js 2.7.1.
-- **Libraries (warm build):** styled-components 0.15 s, Emotion 0.15 s, Panda 0.21 s, next-yak
-  0.29 s, vanilla-extract 0.50 s, CSS Modules 0.60 s, dx-styles 0.61 s, Linaria 1.75 s, StyleX
-  1.91 s, Compiled 5.19 s.
-- **The Linaria lane** runs on the same engine as dx-styles, wyw-in-js 2.7.1. Its gap comes from
+  build takes 1.33 s on wyw-in-js 2.3.0, 1.24 s on 2.4.4, 0.82 s on 2.5.1, 0.62 s on 2.6.0 and
+  0.62 s on 2.7.1; with one styles module, 1.84 s → 1.67 → 1.25 → 0.72 → 0.72 s. Every step but
+  2.6.0 → 2.7.1 is outside the noise (the ranges do not overlap). Each dx-styles release builds
+  a byte-identical bundle on every wyw-in-js release.
+- **dx-styles 1.4.1 on 2.4.4 → 1.7.0 on 2.7.2:** 1.22 s → 0.62 s (−49%) with per-component
+  modules, 1.69 s → 0.75 s (−56%) with one module. The gain comes from the engine: on one
+  wyw-in-js release the dx-styles releases build in the same time (on 2.7.1, 1.4.1 and 1.5.0 in
+  0.62 s per component and 0.71 and 0.72 s in one module; on 2.7.2, 1.5.0, 1.6.0 and 1.7.0 in
+  0.62 s per component and 0.77, 0.76 and 0.75 s in one module). wyw-in-js 2.7.2 builds the
+  one-module layout about 6% slower than 2.7.1 (0.72 → 0.77 s with dx-styles 1.5.0, the ranges
+  touch) and per-component modules in the same time.
+- **Libraries (warm build):** styled-components 0.16 s, Emotion 0.16 s, Panda 0.22 s, next-yak
+  0.28 s, vanilla-extract 0.49 s, CSS Modules 0.60 s, dx-styles 0.62 s, dx-styles atomic 0.89 s,
+  Linaria 1.76 s, StyleX 1.90 s, Compiled 5.21 s.
+- **The atomic output of dx-styles** ships 90.0 KB gzip in total against 99.6 KB for the default
+  output (−9.6%): its CSS is 62.9 KB raw and 6.2 KB gzip against 382.3 and 19.6 KB, while its JS,
+  which carries the class lists, is 445.0 KB raw and 83.8 KB gzip against 295.2 and 80.0 KB. It
+  builds in 0.89 s against 0.62 s (+44%) and paints first at 160 ms against 152 ms. Both render
+  the same.
+- **The Linaria lane** runs on the same engine as dx-styles, wyw-in-js 2.7.2. Its gap comes from
   the token model of the port: its styles interpolate tokens from a JS object that the engine
   evaluates for each of the 41 style modules, while dx-styles declares a token contract that its
   processors resolve without evaluation. Written as static CSS variables, the same Linaria scene
   builds in 0.34 s with an output of the same size (`npm run bench:diag`).
-- **wyw-in-js worker threads** (`parallel`, experimental since 2.6.0, measured on 2.7.1 with
+- **wyw-in-js worker threads** (`parallel`, experimental since 2.6.0, measured on 2.7.2 with
   `npm run bench:diag`) pay off where the engine evaluates a lot in every module: the Linaria
-  lane goes from 1.76 s to 1.01 s. Elsewhere they give little or cost time: dx-styles with
-  per-component modules 0.60 s → 0.54 s (−10%), with one styles module 0.72 s → 0.92 s (one
+  lane goes from 1.78 s to 1.02 s. Elsewhere they give little or cost time: dx-styles with
+  per-component modules 0.62 s → 0.54 s (−13%), with one styles module 0.74 s → 0.96 s (one
   file cannot be split across workers), Linaria with static CSS variables 0.34 s → 0.39 s.
   Eight workers do no better than the default four (min(4, cores − 1)). The output is
   byte-identical with and without workers.
@@ -139,24 +153,46 @@ medians of 7 warm builds, percentages from the unrounded medians.
   ([atlassian-labs/compiled#1920](https://github.com/atlassian-labs/compiled/pull/1920)) it
   renders the same as the others.
 
+## The app scene
+
+The same libraries build an application of 2,000 feature components with styles next to their
+code, token re-export barrels and 11,000 ordinary modules
+([app/README.md](./app/README.md), results in `results/<time>-app.md`). In the run of
+2026-12-02 (warm build): Emotion 0.99 s, styled-components 1.00 s, next-yak 1.69 s, CSS Modules
+2.69 s, Panda 3.32 s, vanilla-extract 4.20 s, dx-styles 9.68 s, dx-styles atomic 10.28 s, StyleX
+10.72 s, Linaria 12.04 s, Compiled 33.58 s. Across wyw-in-js releases dx-styles goes from 36.07 s
+(1.4.1 on 2.4.4) to 9.77 s (1.7.0 on 2.7.2), −73%.
+
+The atomic output keeps its CSS at about 85 KB raw from 250 to 2,000 features, where the default
+output grows from 495 KB to 1,368 KB; with the class lists in its JS, the whole bundle at 2,000
+features is 3.2% smaller in gzip and 14.9% smaller in brotli. That holds while the styles reuse
+the design system's values. The size sweep (`npm run bench:sweep`, results in
+`results/<time>-sweep.md`) gives each free declaration a value of its own with a set probability:
+at 10% the atomic bundle is level in gzip (+0.4%) and 7.4% smaller in brotli, at 25% it is larger
+in both (+5.9% and +2.4%), at 50% by 15–19%.
+
 ## Where dx-styles does not win
 
-- **Build time.** The runtime libraries do no build-time extraction (styled-components 0.15 s,
-  Emotion 0.15 s); Panda (0.21 s), next-yak (0.29 s) and vanilla-extract (0.50 s) build faster
-  than dx-styles (0.61 s), and CSS Modules with no library at all (0.60 s) is level with it.
+- **Build time.** The runtime libraries do no build-time extraction (styled-components 0.16 s,
+  Emotion 0.16 s); Panda (0.22 s), next-yak (0.28 s) and vanilla-extract (0.49 s) build faster
+  than dx-styles (0.62 s), and CSS Modules with no library at all (0.60 s) is level with it.
   Linaria with static CSS variables (0.34 s) shows what the dx-styles processors (token
-  contract, recipes) cost on top of the shared engine: about 0.3 s on this scene.
-- **Size.** dx-styles ships 99.4 KB gzip in total, more than the atomic engines (Compiled
+  contract, recipes) cost on top of the shared engine: about 0.3 s on this scene. The atomic
+  output adds another 0.27 s.
+- **Size.** dx-styles ships 99.6 KB gzip in total, more than the atomic engines (Compiled
   88.7 KB, StyleX 89.5 KB, Panda 93.8 KB), Emotion (93.5 KB), vanilla-extract (94.9 KB),
   next-yak (96.3 KB) and styled-components (97.2 KB). Its CSS is 382 KB raw against 314 KB for
   vanilla-extract, which hashes its token variable names; dx-styles keeps them readable
-  (`--tk-color-accent600`) because they are the theming contract.
-- **First paint.** dx-styles (152 ms) is level with CSS Modules, vanilla-extract and Linaria
-  (148 ms each), not ahead of them; the runtime libraries paint later (196–200 ms).
+  (`--tk-color-accent600`) because they are the theming contract. Its atomic output (90.0 KB) is
+  close to StyleX (89.5 KB) and Compiled (88.7 KB), not smaller.
+- **First paint.** dx-styles (152 ms) is level with CSS Modules and Linaria (148 ms each) and
+  vanilla-extract (150 ms), not ahead of them; its atomic output paints at 160 ms, like next-yak;
+  the runtime libraries paint later (196–200 ms).
 
 ## Changes since the first published run
 
-The first run, of 2026-11-06, stays in `results/` (`2026-11-06-*`).
+The first run, of 2026-11-06, stays in `results/` (`2026-11-06-*`), and so does the run of
+2026-11-10 (`2026-11-10-*`), the last one published before the app scene.
 
 - **The Panda lane is corrected.** In the first run it was built without its state rules. The
   generated config named no preset, and without one Panda 2.4.0 defines no conditions: every
@@ -168,6 +204,9 @@ The first run, of 2026-11-06, stays in `results/` (`2026-11-06-*`).
 - **Times moved with the session.** Across the wyw-in-js series the builds of the first run
   were 7–15% slower. For dx-styles 1.4.1 on 2.4.4 → 1.5.0 on 2.7.1 it measured 1.34 s → 0.68 s
   (−49%) with per-component modules and 1.79 s → 0.78 s (−56%) with one module.
+- **Since the run of 2026-11-10** the dx-styles and Linaria lanes run on wyw-in-js 2.7.2 and
+  dx-styles on 1.7.0, the atomic lane is new, and the series has three more points (1.5.0, 1.6.0
+  and 1.7.0 on 2.7.2).
 
 ## Caveats
 
