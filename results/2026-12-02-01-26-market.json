@@ -1,0 +1,1669 @@
+{
+  "group": "market",
+  "environment": {
+    "date": "2026-12-02 01:30 UTC",
+    "machine": "Apple M3 Max",
+    "cores": 16,
+    "memoryGb": 64,
+    "os": "macOS 26.6.2",
+    "node": "24.4.1",
+    "npm": "11.4.2",
+    "chromium": "156.0.8078.4",
+    "benchCommit": "35d5f71",
+    "cards": 120,
+    "rounds": 7,
+    "maxLoad": 8
+  },
+  "lanes": [
+    {
+      "id": "market-dx-styles",
+      "group": "market",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.7.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.7.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.7.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      }
+    },
+    {
+      "id": "market-dx-styles-atomic",
+      "group": "market",
+      "lib": "dx-styles",
+      "layout": "app",
+      "label": "dx-styles 1.7.0, atomic",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.7.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "dx-styles": "1.7.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      },
+      "lock": "market-dx-styles",
+      "options": {
+        "output": "atomic"
+      }
+    },
+    {
+      "id": "market-linaria",
+      "group": "market",
+      "lib": "linaria",
+      "layout": "app",
+      "label": "Linaria 8.3.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "overrides": {
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2",
+        "@wyw-in-js/vite": "2.7.2"
+      },
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@linaria/core": "8.3.0",
+        "@wyw-in-js/vite": "2.7.2",
+        "@wyw-in-js/transform": "2.7.2",
+        "@wyw-in-js/processor-utils": "2.7.2",
+        "@wyw-in-js/shared": "2.7.2"
+      },
+      "pins": {
+        "minimatch@^11": "11.0.5",
+        "@isaacs/nonrecursive-glob-match@^1": "1.1.0",
+        "brace-expansion@^5": "5.0.12"
+      }
+    },
+    {
+      "id": "market-vanilla-extract",
+      "group": "market",
+      "lib": "vanilla-extract",
+      "layout": "app",
+      "label": "vanilla-extract 1.21.3",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@vanilla-extract/css": "1.21.3",
+        "@vanilla-extract/recipes": "0.5.7",
+        "@vanilla-extract/vite-plugin": "5.2.6"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@vanilla-extract/css": "1.21.3",
+        "@vanilla-extract/recipes": "0.5.7",
+        "@vanilla-extract/vite-plugin": "5.2.6"
+      }
+    },
+    {
+      "id": "market-panda",
+      "group": "market",
+      "lib": "panda",
+      "layout": "app",
+      "label": "Panda 2.4.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@pandacss/dev": "2.4.0",
+        "@pandacss/preset-base": "2.4.0",
+        "postcss": "8.5.32"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@pandacss/dev": "2.4.0",
+        "@pandacss/preset-base": "2.4.0",
+        "postcss": "8.5.32"
+      }
+    },
+    {
+      "id": "market-stylex",
+      "group": "market",
+      "lib": "stylex",
+      "layout": "app",
+      "label": "StyleX 0.19.1",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@stylexjs/stylex": "0.19.1",
+        "@stylexjs/unplugin": "0.19.1"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@stylexjs/stylex": "0.19.1",
+        "@stylexjs/unplugin": "0.19.1"
+      }
+    },
+    {
+      "id": "market-compiled",
+      "group": "market",
+      "lib": "compiled",
+      "layout": "app",
+      "label": "Compiled 2.0.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@compiled/react": "2.0.0",
+        "@compiled/vite-plugin": "2.0.4"
+      }
+    },
+    {
+      "id": "market-emotion",
+      "group": "market",
+      "lib": "emotion",
+      "layout": "app",
+      "label": "Emotion 11.14",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1"
+      }
+    },
+    {
+      "id": "market-styled-components",
+      "group": "market",
+      "lib": "styled-components",
+      "layout": "app",
+      "label": "styled-components 6.6.0",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "styled-components": "6.6.0"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "styled-components": "6.6.0"
+      }
+    },
+    {
+      "id": "market-next-yak",
+      "group": "market",
+      "lib": "next-yak",
+      "layout": "app",
+      "label": "next-yak 9.10.3",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "next-yak": "9.10.3"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2",
+        "next-yak": "9.10.3"
+      }
+    },
+    {
+      "id": "market-css-modules",
+      "group": "market",
+      "lib": "css-modules",
+      "layout": "app",
+      "label": "CSS Modules (no library)",
+      "deps": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2"
+      },
+      "overrides": {},
+      "watch": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.5",
+        "@vitejs/plugin-react": "6.1.2"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "lane": "market-dx-styles",
+      "round": 0,
+      "cold": 601.6395420000008,
+      "warm": 595.0012920000008,
+      "load": 3.3,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 0,
+      "cold": 839.4517919999998,
+      "warm": 861.3745000000017,
+      "load": 3.6,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 0,
+      "cold": 1746.057332999997,
+      "warm": 1711.3932079999977,
+      "load": 3.6,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 0,
+      "cold": 526.3373749999992,
+      "warm": 491.60025000000314,
+      "load": 3.4,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-panda",
+      "round": 0,
+      "cold": 308.40516699999716,
+      "warm": 211.74333299999853,
+      "load": 3.4,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 0,
+      "cold": 1914.733791999999,
+      "warm": 1901.9372919999987,
+      "load": 3.4,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 0,
+      "cold": 5301.398000000001,
+      "warm": 5212.400582999999,
+      "load": 3.3,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 0,
+      "cold": 165.27279199999612,
+      "warm": 164.9452500000043,
+      "load": 3,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 0,
+      "cold": 170.8697089999987,
+      "warm": 171.17612499999814,
+      "load": 3,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 0,
+      "cold": 435.4355829999986,
+      "warm": 292.85383299999376,
+      "load": 3,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 0,
+      "cold": 603.7650829999984,
+      "warm": 621.5134580000013,
+      "load": 3,
+      "hash": "e1fa9459ba98"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 1,
+      "cold": 611.0402499999982,
+      "warm": 602.5740839999999,
+      "load": 3,
+      "hash": "e1fa9459ba98"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 1,
+      "cold": 386.3751669999983,
+      "warm": 281.6496249999982,
+      "load": 3.5,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 1,
+      "cold": 153.4962499999965,
+      "warm": 146.71662500000093,
+      "load": 3.5,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 1,
+      "cold": 156.53241600000183,
+      "warm": 157.28945799999929,
+      "load": 3.5,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 1,
+      "cold": 5179.892249999997,
+      "warm": 5307.153958000003,
+      "load": 3.5,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 1,
+      "cold": 1911.3013749999955,
+      "warm": 1900.5956250000017,
+      "load": 3.3,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-panda",
+      "round": 1,
+      "cold": 322.1171669999967,
+      "warm": 225.7742500000022,
+      "load": 3.3,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 1,
+      "cold": 549.5996660000019,
+      "warm": 480.01041599999735,
+      "load": 3.3,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 1,
+      "cold": 1730.283875000001,
+      "warm": 1777.520749999996,
+      "load": 3.3,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 1,
+      "cold": 875.221458,
+      "warm": 870.939916000003,
+      "load": 3.2,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 1,
+      "cold": 612.1779999999999,
+      "warm": 616.2985839999965,
+      "load": 3.2,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 2,
+      "cold": 605.9811670000054,
+      "warm": 619.6350419999944,
+      "load": 3.2,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 2,
+      "cold": 857.0254169999971,
+      "warm": 909.7591669999965,
+      "load": 3.2,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 2,
+      "cold": 1752.607084000003,
+      "warm": 1758.1275409999944,
+      "load": 3.2,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 2,
+      "cold": 520.3601659999986,
+      "warm": 533.0004580000095,
+      "load": 3,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-panda",
+      "round": 2,
+      "cold": 309.8400420000107,
+      "warm": 206.29995800000324,
+      "load": 3,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 2,
+      "cold": 1887.7573339999944,
+      "warm": 1883.1386249999923,
+      "load": 3,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 2,
+      "cold": 5241.675541999997,
+      "warm": 5199.399166999996,
+      "load": 3,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 2,
+      "cold": 156.6744580000086,
+      "warm": 159.4507500000036,
+      "load": 3.8,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 2,
+      "cold": 162.08000000000175,
+      "warm": 154.63762499998847,
+      "load": 3.8,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 2,
+      "cold": 378.56816699999035,
+      "warm": 274.5555419999873,
+      "load": 3.8,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 2,
+      "cold": 627.6035839999968,
+      "warm": 597.6310419999936,
+      "load": 3.8,
+      "hash": "e1fa9459ba98"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 3,
+      "cold": 633.8131250000006,
+      "warm": 607.5941250000033,
+      "load": 3.8,
+      "hash": "e1fa9459ba98"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 3,
+      "cold": 408.1082500000048,
+      "warm": 293.0075419999921,
+      "load": 3.8,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 3,
+      "cold": 150.15791599999648,
+      "warm": 155.41495900000155,
+      "load": 5.3,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 3,
+      "cold": 155.11612500000047,
+      "warm": 159.73912499999278,
+      "load": 5.3,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 3,
+      "cold": 5695.565042000002,
+      "warm": 5392.358749999999,
+      "load": 5.3,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 3,
+      "cold": 1965.0012089999946,
+      "warm": 1910.9481670000096,
+      "load": 4.8,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-panda",
+      "round": 3,
+      "cold": 327.5749579999974,
+      "warm": 233.72699999999895,
+      "load": 4.6,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 3,
+      "cold": 507.83016599999974,
+      "warm": 486.0989580000023,
+      "load": 4.6,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 3,
+      "cold": 1756.3924169999955,
+      "warm": 1775.0332919999928,
+      "load": 4.6,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 3,
+      "cold": 861.5011249999952,
+      "warm": 887.789208000002,
+      "load": 4.3,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 3,
+      "cold": 628.4972500000003,
+      "warm": 615.4117910000059,
+      "load": 4.3,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 4,
+      "cold": 613.9695000000065,
+      "warm": 627.6091250000027,
+      "load": 4.3,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 4,
+      "cold": 894.119584,
+      "warm": 916.8120829999971,
+      "load": 4.2,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 4,
+      "cold": 1771.0886249999894,
+      "warm": 1742.485124999992,
+      "load": 4.2,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 4,
+      "cold": 501.73279199999524,
+      "warm": 519.6645419999986,
+      "load": 4.1,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-panda",
+      "round": 4,
+      "cold": 305.5887500000099,
+      "warm": 212.76450000000477,
+      "load": 4.1,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 4,
+      "cold": 1892.1765000000014,
+      "warm": 1947.8197919999948,
+      "load": 4.1,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 4,
+      "cold": 5257.116957999999,
+      "warm": 4982.044874999992,
+      "load": 3.8,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 4,
+      "cold": 160.2965419999964,
+      "warm": 157.21900000001187,
+      "load": 3.5,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 4,
+      "cold": 158.52166700002272,
+      "warm": 155.9908750000177,
+      "load": 3.5,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 4,
+      "cold": 387.3415420000092,
+      "warm": 278.7636249999923,
+      "load": 3.5,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 4,
+      "cold": 596.7347500000033,
+      "warm": 602.5397499999963,
+      "load": 3.5,
+      "hash": "e1fa9459ba98"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 5,
+      "cold": 600.8736659999995,
+      "warm": 606.8883750000095,
+      "load": 3.5,
+      "hash": "e1fa9459ba98"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 5,
+      "cold": 388.41629100000137,
+      "warm": 286.4592089999933,
+      "load": 3.4,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 5,
+      "cold": 146.36162500001956,
+      "warm": 145.84062500001164,
+      "load": 3.4,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 5,
+      "cold": 145.89341600000625,
+      "warm": 156.81741600000532,
+      "load": 3.4,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 5,
+      "cold": 5268.41754200001,
+      "warm": 5170.632542000007,
+      "load": 3.4,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 5,
+      "cold": 1943.071041999996,
+      "warm": 1905.2796249999956,
+      "load": 3.2,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-panda",
+      "round": 5,
+      "cold": 301.74641599997994,
+      "warm": 222.08566700000665,
+      "load": 3,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 5,
+      "cold": 534.4923750000016,
+      "warm": 486.5782500000205,
+      "load": 3,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 5,
+      "cold": 1747.0125830000034,
+      "warm": 1782.869417000009,
+      "load": 3,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 5,
+      "cold": 901.2030000000086,
+      "warm": 840.7652500000258,
+      "load": 2.9,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 5,
+      "cold": 625.0489999999991,
+      "warm": 612.742499999993,
+      "load": 2.9,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles",
+      "round": 6,
+      "cold": 605.0081659999851,
+      "warm": 607.443499999994,
+      "load": 2.9,
+      "hash": "c1bd44a49132"
+    },
+    {
+      "lane": "market-dx-styles-atomic",
+      "round": 6,
+      "cold": 820.228792000009,
+      "warm": 905.4633329999924,
+      "load": 2.9,
+      "hash": "c518bc231aa4"
+    },
+    {
+      "lane": "market-linaria",
+      "round": 6,
+      "cold": 1758.917833000014,
+      "warm": 1747.0603330000013,
+      "load": 2.9,
+      "hash": "29d0bb09b539"
+    },
+    {
+      "lane": "market-vanilla-extract",
+      "round": 6,
+      "cold": 526.6726250000065,
+      "warm": 506.9706249999872,
+      "load": 2.7,
+      "hash": "87c8137fa395"
+    },
+    {
+      "lane": "market-panda",
+      "round": 6,
+      "cold": 305.4073749999807,
+      "warm": 220.6787089999998,
+      "load": 2.7,
+      "hash": "a9fd65c5f5a2"
+    },
+    {
+      "lane": "market-stylex",
+      "round": 6,
+      "cold": 1941.0448749999923,
+      "warm": 1902.7814590000198,
+      "load": 2.7,
+      "hash": "1e831e384b3f"
+    },
+    {
+      "lane": "market-compiled",
+      "round": 6,
+      "cold": 5313.309624999994,
+      "warm": 5215.407750000013,
+      "load": 2.7,
+      "hash": "340c4cea3ce0"
+    },
+    {
+      "lane": "market-emotion",
+      "round": 6,
+      "cold": 155.73425000000861,
+      "warm": 150.02033299999312,
+      "load": 2.9,
+      "hash": "0f06b16325d5"
+    },
+    {
+      "lane": "market-styled-components",
+      "round": 6,
+      "cold": 160.5732919999864,
+      "warm": 162.71395899998606,
+      "load": 2.9,
+      "hash": "07c200a5db2c"
+    },
+    {
+      "lane": "market-next-yak",
+      "round": 6,
+      "cold": 395.55870900000446,
+      "warm": 277.8764169999922,
+      "load": 2.9,
+      "hash": "8324909a77ea"
+    },
+    {
+      "lane": "market-css-modules",
+      "round": 6,
+      "cold": 603.5208749999874,
+      "warm": 595.139165999979,
+      "load": 2.9,
+      "hash": "e1fa9459ba98"
+    }
+  ],
+  "sizes": {
+    "market-dx-styles": {
+      "jsRaw": 302270,
+      "jsGzip": 81953,
+      "cssRaw": 391461,
+      "cssGzip": 20043,
+      "hash": "c1bd44a49132"
+    },
+    "market-dx-styles-atomic": {
+      "jsRaw": 455721,
+      "jsGzip": 85838,
+      "cssRaw": 64450,
+      "cssGzip": 6353,
+      "hash": "c518bc231aa4"
+    },
+    "market-linaria": {
+      "jsRaw": 287341,
+      "jsGzip": 84026,
+      "cssRaw": 373779,
+      "cssGzip": 23841,
+      "hash": "29d0bb09b539"
+    },
+    "market-vanilla-extract": {
+      "jsRaw": 293304,
+      "jsGzip": 80261,
+      "cssRaw": 321566,
+      "cssGzip": 16866,
+      "hash": "87c8137fa395"
+    },
+    "market-panda": {
+      "jsRaw": 602894,
+      "jsGzip": 91741,
+      "cssRaw": 27395,
+      "cssGzip": 4315,
+      "hash": "a9fd65c5f5a2"
+    },
+    "market-stylex": {
+      "jsRaw": 452282,
+      "jsGzip": 86136,
+      "cssRaw": 29741,
+      "cssGzip": 5502,
+      "hash": "1e831e384b3f"
+    },
+    "market-compiled": {
+      "jsRaw": 386698,
+      "jsGzip": 85611,
+      "cssRaw": 22297,
+      "cssGzip": 5267,
+      "hash": "340c4cea3ce0"
+    },
+    "market-emotion": {
+      "jsRaw": 588723,
+      "jsGzip": 95698,
+      "cssRaw": 0,
+      "cssGzip": 0,
+      "hash": "0f06b16325d5"
+    },
+    "market-styled-components": {
+      "jsRaw": 705152,
+      "jsGzip": 99534,
+      "cssRaw": 0,
+      "cssGzip": 0,
+      "hash": "07c200a5db2c"
+    },
+    "market-next-yak": {
+      "jsRaw": 316074,
+      "jsGzip": 80824,
+      "cssRaw": 375612,
+      "cssGzip": 17791,
+      "hash": "8324909a77ea"
+    },
+    "market-css-modules": {
+      "jsRaw": 308786,
+      "jsGzip": 81273,
+      "cssRaw": 420364,
+      "cssGzip": 24060,
+      "hash": "e1fa9459ba98"
+    }
+  },
+  "browser": {
+    "market-dx-styles": {
+      "samples": [
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.6
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.6
+        },
+        {
+          "fcp": 152,
+          "lcp": null,
+          "load": 3.9
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.9
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-dx-styles-atomic": {
+      "samples": [
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3
+        },
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.4
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.6
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.9
+        },
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3.9
+        },
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3.8
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-linaria": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.6
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.9
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.9
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-vanilla-extract": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.4
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.4
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.6
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.9
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.9
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.8
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-panda": {
+      "samples": [
+        {
+          "fcp": 184,
+          "lcp": 184,
+          "load": 3
+        },
+        {
+          "fcp": 176,
+          "lcp": 176,
+          "load": 3
+        },
+        {
+          "fcp": 180,
+          "lcp": 180,
+          "load": 3.4
+        },
+        {
+          "fcp": 176,
+          "lcp": 176,
+          "load": 3.4
+        },
+        {
+          "fcp": 180,
+          "lcp": 180,
+          "load": 3.6
+        },
+        {
+          "fcp": 172,
+          "lcp": 172,
+          "load": 3.8
+        },
+        {
+          "fcp": 180,
+          "lcp": 180,
+          "load": 3.9
+        },
+        {
+          "fcp": 172,
+          "lcp": 172,
+          "load": 3.9
+        },
+        {
+          "fcp": 176,
+          "lcp": 176,
+          "load": 3.8
+        },
+        {
+          "fcp": 172,
+          "lcp": 172,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-stylex": {
+      "samples": [
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.4
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.4
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.6
+        },
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.9
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.9
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.8
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-compiled": {
+      "samples": [
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.4
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.4
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.6
+        },
+        {
+          "fcp": 168,
+          "lcp": 168,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.8
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.9
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 5,
+      "examples": [
+        "#2056: A|inline|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|inline|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#2110: A|inline|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|inline|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|auto|auto|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#3633: A|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|94.0938px|18px|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|12px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|18px|none|1|none|94.0938px|18px|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#3634: A|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|107.406px|21px|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|14px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|21px|none|1|none|107.406px|21px|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}",
+        "#3635: A|block|static|rgb(17, 104, 141)|rgba(0, 0, 0, 0)|rgb(17, 104, 141)|0px|0px|0px|0px|0px|0px|0px|normal|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|115.406px|24px|none|3px|rgb(17, 104, 141)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}  ≠  A|block|static|rgb(209, 37, 31)|rgba(0, 0, 0, 0)|rgb(209, 37, 31)|0px|0px|0px|0px|0px|0px|0px|normal|16px|400|system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif|24px|none|1|none|115.406px|24px|none|3px|rgb(209, 37, 31)|0px :hover{color:rgb(138, 24, 21);borderTopColor:rgb(138, 24, 21);textDecorationLine:underline;outlineColor:rgb(138, 24, 21)} :focus-visible{outlineStyle:solid;outlineWidth:2px;outlineColor:rgb(86, 61, 245);outlineOffset:2px}"
+      ]
+    },
+    "market-emotion": {
+      "samples": [
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "load": 3
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3.4
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3.6
+        },
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "load": 3.8
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "load": 3.8
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3.9
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3.8
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-styled-components": {
+      "samples": [
+        {
+          "fcp": 212,
+          "lcp": 212,
+          "load": 3
+        },
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "load": 3
+        },
+        {
+          "fcp": 200,
+          "lcp": 200,
+          "load": 3
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "load": 3.6
+        },
+        {
+          "fcp": 204,
+          "lcp": 204,
+          "load": 3.6
+        },
+        {
+          "fcp": 192,
+          "lcp": 192,
+          "load": 3.8
+        },
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "load": 3.8
+        },
+        {
+          "fcp": 192,
+          "lcp": 192,
+          "load": 3.8
+        },
+        {
+          "fcp": 196,
+          "lcp": 196,
+          "load": 3.8
+        },
+        {
+          "fcp": 192,
+          "lcp": 192,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-next-yak": {
+      "samples": [
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3
+        },
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3
+        },
+        {
+          "fcp": 172,
+          "lcp": 172,
+          "load": 3.6
+        },
+        {
+          "fcp": 180,
+          "lcp": 180,
+          "load": 3.6
+        },
+        {
+          "fcp": 160,
+          "lcp": 160,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.8
+        },
+        {
+          "fcp": 164,
+          "lcp": 164,
+          "load": 3.8
+        },
+        {
+          "fcp": 156,
+          "lcp": 156,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    },
+    "market-css-modules": {
+      "samples": [
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.6
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.6
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.8
+        },
+        {
+          "fcp": 152,
+          "lcp": 152,
+          "load": 3.8
+        },
+        {
+          "fcp": 144,
+          "lcp": 144,
+          "load": 3.8
+        },
+        {
+          "fcp": 148,
+          "lcp": 148,
+          "load": 3.7
+        }
+      ],
+      "fingerprint": [],
+      "chromium": "156.0.8078.4",
+      "differing": 0,
+      "examples": []
+    }
+  },
+  "phases": {
+    "buildsMs": 189454.964375,
+    "browserMs": 44486.42599999998
+  }
+}
