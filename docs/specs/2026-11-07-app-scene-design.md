@@ -1,6 +1,8 @@
 # App-scale scene: design
 
-Status: draft for review, local branch `app-scene`, not published.
+Status: implemented in `app/` and `harness/`. [app/README.md](../../app/README.md) describes the
+scene as it is now, with the parameters added later (fresh values, responsive variants) and the
+size sweep.
 Date: 2026-11-07.
 
 ## Why
@@ -39,7 +41,6 @@ Two uses, one scene:
   design-system component with their own `styled(Component)`. The merged rule sets only
   margins, which no design-system recipe sets, so the result does not depend on how a library
   orders merged classes.
-- Local only: built and measured on this Mac; nothing is pushed until the numbers are reviewed.
 
 ## Non-goals
 
